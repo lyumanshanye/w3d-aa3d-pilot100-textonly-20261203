@@ -26,7 +26,8 @@
     "size_kb": 619,
     "turns": 179,
     "wall_s": 3661,
-    "url": "./cases/aa3d-syn-004-tower-bridge-bascule-lift/index.html"
+    "url": "./cases/aa3d-syn-004-tower-bridge-bascule-lift/index.html",
+    "thumb": "./thumbs/aa3d-syn-004-tower-bridge-bascule-lift.jpg"
   },
   {
     "testcase": "aa3d-syn-005-venice-mose-flood-barrier",
@@ -35,7 +36,8 @@
     "size_kb": 742,
     "turns": 58,
     "wall_s": 1236,
-    "url": "./cases/aa3d-syn-005-venice-mose-flood-barrier/index.html"
+    "url": "./cases/aa3d-syn-005-venice-mose-flood-barrier/index.html",
+    "thumb": "./thumbs/aa3d-syn-005-venice-mose-flood-barrier.jpg"
   },
   {
     "testcase": "aa3d-syn-006-falkirk-rotating-boat-lift",
@@ -44,7 +46,8 @@
     "size_kb": 566,
     "turns": 90,
     "wall_s": 2190,
-    "url": "./cases/aa3d-syn-006-falkirk-rotating-boat-lift/index.html"
+    "url": "./cases/aa3d-syn-006-falkirk-rotating-boat-lift/index.html",
+    "thumb": "./thumbs/aa3d-syn-006-falkirk-rotating-boat-lift.jpg"
   },
   {
     "testcase": "aa3d-syn-007-petra-treasury-siq-canyon",
@@ -53,7 +56,8 @@
     "size_kb": 588,
     "turns": 160,
     "wall_s": 2949,
-    "url": "./cases/aa3d-syn-007-petra-treasury-siq-canyon/index.html"
+    "url": "./cases/aa3d-syn-007-petra-treasury-siq-canyon/index.html",
+    "thumb": "./thumbs/aa3d-syn-007-petra-treasury-siq-canyon.jpg"
   },
   {
     "testcase": "aa3d-syn-008-hoover-dam-hydroelectric",
@@ -102,7 +106,8 @@
     "size_kb": 632,
     "turns": 264,
     "wall_s": 5628,
-    "url": "./cases/aa3d-syn-014-rotterdam-maeslantkering/index.html"
+    "url": "./cases/aa3d-syn-014-rotterdam-maeslantkering/index.html",
+    "thumb": "./thumbs/aa3d-syn-014-rotterdam-maeslantkering.jpg"
   },
   {
     "testcase": "aa3d-syn-015-stepwell-chand-baori",
@@ -151,7 +156,8 @@
     "size_kb": 561,
     "turns": 132,
     "wall_s": 3650,
-    "url": "./cases/aa3d-syn-022-espresso-lever-extraction/index.html"
+    "url": "./cases/aa3d-syn-022-espresso-lever-extraction/index.html",
+    "thumb": "./thumbs/aa3d-syn-022-espresso-lever-extraction.jpg"
   },
   {
     "testcase": "aa3d-syn-024-grand-piano-escapement-action",
@@ -200,7 +206,8 @@
     "size_kb": 592,
     "turns": 127,
     "wall_s": 2434,
-    "url": "./cases/aa3d-syn-034-supercell-tornado-mesocyclone/index.html"
+    "url": "./cases/aa3d-syn-034-supercell-tornado-mesocyclone/index.html",
+    "thumb": "./thumbs/aa3d-syn-034-supercell-tornado-mesocyclone.jpg"
   },
   {
     "testcase": "aa3d-syn-035-glacier-calving-fjord",
@@ -209,7 +216,8 @@
     "size_kb": 531,
     "turns": 96,
     "wall_s": 1473,
-    "url": "./cases/aa3d-syn-035-glacier-calving-fjord/index.html"
+    "url": "./cases/aa3d-syn-035-glacier-calving-fjord/index.html",
+    "thumb": "./thumbs/aa3d-syn-035-glacier-calving-fjord.jpg"
   },
   {
     "testcase": "aa3d-syn-036-aurora-magnetosphere-substorm",
@@ -268,7 +276,8 @@
     "size_kb": 863,
     "turns": 238,
     "wall_s": 4643,
-    "url": "./cases/aa3d-syn-043-desert-barchan-dune-migration/index.html"
+    "url": "./cases/aa3d-syn-043-desert-barchan-dune-migration/index.html",
+    "thumb": "./thumbs/aa3d-syn-043-desert-barchan-dune-migration.jpg"
   },
   {
     "testcase": "aa3d-syn-046-soap-film-minimal-surfaces",
@@ -277,7 +286,8 @@
     "size_kb": 534,
     "turns": 112,
     "wall_s": 2433,
-    "url": "./cases/aa3d-syn-046-soap-film-minimal-surfaces/index.html"
+    "url": "./cases/aa3d-syn-046-soap-film-minimal-surfaces/index.html",
+    "thumb": "./thumbs/aa3d-syn-046-soap-film-minimal-surfaces.jpg"
   },
   {
     "testcase": "aa3d-syn-047-bioluminescent-dinoflagellate-surf",
@@ -306,7 +316,8 @@
     "size_kb": 550,
     "turns": 192,
     "wall_s": 4394,
-    "url": "./cases/aa3d-syn-054-venus-flytrap-snap-buckle/index.html"
+    "url": "./cases/aa3d-syn-054-venus-flytrap-snap-buckle/index.html",
+    "thumb": "./thumbs/aa3d-syn-054-venus-flytrap-snap-buckle.jpg"
   },
   {
     "testcase": "aa3d-syn-055-bacteriophage-t4-injection",
@@ -315,7 +326,8 @@
     "size_kb": 550,
     "turns": 198,
     "wall_s": 4633,
-    "url": "./cases/aa3d-syn-055-bacteriophage-t4-injection/index.html"
+    "url": "./cases/aa3d-syn-055-bacteriophage-t4-injection/index.html",
+    "thumb": "./thumbs/aa3d-syn-055-bacteriophage-t4-injection.jpg"
   },
   {
     "testcase": "aa3d-syn-056-human-hand-tendon-grasp",
@@ -494,7 +506,8 @@
     "size_kb": 615,
     "turns": 179,
     "wall_s": 3654,
-    "url": "./cases/aa3d-syn-086-rotating-stanford-torus-colony/index.html"
+    "url": "./cases/aa3d-syn-086-rotating-stanford-torus-colony/index.html",
+    "thumb": "./thumbs/aa3d-syn-086-rotating-stanford-torus-colony.jpg"
   },
   {
     "testcase": "aa3d-syn-087-comet-perihelion-dual-tails",
@@ -543,7 +556,8 @@
     "size_kb": 567,
     "turns": 192,
     "wall_s": 3434,
-    "url": "./cases/aa3d-syn-092-steampunk-airship-cloud-dock/index.html"
+    "url": "./cases/aa3d-syn-092-steampunk-airship-cloud-dock/index.html",
+    "thumb": "./thumbs/aa3d-syn-092-steampunk-airship-cloud-dock.jpg"
   },
   {
     "testcase": "aa3d-syn-093-alchemist-orrery-workshop",
@@ -572,7 +586,8 @@
     "size_kb": 569,
     "turns": 229,
     "wall_s": 3451,
-    "url": "./cases/aa3d-syn-095-squirrel-heist-birdfeeder/index.html"
+    "url": "./cases/aa3d-syn-095-squirrel-heist-birdfeeder/index.html",
+    "thumb": "./thumbs/aa3d-syn-095-squirrel-heist-birdfeeder.jpg"
   },
   {
     "testcase": "aa3d-syn-096-sunken-galleon-kraken-chest",
@@ -601,7 +616,8 @@
     "size_kb": 626,
     "turns": 77,
     "wall_s": 1460,
-    "url": "./cases/aa3d-syn-009-shibuya-scramble-rain-night/index.html"
+    "url": "./cases/aa3d-syn-009-shibuya-scramble-rain-night/index.html",
+    "thumb": "./thumbs/aa3d-syn-009-shibuya-scramble-rain-night.jpg"
   },
   {
     "testcase": "aa3d-syn-011-itaipu-spillway-gates",
@@ -610,7 +626,8 @@
     "size_kb": 621,
     "turns": 96,
     "wall_s": 1967,
-    "url": "./cases/aa3d-syn-011-itaipu-spillway-gates/index.html"
+    "url": "./cases/aa3d-syn-011-itaipu-spillway-gates/index.html",
+    "thumb": "./thumbs/aa3d-syn-011-itaipu-spillway-gates.jpg"
   },
   {
     "testcase": "aa3d-syn-020-enigma-cipher-machine",
@@ -619,7 +636,8 @@
     "size_kb": 660,
     "turns": 340,
     "wall_s": 6185,
-    "url": "./cases/aa3d-syn-020-enigma-cipher-machine/index.html"
+    "url": "./cases/aa3d-syn-020-enigma-cipher-machine/index.html",
+    "thumb": "./thumbs/aa3d-syn-020-enigma-cipher-machine.jpg"
   },
   {
     "testcase": "aa3d-syn-026-mechanical-curta-calculator",
@@ -638,7 +656,8 @@
     "size_kb": 602,
     "turns": 130,
     "wall_s": 1969,
-    "url": "./cases/aa3d-syn-045-monsoon-orographic-rainshadow/index.html"
+    "url": "./cases/aa3d-syn-045-monsoon-orographic-rainshadow/index.html",
+    "thumb": "./thumbs/aa3d-syn-045-monsoon-orographic-rainshadow.jpg"
   },
   {
     "testcase": "aa3d-syn-049-human-ear-cochlea-transduction",
@@ -657,7 +676,8 @@
     "size_kb": 666,
     "turns": 211,
     "wall_s": 6614,
-    "url": "./cases/aa3d-syn-051-synaptic-vesicle-transmission/index.html"
+    "url": "./cases/aa3d-syn-051-synaptic-vesicle-transmission/index.html",
+    "thumb": "./thumbs/aa3d-syn-051-synaptic-vesicle-transmission.jpg"
   },
   {
     "testcase": "aa3d-syn-053-manta-ray-cephalic-glide",
@@ -686,7 +706,8 @@
     "size_kb": 605,
     "turns": 59,
     "wall_s": 1220,
-    "url": "./cases/aa3d-syn-068-americas-cup-foiling-yacht/index.html"
+    "url": "./cases/aa3d-syn-068-americas-cup-foiling-yacht/index.html",
+    "thumb": "./thumbs/aa3d-syn-068-americas-cup-foiling-yacht.jpg"
   },
   {
     "testcase": "aa3d-syn-076-tower-crane-wind-load",
@@ -705,6 +726,7 @@
     "size_kb": 557,
     "turns": 319,
     "wall_s": 6368,
-    "url": "./cases/aa3d-syn-077-cassini-huygens-titan-descent/index.html"
+    "url": "./cases/aa3d-syn-077-cassini-huygens-titan-descent/index.html",
+    "thumb": "./thumbs/aa3d-syn-077-cassini-huygens-titan-descent.jpg"
   }
 ]
