@@ -413,7 +413,8 @@
     "size_kb": 597,
     "turns": 206,
     "wall_s": 4407,
-    "url": "./cases/aa3d-syn-074-drone-fpv-obstacle-course/index.html"
+    "url": "./cases/aa3d-syn-074-drone-fpv-obstacle-course/index.html",
+    "thumb": "./thumbs/aa3d-syn-074-drone-fpv-obstacle-course.jpg"
   },
   {
     "testcase": "aa3d-syn-078-binary-neutron-star-kilonova",
@@ -422,7 +423,8 @@
     "size_kb": 551,
     "turns": 69,
     "wall_s": 1952,
-    "url": "./cases/aa3d-syn-078-binary-neutron-star-kilonova/index.html"
+    "url": "./cases/aa3d-syn-078-binary-neutron-star-kilonova/index.html",
+    "thumb": "./thumbs/aa3d-syn-078-binary-neutron-star-kilonova.jpg"
   },
   {
     "testcase": "aa3d-syn-079-mars-perseverance-skycrane",
@@ -451,7 +453,8 @@
     "size_kb": 566,
     "turns": 164,
     "wall_s": 3663,
-    "url": "./cases/aa3d-syn-081-iss-orbital-docking-port/index.html"
+    "url": "./cases/aa3d-syn-081-iss-orbital-docking-port/index.html",
+    "thumb": "./thumbs/aa3d-syn-081-iss-orbital-docking-port.jpg"
   },
   {
     "testcase": "aa3d-syn-082-pulsar-lighthouse-magnetosphere",
@@ -577,7 +580,8 @@
     "size_kb": 537,
     "turns": 195,
     "wall_s": 5381,
-    "url": "./cases/aa3d-syn-096-sunken-galleon-kraken-chest/index.html"
+    "url": "./cases/aa3d-syn-096-sunken-galleon-kraken-chest/index.html",
+    "thumb": "./thumbs/aa3d-syn-096-sunken-galleon-kraken-chest.jpg"
   },
   {
     "testcase": "aa3d-syn-099-frog-jazz-lilypad-quartet",
