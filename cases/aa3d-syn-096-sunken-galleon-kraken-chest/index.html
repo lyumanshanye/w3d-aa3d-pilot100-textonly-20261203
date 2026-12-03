@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Abyssal Reliquary</title>
+    <script type="module" crossorigin src="./assets/index-CU0zsYy8.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-rdvYOfT0.css">
+  </head>
+  <body>
+    <canvas id="scene" aria-label="Interactive glowing shipwreck with a giant kraken and astrolabe chest"></canvas>
+    <div class="vignette"></div>
+    <header class="title-block">
+      <p class="eyebrow">Depth 2,140 m · Uncharted trench</p>
+      <h1>Abyssal <em>Reliquary</em></h1>
+      <p class="subtitle">A split galleon. A sleeping crown. One celestial secret.</p>
+    </header>
+
+    <aside class="readout" aria-live="polite">
+      <div class="readout-head"><span>Astrolabe</span><span id="alignment">II · 37°</span></div>
+      <div class="dial"><div class="dial-needle" id="dialNeedle"></div></div>
+      <dl>
+        <div><dt>Outer yaw</dt><dd id="yaw">018°</dd></div>
+        <div><dt>Mid pitch</dt><dd id="pitch">021°</dd></div>
+        <div><dt>Inner roll</dt><dd id="roll">004°</dd></div>
+      </dl>
+      <p class="hint" id="hint">Click the chest or press O to open it.</p>
+    </aside>
+
+    <nav class="hud" aria-label="Reliquary controls">
+      <button id="btnOpen" aria-pressed="false"><kbd>O</kbd><span>Open Chest</span></button>
+      <button id="btnRotate" aria-pressed="true"><kbd>R</kbd><span>Rotate Astrolabe</span></button>
+      <button id="btnReach" aria-pressed="false"><kbd>T</kbd><span>Tentacle Reach</span></button>
+      <button id="btnPause" aria-pressed="false"><kbd>P</kbd><span>Pause</span></button>
+      <label class="slider-label">Bioluminescence <output id="glowOut">62%</output>
+        <input id="glow" type="range" min="0" max="100" value="62" />
+      </label>
+    </nav>
+
+    <div class="views" role="group" aria-label="Camera views">
+      <span class="views-label">Camera · C</span>
+      <button data-view="orbit" class="active">Orbit</button>
+      <button data-view="chest">Chest Close-up</button>
+      <button data-view="kraken">Kraken Wide</button>
+      <button data-view="wreck">Wreck Survey</button>
+    </div>
+    <div class="status"><span id="statusDot"></span><span id="statusText">Luminous current · live</span><span id="fps">— fps</span></div>
+  </body>
+</html>

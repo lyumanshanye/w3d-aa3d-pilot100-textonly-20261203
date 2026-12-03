@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#18231f" />
+    <title>Windline — Field Archery Lab</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <script type="module" crossorigin src="./assets/index-DDB3uJWl.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-Ct2YabyF.css">
+  </head>
+  <body>
+    <div id="app">
+      <div class="ui">
+        <header class="masthead">
+          <svg viewBox="0 0 32 32" fill="none" aria-hidden="true">
+            <circle cx="16" cy="16" r="14" stroke="#eee9dc" stroke-width="1.2"/>
+            <path d="M6 26 26 6M20 6h6v6" stroke="#eee9dc" stroke-width="1.4"/>
+            <path d="m7 25 4-1-3-3-1 4Z" fill="#d8563f"/>
+          </svg>
+          <div class="wordmark">WINDLINE<small>FIELD ARCHERY LAB · 70 M</small></div>
+        </header>
+
+        <section class="panel" aria-label="Bow tuning controls">
+          <div class="panel-inner">
+            <div class="eyebrow"><span>Bow setup</span><span class="live" id="phaseReadout">Ready on the line</span></div>
+            <div class="control">
+              <div class="control-top"><label for="drawWeight">Draw weight</label><output id="drawWeightOut">34<span>lb</span></output></div>
+              <input id="drawWeight" type="range" min="18" max="50" step="1" value="34" />
+              <div class="control-scale"><span>18</span><span>34</span><span>50</span></div>
+            </div>
+            <div class="control">
+              <div class="control-top"><label for="elevation">Aim elevation</label><output id="elevationOut">4.2<span>°</span></output></div>
+              <input id="elevation" type="range" min="0" max="12" step="0.1" value="4.2" />
+              <div class="control-scale"><span>0</span><span>6</span><span>12</span></div>
+            </div>
+            <div class="control">
+              <div class="control-top"><label for="spine">Arrow spine</label><output id="spineOut">550<span>def</span></output></div>
+              <input id="spine" type="range" min="400" max="700" step="10" value="550" />
+              <div class="control-scale"><span>400 stiff</span><span>550</span><span>700 soft</span></div>
+            </div>
+            <div class="control">
+              <div class="control-top"><label for="windSpeed">Wind speed</label><output id="windSpeedOut">3.2<span>m/s</span></output></div>
+              <input id="windSpeed" type="range" min="0" max="12" step="0.1" value="3.2" />
+              <div class="control-scale"><span>calm</span><span>6</span><span>12 gusting</span></div>
+            </div>
+            <div class="readouts">
+              <div class="readout"><b id="predRange">69.8</b><span>Pred. range · m</span></div>
+              <div class="readout"><b id="predDrift">+0.00</b><span>Wind drift · m</span></div>
+              <div class="readout"><b id="predFlex">0.0</b><span>Spine flex · rel.</span></div>
+            </div>
+            <div class="actions">
+              <button id="release" class="primary">Release <kbd>SPACE</kbd></button>
+              <button id="reset">Reset</button>
+              <button id="trailToggle" class="on">Trail</button>
+              <button id="slowmo">Slow-mo 0.25×</button>
+            </div>
+          </div>
+        </section>
+
+        <aside class="wind-card" aria-label="Live wind">
+          <div class="eyebrow"><span>Live wind</span><span id="windDir">18° NNE</span></div>
+          <div class="wind-main">
+            <div class="compass">
+              <span class="cardinal n">N</span><span class="cardinal e">E</span><span class="cardinal s">S</span><span class="cardinal w">W</span>
+              <div class="needle" id="compassNeedle"></div>
+            </div>
+            <div class="wind-info">
+              <b id="windRead">3.2 <em>m/s</em></b>
+              <span>Cross range breeze</span>
+              <span class="gust" id="gustRead">gust 2.6 m/s</span>
+            </div>
+          </div>
+        </aside>
+
+        <div class="score-toast" id="scoreToast"><b id="scoreValue">10</b><span id="scoreSub">Gold · X ring</span></div>
+
+        <div class="status-strip"><span class="dot"></span><span id="statusText">Stance set · ready to draw</span><span class="rule"></span><span>70 m</span><span class="rule"></span><span id="spineShown">550</span><span>spine</span></div>
+        <div class="cameras">
+          <button data-preset="Shooter" class="on">Shooter</button>
+          <button data-preset="Side">Side</button>
+          <button data-preset="Target">Target</button>
+        </div>
+        <div class="bottom-left"><button id="modelNotes">Model notes</button></div>
+      </div>
+      <div class="modal" id="notesModal" role="dialog" aria-modal="true">
+        <div class="modal-card">
+          <button class="close" id="closeNotes">Close</button>
+          <span class="kicker">A working model</span>
+          <h2>Model notes</h2>
+          <p>Windline is a compact range simulator, not a certified ballistic table. It makes the relationships between bow tuning and flight legible.</p>
+          <ul>
+            <li>Archer, bow and arrow are articulated scene graphs. The string is rebuilt as a segmented tube; fletching, limb tips, sight and field point are separate parts.</li>
+            <li>Flight integrates gravity, quadratic drag and a small wind-driven lateral force at a fixed 240 Hz. The arrow's visible arc and flex are exaggerated for readability.</li>
+            <li>Spine is expressed in the common 400–700 deflection scale; lower values are stiffer. Flex frequency and lateral impulse scale from spine and draw weight.</li>
+            <li>Wind is a time-varying vector field sampled at each flag. Flag cloth uses a vertex flutter shader, while the pole turns toward the local breeze.</li>
+            <li>Camera presets are smoothed. Orbit is always available; vertical orbit and position are clamped to keep the near plane clear of the turf.</li>
+          </ul>
+          <button id="closeNotes2">Return to the range</button>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>

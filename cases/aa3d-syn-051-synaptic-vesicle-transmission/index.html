@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#071417" />
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Ccircle cx=%2216%22 cy=%2216%22 r=%2214%22 fill=%22%23071416%22 stroke=%22%235ff2d1%22/%3E%3Cpath d=%22M10 19l5-9 2 6 5-8%22 fill=%22none%22 stroke=%22%235ff2d1%22 stroke-width=%222%22/%3E%3C/svg%3E" />
+    <title>Synapse — Molecular Choreography</title>
+    <script type="module" crossorigin src="./assets/index-T3Onzr7s.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-DP3aPPAC.css">
+  </head>
+  <body>
+    <div id="app">
+      <div id="viewport" aria-label="Interactive 3D synapse"></div>
+      <div class="grain" aria-hidden="true"></div>
+      <header class="masthead">
+        <a class="wordmark" href="#" aria-label="Synapse home">
+          <span class="mark"><i></i><i></i><i></i></span>
+          <span>SYNAPSE<small>MOLECULAR CHOREOGRAPHY</small></span>
+        </a>
+        <button class="sound-toggle" id="soundToggle" aria-pressed="false" title="Toggle ambient sound">
+          <span class="sound-bars"><i></i><i></i><i></i><i></i></span>
+          <span>AMBIENCE</span>
+        </button>
+      </header>
+
+      <aside class="editorial">
+        <div class="eyebrow"><span class="live-dot"></span> LIVE CELLULAR FIELD · 001</div>
+        <h1>One impulse.<br><em>Ten thousand signals.</em></h1>
+        <p class="lede">Follow an action potential into the terminal, through the calcium flood, and across the synaptic cleft.</p>
+        <div class="phase-block">
+          <div class="phase-label">CURRENT PHASE <span id="phaseIndex">01 / 06</span></div>
+          <div class="phase-name" id="phaseName">Resting</div>
+          <p class="phase-copy" id="phaseCopy">The terminal holds its charge. Vesicles drift in the reserve pool, tethered and waiting.</p>
+        </div>
+        <div class="scrubber-wrap">
+          <input id="scrubber" class="scrubber" type="range" min="0" max="1000" value="0" aria-label="Timeline scrubber" />
+          <div class="scrubber-meta"><span id="timeReadout">+0.00 s</span><span>AP FIRING WINDOW <b>1.2 s</b></span></div>
+        </div>
+        <div class="controls-row">
+          <button class="fire" id="fireBtn" title="Fire an action potential (F)">
+            <span class="fire-icon">↯</span>
+            <span>FIRE</span>
+            <kbd>F</kbd>
+          </button>
+          <button class="icon-btn" id="playBtn" aria-label="Play or pause" title="Play / pause (Space)">
+            <span id="playIcon">Ⅱ</span>
+          </button>
+          <button class="icon-btn" id="resetBtn" aria-label="Reset" title="Reset (R)">↺</button>
+        </div>
+        <div class="control-grid">
+          <label>Tempo <output id="tempoOut">1.0×</output>
+            <input id="tempo" type="range" min="0.25" max="2" step="0.05" value="1" />
+          </label>
+          <label>Ca²⁺ concentration <output id="calciumOut">1.0×</output>
+            <input id="calcium" type="range" min="0" max="1.6" step="0.05" value="1" />
+          </label>
+          <label>Vesicles released <output id="countOut">5</output>
+            <input id="count" type="range" min="1" max="8" step="1" value="5" />
+          </label>
+          <label class="toggle-label">Receptor sensitivity
+            <button id="sensitivity" class="switch" role="switch" aria-checked="true"><i></i><span>ON</span></button>
+          </label>
+        </div>
+      </aside>
+
+      <nav class="presets" aria-label="Camera presets">
+        <div class="presets-title">VIEWPOINTS <span>DRAG TO ORBIT · SCROLL TO ZOOM</span></div>
+        <div class="preset-list">
+          <button class="preset active" data-preset="0"><kbd>1</kbd><span>Overview</span><i></i></button>
+          <button class="preset" data-preset="1"><kbd>2</kbd><span>Active zone</span><i></i></button>
+          <button class="preset" data-preset="2"><kbd>3</kbd><span>Cleft</span><i></i></button>
+          <button class="preset" data-preset="3"><kbd>4</kbd><span>Postsynaptic</span><i></i></button>
+        </div>
+      </nav>
+
+      <div class="readout">
+        <div><span>MEMBRANE</span><b id="voltageReadout">−70 mV</b></div>
+        <div><span>Ca²⁺ FLUX</span><b id="fluxReadout">0.00</b></div>
+        <div><span>RELEASE</span><b id="releaseReadout">0%</b></div>
+      </div>
+
+      <div class="legend">
+        <span class="key"><i class="ca"></i>Ca²⁺</span>
+        <span class="key"><i class="nt"></i>Neurotransmitter</span>
+        <span class="key"><i class="vl"></i>Vesicle</span>
+      </div>
+      <footer class="footnote">MODEL: HIPPOCAMPAL EXCITATORY SYNAPSE <span>·</span> EXAGGERATED SCALE <span>·</span> SEEDED SIMULATION</footer>
+      <div class="help" id="help">SPACE PLAY/PAUSE <span>·</span> F FIRE <span>·</span> 1–4 VIEWS <span>·</span> R RESET</div>
+    </div>
+  </body>
+</html>

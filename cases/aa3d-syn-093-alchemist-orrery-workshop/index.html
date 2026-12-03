@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <title>The Golden Chrysalis — Alchemist's Atelier</title>
+    <script type="module" crossorigin src="./assets/index-DnSuSNZQ.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-6jOKXsM9.css">
+  </head>
+  <body>
+    <div id="app">
+      <canvas id="scene" aria-label="Interactive candlelit Renaissance alchemist's attic"></canvas>
+      <header class="masthead">
+        <span class="eyebrow">Plate XVII · The Golden Chrysalis</span>
+        <h1>Atelier of <em>Transmutation</em></h1>
+        <p>Brass, wildfire &amp; patient astronomy</p>
+      </header>
+      <aside class="panel" aria-label="Apparatus controls">
+        <div class="panel-head"><span>Apparatus</span><span class="lamp" id="statusLamp"></span></div>
+        <label class="control">
+          <span>Orrery speed <output id="speedOut">1.00×</output></span>
+          <input id="speed" type="range" min="0" max="2" step="0.01" value="1" />
+        </label>
+        <label class="control">
+          <span>Ring tilt <output id="tiltOut">0°</output></span>
+          <input id="tilt" type="range" min="-18" max="18" step="0.1" value="0" />
+        </label>
+        <label class="control heat">
+          <span>Bellows heat <output id="heatOut">0%</output></span>
+          <input id="heat" type="range" min="0" max="1" step="0.01" value="0" />
+        </label>
+        <button id="transmute" class="transmute"><span>Transmute</span><small>Begin the Great Work</small></button>
+        <div class="state-row">
+          <span>Work</span><strong id="alchemyState">Idle</strong>
+        </div>
+        <div class="state-row"><span>Motion</span><strong id="motionState">Turning</strong></div>
+        <label class="control select-control">
+          <span>Vantage</span>
+          <select id="camera">
+            <option value="atelier">1 · Atelier</option>
+            <option value="orrery">2 · Orrery close</option>
+            <option value="workbench">3 · Workbench</option>
+            <option value="window">4 · Window</option>
+          </select>
+        </label>
+        <button id="reset" class="reset">Reset apparatus <kbd>R</kbd></button>
+      </aside>
+      <div class="hint">Drag to orbit <span>·</span> Scroll to approach <span>·</span> <kbd>Space</kbd> pause <span>·</span> <kbd>T</kbd> transmute</div>
+      <div id="loading">Grinding lenses &amp; tuning spheres…</div>
+    </div>
+  </body>
+</html>

@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#101616" />
+    <meta name="description" content="Interactive storm surge closure study of Rotterdam's Maeslantkering barrier." />
+    <title>Maeslantkering — Storm surge closure study</title>
+    <script type="module" crossorigin src="./assets/index-Dqm-d1Sp.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-BY3xBH9g.css">
+  </head>
+  <body>
+    <div id="app">
+      <canvas id="scene" aria-label="3D model of the Maeslantkering storm barrier"></canvas>
+      <div class="rain" aria-hidden="true"></div>
+      <div class="vignette" aria-hidden="true"></div>
+      <div id="labels" class="labels" aria-hidden="true"></div>
+      <header class="brand">
+        <div class="brand-kicker"><span class="live-dot"></span> Nieuwe Waterweg · 51.954°N 4.164°E</div>
+        <div class="brand-title"><span class="mark">M</span><span>RDM / MAESLANT</span></div>
+        <div class="brand-meta">Stormvloedkering · NAP datum reference</div>
+      </header>
+      <aside id="panel" class="panel" aria-label="Barrier controls">
+        <div class="panel-head">
+          <p class="eyebrow">00 / Delta Works</p>
+          <h1>Maeslantkering</h1>
+          <p class="subtitle">Storm surge closure study</p>
+        </div>
+        <div class="status-strip">
+          <span id="statusDot" class="status-dot"></span>
+          <span id="statusText">PARKED</span>
+          <span id="clock" class="clock">00:00</span>
+        </div>
+        <div class="control-block closure-block">
+          <div class="control-label"><label for="closure">Closure</label><output id="closureOut">0%</output></div>
+          <input id="closure" type="range" min="0" max="100" value="0" step="1" />
+          <div class="preset-row" role="group" aria-label="Closure presets">
+            <button id="presetParked" class="preset active">Parked</button>
+            <button id="presetClosing" class="preset">Closing</button>
+            <button id="presetSealed" class="preset">Sealed</button>
+          </div>
+          <div class="phase-track"><span id="phaseFill"></span></div>
+          <div class="phase-labels"><span>Swing</span><span>Seat</span><span>Hold</span></div>
+        </div>
+        <div class="control-block">
+          <div class="control-label"><label for="surge">Surge height</label><output id="surgeOut">1.2 m</output></div>
+          <input id="surge" type="range" min="0" max="3.4" value="1.2" step="0.1" />
+          <div class="scale"><span>0 m</span><span>NAP +3.4 m</span></div>
+        </div>
+        <div class="toggle-list">
+          <button id="ballastBtn" class="toggle" aria-pressed="false"><span class="toggle-icon"></span><span>Ballast chambers</span><span id="ballastState" class="toggle-state">LOW</span></button>
+          <button id="trussBtn" class="toggle" aria-pressed="false"><span class="toggle-icon"></span><span>Show truss</span><span id="trussState" class="toggle-state">MIXED</span></button>
+          <button id="labelsBtn" class="toggle" aria-pressed="true"><span class="toggle-icon"></span><span>Labels</span><span id="labelsState" class="toggle-state">ON</span></button>
+        </div>
+        <div class="telemetry">
+          <div><span>Arm angle</span><b id="armAngle">0.0°</b></div>
+          <div><span>Tip gap</span><b id="tipGap">—</b></div>
+          <div><span>Ballast drop</span><b id="dropOut">0.0 m</b></div>
+          <div><span>Channel flow</span><b id="flowOut">OPEN</b></div>
+        </div>
+        <button id="notesBtn" class="notes-btn" aria-expanded="false">Field notes <span>+</span></button>
+        <div id="notes" class="notes" hidden>
+          <p class="notes-lede">The 22 m high gate closes only at storm surge. At other times its two 210 m arms wait in dry docks beside the channel.</p>
+          <ul>
+            <li><span>1997</span> Queen Beatrix opened the barrier.</li>
+            <li><span>680 m</span> Total width of the two steel arms.</li>
+            <li><span>10 m</span> Combined weight of truss and ballast per metre.</li>
+            <li><span>3.0 m</span> NAP surge threshold in the original design.</li>
+            <li><span>22 m</span> Height of each hollow box-truss arm.</li>
+          </ul>
+        </div>
+        <div class="panel-foot"><span>Drag to orbit · scroll to zoom</span><span id="cameraName">OVERVIEW</span></div>
+      </aside>
+      <nav class="presets" aria-label="Camera views">
+        <span class="presets-label">CAMERA</span>
+        <button class="cam active" data-cam="overview">01 <b>Overview</b></button>
+        <button class="cam" data-cam="hinge">02 <b>Hinge</b></button>
+        <button class="cam" data-cam="sill">03 <b>Sill</b></button>
+        <button class="cam" data-cam="aerial">04 <b>Aerial</b></button>
+      </nav>
+      <div class="keyhints" aria-hidden="true">ARROWS orbit &nbsp;·&nbsp; +/− zoom &nbsp;·&nbsp; R reset &nbsp;·&nbsp; C close &nbsp;·&nbsp; B ballast &nbsp;·&nbsp; L labels</div>
+      <div class="compass" aria-hidden="true"><span>N</span><i></i></div>
+      <div class="drag-hint">DRAG TO EXPLORE</div>
+    </div>
+  </body>
+</html>

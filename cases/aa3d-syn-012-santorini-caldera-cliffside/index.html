@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Santorini Caldera — Cliffside Village</title>
+    <link rel="icon" href="./assets/favicon-DlnnGx_V.svg" type="image/svg+xml" />
+    <script type="module" crossorigin src="./assets/index-2VXrhPnF.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-D5DfRiT-.css">
+  </head>
+  <body>
+    <main id="app">
+      <canvas id="scene" aria-label="Interactive Santorini cliffside village"></canvas>
+      <header class="brand">
+        <div class="brand-mark" aria-hidden="true"><span class="sun"></span><span class="sea"></span></div>
+        <div>
+          <p class="eyebrow">The Aegean · 36°N</p>
+          <h1>Santorini <em>Caldera</em></h1>
+        </div>
+      </header>
+      <aside class="clock-card">
+        <span class="live-dot"></span>
+        <div><p class="eyebrow">Local solar time</p><strong id="clockReadout">18:24</strong></div>
+        <span id="phaseLabel" class="phase">Golden hour</span>
+      </aside>
+      <div id="selection" class="selection" hidden>
+        <span id="selectionName">Agios Nikolaos</span>
+        <button id="frameSelection" type="button">Frame view</button>
+      </div>
+      <section id="tourBar" class="tour-bar" hidden aria-live="polite">
+        <div class="tour-copy">
+          <span class="eyebrow">Guided tour · <span id="tourIndex">1 / 5</span></span>
+          <strong id="tourName">Cliff approach</strong>
+        </div>
+        <div class="tour-track"><div id="tourProgress" class="tour-progress"></div></div>
+        <button id="tourExit" type="button" aria-label="End tour">End tour</button>
+      </section>
+      <footer class="hud">
+        <div class="control-group clock-control">
+          <div class="control-title">
+            <label for="timeSlider">Solar clock</label>
+            <button id="playPause" class="icon-button" type="button" aria-label="Pause solar clock" title="Play / pause [Space]"><span id="playIcon">❚❚</span></button>
+          </div>
+          <div class="slider-row">
+            <span class="small">06</span>
+            <input id="timeSlider" type="range" min="360" max="1260" step="1" value="1104" aria-label="Time of day" />
+            <span class="small">21</span>
+          </div>
+        </div>
+        <div class="control-group presets">
+          <span class="control-title">Atmosphere</span>
+          <div class="segmented" role="group" aria-label="Time presets">
+            <button type="button" data-time="420">Morning</button>
+            <button type="button" data-time="720">Noon</button>
+            <button type="button" data-time="1104">Golden</button>
+            <button type="button" data-time="1210">Night</button>
+          </div>
+        </div>
+        <div class="control-group explode-control">
+          <div class="control-title"><label for="explodeSlider">Terrace layers</label><span id="explodeValue" class="value">0%</span></div>
+          <input id="explodeSlider" type="range" min="0" max="100" value="0" aria-label="Explode terraces" />
+        </div>
+        <div class="control-group actions">
+          <button id="windToggle" class="toggle active" type="button" aria-pressed="true" title="Windmill sails"><span class="wind-icon">✣</span> Wind</button>
+          <button id="labelsToggle" class="toggle active" type="button" aria-pressed="true" title="Viewpoint labels"><span>◇</span> Labels</button>
+          <button id="resetCamera" class="toggle" type="button" title="Reset camera [R]"><span>⌂</span> Reset</button>
+          <button id="tourButton" class="primary" type="button">Start guided tour <span>→</span></button>
+        </div>
+      </footer>
+      <div class="hint">Drag to orbit · Scroll to zoom · <b>Space</b> pause · <b>R</b> reset</div>
+      <div id="labels" class="labels"></div>
+      <div id="loading" class="loading"><div class="loading-sun"></div><p>Painting the caldera…</p></div>
+      <div id="gpuError" class="gpu-error" hidden><strong>Unable to start the caldera.</strong><p>This scene needs WebGL 2 with hardware acceleration.</p></div>
+    </main>
+  </body>
+</html>

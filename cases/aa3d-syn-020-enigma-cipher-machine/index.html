@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#080b0a" />
+    <title>Enigma I — Interactive Cipher Machine</title>
+    <script type="module" crossorigin src="./assets/index-BIOhilVQ.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-CpnZlcSv.css">
+  </head>
+  <body>
+    <div id="app">
+      <main id="stage"></main>
+      <div class="loading">
+        <div class="mark">DEUTSCHES REICH · CHIFFRIERMASCHINE</div>
+        <h1>Enigma I</h1>
+        <p>Three-rotor cipher machine · 1930</p>
+        <div class="load-track"><div class="load-fill"></div></div>
+        <div class="load-status">INITIALISING</div>
+      </div>
+      <div class="hud">
+        <header class="topbar">
+          <div class="brand">
+            <div class="eyebrow">Chiffriermaschine · Berlin</div>
+            <h1>Enigma I <span>—</span> Cipher Machine</h1>
+            <div class="sub">3-ROTOR ELECTROMECHANICAL CIPHER · SERIAL NO. E-3187</div>
+            <nav class="mode-tabs" aria-label="Machine modes">
+              <button class="on" data-mode="operate">OPERATE</button>
+              <button data-mode="exploded">EXPLODED</button>
+              <button data-mode="wiring">WIRING</button>
+            </nav>
+          </div>
+          <div class="cam-tools">
+            <button class="on" data-cam="orbit">ORBIT</button>
+            <button data-cam="close">CLOSE-UP</button>
+            <button data-cam="top">TOP</button>
+            <button id="labels">LABELS</button>
+            <button id="reset-cam">RESET</button>
+          </div>
+        </header>
+        <div class="hint">CLICK A KEY · PRESS A–Z · DRAG TO ORBIT · SCROLL TO ZOOM</div>
+        <aside class="left-rail">
+          <section class="panel now">
+            <div class="label">Current transmission</div>
+            <div class="signal"><span class="letter" id="in-letter">—</span><span class="arrow">⟶</span><span class="letter" id="out-letter">—</span></div>
+            <div class="entry-out"><span>ROTOR <b id="step-readout">01 · 01 · 01</b></span><span id="double-step">single step</span></div>
+          </section>
+          <section class="panel trace">
+            <div class="label">Signal trace <span id="stage-count" style="float:right">12 STAGES</span></div>
+            <ol class="trace-list" id="trace-list">
+              <li class="active"><span class="dot"></span><span class="tn">Key depressed</span></li><li><span class="dot"></span><span class="tn">Plugboard forward</span></li>
+              <li><span class="dot"></span><span class="tn">ETW entry</span></li><li><span class="dot"></span><span class="tn">Rotor III forward</span></li>
+              <li><span class="dot"></span><span class="tn">Rotor II forward</span></li><li><span class="dot"></span><span class="tn">Rotor I forward</span></li>
+              <li><span class="dot"></span><span class="tn">UKW-B reflector</span></li><li><span class="dot"></span><span class="tn">Rotor I reverse</span></li>
+              <li><span class="dot"></span><span class="tn">Rotor II reverse</span></li><li><span class="dot"></span><span class="tn">Rotor III reverse</span></li>
+              <li><span class="dot"></span><span class="tn">Plugboard return</span></li><li><span class="dot"></span><span class="tn">Lamp illuminated</span></li>
+            </ol>
+          </section>
+        </aside>
+        <section class="panel playback">
+          <div class="pb-row"><button class="round" id="play" title="Play / pause (Space)">Ⅱ</button><div class="speedbox"><span>SPEED</span><input id="speed" type="range" min=".1" max="2" step=".1" value="1"><b id="speed-val">1.0×</b></div></div>
+          <button class="guided" id="guided">▶ GUIDED SEQUENCE</button>
+        </section>
+        <section class="panel rotor-dock">
+          <div class="dock-head"><div class="panel-label">Rotor order &amp; ring settings</div><div class="note">LEFT · MIDDLE · RIGHT</div></div>
+          <div class="rotor-controls">
+            <label class="rslot"><div class="slot-top"><span>LEFT · <i class="rotor-title" style="font-style:normal">Rotor I</i></span><b id="ring-val-0">01</b></div><select class="rotor-order" aria-label="Left rotor"><option>I</option><option>II</option><option>III</option><option>IV</option><option>V</option></select><div class="ring-row"><input class="ring-setting" aria-label="Left ring setting" type="range" min="1" max="26" value="1"></div></label>
+            <label class="rslot"><div class="slot-top"><span>MID · <i class="rotor-title" style="font-style:normal">Rotor II</i></span><b id="ring-val-1">01</b></div><select class="rotor-order" aria-label="Middle rotor"><option>I</option><option selected>II</option><option>III</option><option>IV</option><option>V</option></select><div class="ring-row"><input class="ring-setting" aria-label="Middle ring setting" type="range" min="1" max="26" value="1"></div></label>
+            <label class="rslot"><div class="slot-top"><span>RIGHT · <i class="rotor-title" style="font-style:normal">Rotor III</i></span><b id="ring-val-2">01</b></div><select class="rotor-order" aria-label="Right rotor"><option>I</option><option>II</option><option selected>III</option><option>IV</option><option>V</option></select><div class="ring-row"><input class="ring-setting" aria-label="Right ring setting" type="range" min="1" max="26" value="1"></div></label>
+          </div>
+          <div class="patch-strip"><span>STECKERBRETT · DRAG WHITE SOCKET TO PATCH</span><div class="patch-leds" id="patch-leds"></div></div>
+          <svg id="patch-svg" viewBox="0 0 540 52" width="100%" height="38" preserveAspectRatio="none">
+            <rect x="0" y="5" width="540" height="28" rx="4" fill="#111713" stroke="#313a31"/>
+            <g id="patch-paths"></g>
+          </svg>
+        </section>
+        <aside class="right-rail">
+          <section class="panel components">
+            <div class="comp-head"><div class="panel-label">Components</div><div class="count" id="part-count"></div></div>
+            <div class="search"><i>⌕</i><input id="search" placeholder="Filter parts or families…" aria-label="Search components"></div>
+            <ul class="comp-list" id="comp-list"></ul>
+            <div class="comp-foot"><span>OUTPUT</span><b id="output-log" style="color:var(--teal);font-size:11px">—</b></div>
+          </section>
+          <section class="panel explode">
+            <div class="row"><span>EXPLODED SPREAD</span><b id="spread-val">0%</b></div>
+            <input id="spread" type="range" min="0" max="1" step=".01" value="0" aria-label="Exploded spread">
+          </section>
+          <section class="panel" style="padding:10px 12px;display:flex;align-items:center;gap:10px">
+            <span class="panel-label" style="white-space:nowrap">SIGNAL SPEED</span><input id="signal-speed" type="range" min=".1" max="2" step=".1" value="1" style="width:100%;accent-color:var(--teal)"><b id="signal-speed-val" style="font:9px var(--mono);color:var(--teal)">1.0×</b>
+          </section>
+        </aside>
+        <div class="tagline">ENIGMA I · UKW-B · THREE-ROTOR<br>INTERACTIVE MUSEUM MODEL</div>
+        <div class="toast" id="toast"></div>
+      </div>
+      <div class="tooltip" id="tooltip"><b></b><span></span></div>
+    </div>
+  </body>
+</html>
