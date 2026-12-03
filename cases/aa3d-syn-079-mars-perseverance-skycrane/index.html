@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#1a120c" />
+    <title>Seven Minutes — Perseverance EDL</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Crect width=%2232%22 height=%2232%22 fill=%22%2316100c%22/%3E%3Cpath d=%22M8 24V8h12l-2 4H12v4h6v4h-6v4z%22 fill=%22%23f07a3b%22/%3E%3C/svg%3E" />
+    <script type="module" crossorigin src="./assets/index-DN07weaz.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-Yq3YLSrr.css">
+  </head>
+  <body>
+    <div id="app">
+      <header class="masthead">
+        <div class="brand"><span class="brand-mark">J</span><span>JEZERO FIELD NOTES</span></div>
+        <div class="masthead-center">MISSION 031 · MARS 2020</div>
+        <div class="masthead-right"><span class="live-dot"></span><span id="missionClock">SOL 0 · 00:00:00</span></div>
+      </header>
+
+      <main class="stage">
+        <div id="canvas-wrap" aria-label="Interactive 3D view of Perseverance landing on Mars">
+          <canvas id="scene"></canvas>
+          <div class="vignette"></div>
+          <div id="loading" class="loading">
+            <div class="loading-ring"></div>
+            <p>Acquiring telemetry…</p>
+          </div>
+          <div class="topline">
+            <div class="eyebrow"><span>EDL SEQUENCE</span><span class="divider"></span><span id="stagePhase">ENTRY</span></div>
+            <button id="briefBtn" class="outline-button">MISSION BRIEF <span>?</span></button>
+          </div>
+          <div class="title-block">
+            <p class="kicker">MARS 2020 · PERSEVERANCE</p>
+            <h1>Seven<br /><em>Minutes</em></h1>
+            <p class="deck">A guided descent through the most dangerous part of the journey to Jezero Crater.</p>
+          </div>
+          <div id="tooltip" class="tooltip"></div>
+          <div id="inspector" class="inspector" hidden>
+            <button class="inspector-close" id="closeInspector" aria-label="Close inspector">×</button>
+            <p class="eyebrow">COMPONENT</p>
+            <h3 id="inspectTitle"></h3>
+            <p id="inspectDesc"></p>
+            <div class="inspect-meta"><span id="inspectTag">EDL HARDWARE</span><span id="inspectStage"></span></div>
+          </div>
+          <div class="camera-tools">
+            <button data-camera="overview" class="tool active" title="Overview" aria-label="Overview camera">◉<span>Overview</span></button>
+            <button data-camera="parachute" class="tool" title="Parachute" aria-label="Parachute camera">⌁<span>Chute</span></button>
+            <button data-camera="descent" class="tool" title="Powered descent" aria-label="Powered descent camera">↓<span>Descent</span></button>
+            <button data-camera="touchdown" class="tool" title="Touchdown" aria-label="Touchdown camera">⌂<span>Touchdown</span></button>
+            <span class="tool-sep"></span>
+            <button id="resetCam" class="tool" title="Reset camera" aria-label="Reset camera">⟲</button>
+            <button id="expandBtn" class="tool" title="Expand view" aria-label="Toggle expanded view">⛶</button>
+          </div>
+          <div class="compass" aria-hidden="true"><span>N</span><i></i></div>
+        </div>
+
+        <aside class="sidebar">
+          <div class="tabs" role="tablist">
+            <button role="tab" aria-selected="true" data-tab="sequence" class="tab active">Sequence</button>
+            <button role="tab" aria-selected="false" data-tab="parts" class="tab">Parts <span id="partCount">0</span></button>
+          </div>
+          <div id="sequencePanel" class="tab-panel">
+            <div class="panel-heading">
+              <p class="eyebrow">FLIGHT EVENTS</p>
+              <span class="count" id="eventCounter">01 / 12</span>
+            </div>
+            <ol id="eventList" class="event-list"></ol>
+          </div>
+          <div id="partsPanel" class="tab-panel" hidden>
+            <div class="panel-heading">
+              <p class="eyebrow">SPACECRAFT INDEX</p>
+              <span class="count">SELECT TO LOCATE</span>
+            </div>
+            <div id="partList" class="part-list"></div>
+          </div>
+          <div class="status-card">
+            <div class="status-head"><p class="eyebrow">TELEMETRY</p><span class="signal">NOMINAL</span></div>
+            <div class="readouts">
+              <div><span>ALTITUDE</span><strong id="altitude">—</strong></div>
+              <div><span>VELOCITY</span><strong id="velocity">—</strong></div>
+              <div><span>RANGE</span><strong id="range">—</strong></div>
+            </div>
+          </div>
+        </aside>
+
+        <section class="transport" aria-label="Mission timeline">
+          <div class="transport-title">
+            <span class="eyebrow">MISSION PLAYHEAD</span>
+            <strong id="timeReadout">00:00</strong>
+            <span id="eventReadout">Atmospheric entry</span>
+          </div>
+          <div class="timeline-wrap">
+            <div class="ticks" id="ticks"></div>
+            <input id="timeline" type="range" min="0" max="1" step="0.0005" value="0" aria-label="Mission timeline" />
+            <div class="timeline-labels"><span>T+00:00</span><span>T+07:00</span></div>
+          </div>
+          <div class="transport-controls">
+            <button id="prevBtn" class="icon-button" aria-label="Previous event" title="Previous event (←)">⇤</button>
+            <button id="playBtn" class="play-button" aria-label="Play mission" title="Play / pause (Space)">
+              <span class="play-icon"></span>
+            </button>
+            <button id="nextBtn" class="icon-button" aria-label="Next event" title="Next event (→)">⇥</button>
+            <select id="speed" aria-label="Playback speed" title="Playback speed">
+              <option value="0.5">0.5×</option>
+              <option value="1" selected>1×</option>
+              <option value="2">2×</option>
+            </select>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <div id="briefModal" class="modal" role="dialog" aria-modal="true" aria-labelledby="briefTitle" hidden>
+      <div class="modal-card">
+        <button class="modal-close" id="closeBrief" aria-label="Close mission brief">×</button>
+        <p class="eyebrow">MISSION BRIEF · MARS 2020</p>
+        <h2 id="briefTitle">Seven minutes.<br />A thousand things that<br />must go right.</h2>
+        <p class="modal-lead">Perseverance entered the Martian atmosphere at nearly 20,000 km/h. Follow the entry, descent, and landing — scrub the timeline to inspect the spacecraft at any moment.</p>
+        <div class="brief-grid">
+          <div><span>01</span><h4>Scrub the descent</h4><p>Drag the timeline or select any event to jump through the EDL sequence.</p></div>
+          <div><span>02</span><h4>Examine the hardware</h4><p>Hover to identify a component. Click it to open the spacecraft inspector.</p></div>
+          <div><span>03</span><h4>Change your vantage</h4><p>Orbit the scene, or switch between the four mission camera presets.</p></div>
+        </div>
+        <div class="shortcuts">
+          <span><kbd>Space</kbd> Play / pause</span>
+          <span><kbd>←</kbd><kbd>→</kbd> Step events</span>
+          <span><kbd>F</kbd> Expand view</span>
+        </div>
+        <button class="primary-button" id="beginBtn">BEGIN BRIEFING <span>→</span></button>
+      </div>
+    </div>
+  </body>
+</html>

@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Interactive El Castillo at Chichén Itzá — scrub the equinox sun and watch the feathered serpent descend the north stair." />
+    <title>El Castillo · Equinox Serpent</title>
+    <script type="module" crossorigin src="./assets/index-BEmeqhGF.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-Byx2K-zk.css">
+  </head>
+  <body>
+    <div id="app">
+      <canvas id="scene" aria-label="Interactive 3D model of El Castillo at Chichén Itzá"></canvas>
+      <div id="loading" role="status">Raising the pyramid…</div>
+
+      <header class="title-chip" aria-live="polite">
+        <div class="eyebrow">CHICHÉN ITZÁ · YUCATÁN</div>
+        <h1>El Castillo</h1>
+        <div class="state-line">
+          <span class="dot" id="stateDot"></span>
+          <span id="stateText">Equinox alignment</span>
+          <span class="clock" id="clock">15:00</span>
+        </div>
+      </header>
+
+      <aside class="legend" id="legend" aria-hidden="true">
+        <div class="legend-title">Seven light triangles</div>
+        <div class="serpent-meter"><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
+        <div class="legend-caption">North balustrade · equinox projection</div>
+      </aside>
+
+      <nav class="presets" aria-label="Camera presets">
+        <button data-preset="overview" aria-label="Camera preset 1: Overview" class="active"><kbd>1</kbd>Overview</button>
+        <button data-preset="north" aria-label="Camera preset 2: North stair"><kbd>2</kbd>North stair</button>
+        <button data-preset="serpent" aria-label="Camera preset 3: Serpent head"><kbd>3</kbd>Serpent head</button>
+        <button data-preset="temple" aria-label="Camera preset 4: Temple crown"><kbd>4</kbd>Temple crown</button>
+        <button data-preset="shadow" aria-label="Camera preset 5: Shadow close-up"><kbd>5</kbd>Shadow</button>
+      </nav>
+
+      <div id="labels" class="labels-layer" aria-hidden="true"></div>
+
+      <section class="dock" aria-label="Sun and display controls">
+        <div class="control sun-control">
+          <div class="control-head">
+            <label for="altitude">Sun altitude</label>
+            <output id="altitudeValue" for="altitude">0°</output>
+          </div>
+          <input id="altitude" aria-label="Sun altitude in degrees, 0 to 90" type="range" min="0" max="90" step="0.5" value="0" />
+        </div>
+        <div class="control sun-control">
+          <div class="control-head">
+            <label for="azimuth">Azimuth</label>
+            <output id="azimuthValue" for="azimuth">90°</output>
+          </div>
+          <input id="azimuth" aria-label="Sun azimuth in degrees, 60 to 120" type="range" min="60" max="120" step="0.5" value="90" />
+        </div>
+        <div class="control actions">
+          <button id="equinox" class="primary" aria-label="Set equinox preset, altitude 0 degrees, azimuth 90 degrees">Equinox <kbd>E</kbd></button>
+          <button id="play" aria-label="Play or pause equinox sequence"><span id="playIcon">▶</span> Play equinox <kbd>Space</kbd></button>
+        </div>
+        <div class="control">
+          <label for="tier">Highlight tier</label>
+          <select id="tier" aria-label="Highlight a pyramid tier">
+            <option value="-1">All tiers</option>
+            <option value="0">Tier 1 · base</option>
+            <option value="1">Tier 2</option>
+            <option value="2">Tier 3</option>
+            <option value="3">Tier 4</option>
+            <option value="4">Tier 5</option>
+            <option value="5">Tier 6</option>
+            <option value="6">Tier 7</option>
+            <option value="7">Tier 8</option>
+            <option value="8">Tier 9 · crown</option>
+          </select>
+        </div>
+        <div class="toggles" role="group" aria-label="Display toggles">
+          <label><input type="checkbox" id="shadowToggle" checked aria-label="Toggle shadow projection" /> Shadow projection</label>
+          <label><input type="checkbox" id="wireToggle" aria-label="Toggle balustrade wireframe" /> Balustrade wireframe</label>
+          <label><input type="checkbox" id="labelToggle" checked aria-label="Toggle labels" /> Labels</label>
+        </div>
+      </section>
+
+      <div class="hint" id="hint">Drag to orbit · scroll to zoom · <kbd>+</kbd><kbd>−</kbd> zoom · <kbd>R</kbd> reset</div>
+    </div>
+  </body>
+</html>

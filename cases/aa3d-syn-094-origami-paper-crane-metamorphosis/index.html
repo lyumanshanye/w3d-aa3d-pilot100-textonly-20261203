@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Origami Metamorphosis</title>
+  <script type="module" crossorigin src="./assets/index-Cnmniv55.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-Cs_PA_O1.css">
+</head>
+<body>
+  <div id="app"></div>
+  <div id="loading" class="loading">
+    <div class="loading-mark"></div>
+    <div class="loading-text">Folding the paper…</div>
+  </div>
+  <div id="shader-error" class="shader-error" hidden>
+    <strong>Rendering unavailable</strong>
+    <p></p>
+    <small>Try a WebGL2-capable browser.</small>
+  </div>
+  <div id="hud-root" class="hud">
+    <header class="masthead">
+      <div class="kicker"><span>Paper Study No. 01</span><span>·</span><span>Washi &amp; Light</span></div>
+      <h1>Origami <em>Metamorphosis</em></h1>
+      <p class="lede">A flat square of washi remembers every crease, then becomes a crane.</p>
+    </header>
+
+    <aside class="panel steps-panel">
+      <div class="panel-label">Sequence</div>
+      <div class="step-head">
+        <span id="step-label" class="step-label">Step 1/12</span>
+        <span class="step-total">FOLDS</span>
+      </div>
+      <div class="progress"><div id="progress-fill" class="progress-fill"></div></div>
+      <div id="step-name" class="step-name">Fold in half</div>
+      <div id="status-line" class="status-line">Ready to fold</div>
+      <ol id="step-list" class="step-list" aria-label="Fold steps"></ol>
+    </aside>
+
+    <aside class="panel controls-panel">
+      <div class="panel-label">Controls</div>
+      <div class="row primary-row">
+        <button id="btn-next" class="btn primary" title="Space">Fold Next <kbd>Space</kbd></button>
+        <button id="btn-auto" class="btn" aria-pressed="false">Auto Fold</button>
+      </div>
+      <div class="row">
+        <button id="btn-reset" class="btn" title="R">Reset <kbd>R</kbd></button>
+        <button id="btn-flap" class="btn" title="F">Flap <kbd>F</kbd></button>
+        <button id="btn-crease" class="btn on" aria-pressed="true" title="C">Crease Pattern</button>
+      </div>
+      <div class="slider-block">
+        <label for="speed"><span>Fold Speed</span><span id="speed-val" class="val">1.0x</span></label>
+        <input id="speed" type="range" min="0.5" max="2" step="0.1" value="1" />
+      </div>
+      <div class="slider-block">
+        <label for="freq"><span>Flap Frequency</span><span id="freq-val" class="val">1.6 Hz</span></label>
+        <input id="freq" type="range" min="0.5" max="4" step="0.1" value="1.6" />
+      </div>
+      <div class="panel-label small">Camera</div>
+      <div class="row cam-row">
+        <button id="btn-top" class="btn chip">Top View</button>
+        <button id="btn-persp" class="btn chip active">Perspective</button>
+        <button id="btn-close" class="btn chip">Close-up</button>
+      </div>
+    </aside>
+
+    <footer class="hints">
+      <span><b class="mountain">▲</b> mountain crease</span>
+      <span><b class="valley">▼</b> valley crease</span>
+      <span class="hint-keys">drag to orbit · scroll to zoom</span>
+    </footer>
+  </div>
+</body>
+</html>

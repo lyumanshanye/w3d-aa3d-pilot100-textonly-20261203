@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#152426" />
+  <title>Gatun Locks — Panama Canal</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Crect width=%2232%22 height=%2232%22 fill=%22%23152425%22/%3E%3Cpath d=%22M5 20h22M9 13h14M12 6h8%22 stroke=%22%23e4b65f%22 stroke-width=%222%22/%3E%3C/svg%3E">
+  <script type="module" crossorigin src="./assets/index-BpOyxi9L.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-BNNuw3Xu.css">
+</head>
+<body>
+  <div id="app">
+    <canvas id="scene" aria-label="Interactive 3D model of the Gatun Locks"></canvas>
+    <header id="topbar">
+      <div class="brand">
+        <span class="brand-mark">GL</span>
+        <div><span class="eyebrow">PANAMA CANAL · 9°17′N 79°55′W</span><h1>Gatun Locks</h1></div>
+      </div>
+      <div class="status-cluster">
+        <div class="status"><span class="dot" id="liveDot"></span><span id="phaseText">Ship entering</span></div>
+        <div class="status"><span class="micro">LEVEL</span><b id="levelText">+0.6 m</b></div>
+        <div class="status"><span class="micro">CHAMBER</span><b id="chamberText">Lower</b></div>
+      </div>
+    </header>
+    <div id="labels" aria-hidden="true"></div>
+    <aside id="infoCard">
+      <span class="eyebrow">TWIN-CHAMBER TRANSIT</span>
+      <h2 id="infoTitle">Gatun Locks</h2>
+      <p id="infoBody">Three stepped chambers lift vessels 25.9 metres from the Atlantic to Gatun Lake.</p>
+      <div class="specs">
+        <div><span>CHAMBER</span><b>33.5 m wide</b></div>
+        <div><span>LIFT</span><b>~8.7 m / step</b></div>
+      </div>
+    </aside>
+    <div id="hint"><span class="key">SPACE</span> pause &nbsp; <span class="key">1–3</span> chambers &nbsp; <span class="key">DRAG</span> orbit</div>
+    <div id="loading"><div class="spinner"></div><span>Waking the locks…</span></div>
+
+    <footer id="controls">
+      <div class="control-group transport">
+        <button id="playBtn" class="primary" title="Play / pause cycle" aria-label="Pause cycle"><span class="icon" id="playIcon">❚❚</span></button>
+        <button id="resetBtn" class="icon-btn" title="Reset (R)" aria-label="Reset cycle">↺</button>
+        <div class="seg" id="speedGroup" role="group" aria-label="Simulation speed">
+          <button data-speed="1" class="active">1×</button><button data-speed="4">4×</button><button data-speed="16">16×</button>
+        </div>
+        <div class="readout"><span class="micro">CYCLE</span><b id="cycleText">00:00</b></div>
+      </div>
+      <div class="control-group chambers">
+        <span class="micro">CHAMBER</span>
+        <div class="seg" id="chamberGroup" role="group" aria-label="Chamber">
+          <button data-chamber="0" class="active">Lower</button><button data-chamber="1">Middle</button><button data-chamber="2">Upper</button>
+        </div>
+      </div>
+      <div class="control-group scrub-group">
+        <div class="scrub-label"><span class="micro">WATER LEVEL / CYCLE PROGRESS</span><b id="scrubValue">24%</b></div>
+        <input id="scrub" type="range" min="0" max="1000" value="240" aria-label="Water level and cycle progress" />
+        <div class="ticks"><span>LOW</span><span>GATE</span><span>HIGH</span></div>
+      </div>
+      <div class="control-group toggles">
+        <button id="gateBtn" class="toggle" title="Toggle gates (G)" aria-pressed="false"><span class="gate-glyph">⋈</span><span>Gates <b>Closed</b></span></button>
+        <button id="muleBtn" class="toggle on" title="Toggle mules"><span class="mule-glyph">▣</span><span>Mules <b>On</b></span></button>
+        <button id="labelsBtn" class="toggle on" title="Toggle labels (L)" aria-pressed="true"><span class="tag-glyph">⌖</span><span>Labels <b>On</b></span></button>
+      </div>
+      <div class="control-group view">
+        <span class="micro">VIEW</span>
+        <select id="cameraSelect" aria-label="Camera preset">
+          <option value="overview">Overview</option>
+          <option value="lower">Lower chamber</option>
+          <option value="mitre">Mitre gates</option>
+          <option value="bow">Ship bow</option>
+          <option value="control">Control house</option>
+          <option value="dusk">Dusk / festive</option>
+        </select>
+      </div>
+    </footer>
+  </div>
+</body>
+</html>

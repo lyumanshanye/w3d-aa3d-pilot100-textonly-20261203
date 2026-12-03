@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0b171d" />
+  <title>Berth Watch — Harbor Tug Pilot</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Crect width=%2232%22 height=%2232%22 fill=%22%230c1a21%22/%3E%3Cpath d=%22M6 22h20l-3 4H9zM9 10h14v10H9z%22 fill=%22%23f2bf3a%22/%3E%3C/svg%3E" />
+  <script type="module" crossorigin src="./assets/index-Cdgh6kkO.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-Dqwi6Pkb.css">
+</head>
+<body>
+  <div id="app">
+    <div id="loading"><div class="load-mark">BW</div><div>Preparing berth &amp; rigging lines…</div><div class="load-bar"><i></i></div></div>
+    <div id="fatal" hidden><h2>Harbor unavailable</h2><p id="fatal-msg"></p></div>
+  </div>
+  <div class="hud">
+    <header class="topbar">
+      <div class="brand"><b>BW</b><span>Berth Watch</span><small>CONTAINER TERMINAL / PIER 4</small></div>
+      <div class="status"><span class="live">Pilot aboard</span><span id="simtime">T+00:00</span><span>WX · NNE 04</span></div>
+    </header>
+    <section class="telemetry" aria-label="Tug telemetry">
+      <div class="panel-title">Pilot telemetry <span>01 / TUG</span></div>
+      <div class="readouts">
+        <div class="readout"><label>Tug speed</label><output id="speed">0.0</output><small>kn</small></div>
+        <div class="readout"><label>Heading</label><output id="heading">000°</output></div>
+        <div class="readout"><label>Quay gap</label><output id="gap">0.00</output><small>m</small></div>
+        <div class="readout"><label>Peak line</label><output id="tension">0.0</output><small>kN</small></div>
+      </div>
+      <div class="scoreline">
+        <div class="readout"><label>Docking score</label><output id="score">100</output></div>
+        <div class="meter"><i id="scorebar"></i></div>
+        <div class="contact" id="contact">NO CONTACT</div>
+      </div>
+    </section>
+    <aside class="controls" aria-label="Tug controls">
+      <div class="panel-title">Bridge controls <span>MANUAL</span></div>
+      <div class="control"><div class="control-head"><label for="throttle">Engine telegraph</label><output id="throttle-out"></output></div><input id="throttle" type="range" min="-1" max="1" step="0.01" value="0.12" /></div>
+      <div class="control"><div class="control-head"><label for="gimbal">Azimuth gimbal</label><output id="gimbal-out"></output></div><input id="gimbal" type="range" min="-0.6" max="0.6" step="0.01" value="0.1" /></div>
+      <div class="control"><div class="control-head"><label for="winch">Winch tension</label><output id="winch-out"></output></div><input id="winch" type="range" min="0" max="1" step="0.01" value="0.55" /></div>
+      <div class="winddial" id="winddial"><div class="compass"></div><div class="windtext" id="windtext"></div></div>
+      <div class="control"><div class="control-head"><label for="wind">Crosswind</label><output id="wind-out"></output></div><input id="wind" type="range" min="0" max="8" step="0.1" value="4.4" /></div>
+      <div class="control"><div class="control-head"><label for="current">Tidal current</label><output id="current-out"></output></div><input id="current" type="range" min="0.2" max="1.4" step="0.01" value="0.38" /></div>
+      <div class="section"><h3>Conditions preset</h3><div class="buttons presets"><button data-preset="Calm Dawn">Calm Dawn</button><button data-preset="Crosswind" class="active">Crosswind</button><button data-preset="Spring Tide">Spring Tide</button></div></div>
+      <div class="section"><h3>Viewpoint <output id="camstatus">CHASE</output></h3><div class="buttons cam-buttons"><button data-cam="Chase" class="active">Chase</button><button data-cam="Bridge">Bridge</button><button data-cam="Orbit">Orbit</button></div></div>
+      <div class="buttons" style="margin-top:10px"><button id="estop" class="emergency">Emergency stop · SPACE</button><button id="reset" style="grid-column:1/-1">Reset approach · R</button></div>
+    </aside>
+    <div class="help"><kbd>W/S</kbd> throttle <kbd>A/D</kbd> gimbal <kbd>Q/E</kbd> pods <kbd>C</kbd> camera <kbd>R</kbd> reset<span>DRAG TO ORBIT · SCROLL TO ZOOM</span></div>
+  </div>
+</body>
+</html>

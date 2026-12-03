@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#182224" />
+    <title>Falkirk Wheel · Rotating boat lift study</title>
+    <script type="module" crossorigin src="./assets/index-BLkPN93R.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-BOXKOM3m.css">
+  </head>
+  <body>
+    <div id="app">
+      <canvas id="scene" aria-label="Interactive 3D model of the Falkirk Wheel"></canvas>
+      <div id="vignette"></div>
+
+      <aside class="hud" aria-label="Model controls">
+        <header class="hud-head">
+          <div class="eyebrow"><span class="rule"></span>Scotland · 56°00′N</div>
+          <h1>Falkirk<br><em>Wheel</em></h1>
+          <p class="subtitle">Rotating boat lift study</p>
+        </header>
+
+        <div class="transfer-block">
+          <button id="transferBtn" class="transfer" aria-pressed="false">
+            <span class="progress-ring">
+              <svg viewBox="0 0 56 56" aria-hidden="true">
+                <circle class="ring-track" cx="28" cy="28" r="24"/>
+                <circle id="ringProgress" class="ring-fill" cx="28" cy="28" r="24"/>
+              </svg>
+              <span class="play-icon" aria-hidden="true"></span>
+            </span>
+            <span class="transfer-copy">
+              <span class="label">Transfer cycle</span>
+              <span id="cycleState" class="state">Ready · 90 sec</span>
+            </span>
+            <kbd>space</kbd>
+          </button>
+        </div>
+
+        <section class="control-section time-section">
+          <div class="control-head">
+            <label for="timeSlider">Time of day</label>
+            <output id="timeLabel" for="timeSlider">14:30</output>
+          </div>
+          <div class="time-row">
+            <input id="timeSlider" type="range" min="6" max="20" step="0.1" value="14.5" aria-label="Time of day" />
+            <span id="sunGlyph" class="sun-glyph" aria-hidden="true"></span>
+          </div>
+          <div class="time-ticks"><span>06</span><span>12</span><span>20</span></div>
+        </section>
+
+        <section class="control-section toggles" aria-label="View options">
+          <label class="toggle"><input id="cutawayToggle" type="checkbox" /><span class="switch"></span><span>Cutaway</span><kbd>C</kbd></label>
+          <label class="toggle"><input id="labelsToggle" type="checkbox" checked /><span class="switch"></span><span>Labels</span><kbd>L</kbd></label>
+          <label class="toggle"><input id="waterToggle" type="checkbox" /><span class="switch"></span><span>Water level</span><kbd>W</kbd></label>
+        </section>
+
+        <section class="control-section presets-section">
+          <div class="control-head"><span>Vantage</span><span class="tiny">Orbit · drag to explore</span></div>
+          <div class="presets" role="group" aria-label="Camera presets">
+            <button class="preset active" data-preset="0"><span>01</span>Overview</button>
+            <button class="preset" data-preset="1"><span>02</span>Wheel close</button>
+            <button class="preset" data-preset="2"><span>03</span>Aqueduct</button>
+            <button class="preset" data-preset="3"><span>04</span>Basin</button>
+          </div>
+        </section>
+
+        <footer class="hud-foot">
+          <span><i class="key">1–4</i> views</span>
+          <span><i class="key">R</i> reset</span>
+          <span><i class="key">±</i> zoom</span>
+        </footer>
+      </aside>
+
+      <div class="topbar">
+        <div class="brand-mark">FW</div>
+        <div class="topbar-copy">The Falkirk Wheel<br><span>Forth &amp; Clyde Canal / Union Canal</span></div>
+        <div id="status" class="status"><i></i><span>Live model</span></div>
+      </div>
+
+      <div class="elevation">
+        <span class="elevation-label">Level</span>
+        <div class="elevation-track"><div id="upperMarker" class="marker upper"><span>Upper</span></div><div id="lowerMarker" class="marker lower"><span>Basin</span></div></div>
+        <span id="angleReadout">000°</span>
+      </div>
+
+      <div id="labels" class="labels" aria-hidden="true"></div>
+      <div id="loading" class="loading"><span></span><p>Assembling the wheel</p></div>
+      <div class="grain"></div>
+    </div>
+  </body>
+</html>

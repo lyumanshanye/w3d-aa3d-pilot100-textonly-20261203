@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#02040a" />
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='10' fill='%232867ff'/%3E%3Cpath d='M2 16h8M22 16h8' stroke='%236ee7c0' stroke-width='2'/%3E%3C/svg%3E" />
+    <title>Magnetosphere Lab</title>
+    <script type="module" crossorigin src="./assets/index-CNmIcMS1.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-Dda5c9MU.css">
+  </head>
+  <body>
+    <main id="app">
+      <canvas id="scene" aria-label="Interactive 3D magnetosphere simulation"></canvas>
+
+      <div class="vignette"></div>
+
+      <aside class="panel panel-left" aria-label="Solar wind telemetry">
+        <div class="eyebrow"><span class="pulse"></span> Heliospheric observatory</div>
+        <h1>Magnetosphere<br /><em>under pressure</em></h1>
+        <p class="lede">Solar wind compresses the dayside, stretches the tail, and loads the aurora. Trigger a substorm to watch the field snap.</p>
+        <div class="rule"></div>
+        <div class="metric-grid">
+          <div class="metric">
+            <span class="metric-label">Solar wind</span>
+            <span class="metric-value"><b id="windValue">450</b><small>km/s</small></span>
+          </div>
+          <div class="metric">
+            <span class="metric-label">Kp index</span>
+            <span class="metric-value"><b id="kpValue">2.4</b><small>/ 9</small></span>
+          </div>
+          <div class="metric metric-wide">
+            <span class="metric-label">Substorm phase</span>
+            <span class="phase-readout" id="phaseValue">Quiet</span>
+          </div>
+        </div>
+        <label class="control-block" for="windSlider">
+          <span class="control-head"><span>Solar wind speed</span><output id="windOutput">450 km/s</output></span>
+          <input id="windSlider" type="range" min="300" max="800" value="450" step="5" />
+          <span class="range-labels"><span>300 · calm</span><span>800 · severe</span></span>
+        </label>
+        <div class="tail-meter">
+          <span class="control-head"><span>Magnetotail stretch</span><output id="tailOutput">31%</output></span>
+          <div class="meter"><i id="tailMeter"></i></div>
+        </div>
+        <div class="timeline" aria-label="Substorm timeline">
+          <div class="timeline-head"><span>Substorm cycle</span><span id="cycleTime">00:00</span></div>
+          <div class="timeline-track">
+            <i class="timeline-fill" id="timelineFill"></i>
+            <i class="timeline-marker" id="timelineMarker"></i>
+          </div>
+          <div class="timeline-phases"><span>Growth</span><span>Onset</span><span>Recovery</span></div>
+        </div>
+        <div class="keyhint"><kbd>Space</kbd> pause <span></span> <kbd>R</kbd> substorm</div>
+      </aside>
+
+      <aside class="panel panel-right" aria-label="Simulation controls">
+        <div class="eyebrow">Mission controls</div>
+        <button id="triggerBtn" class="trigger" type="button">
+          <span class="trigger-icon">↯</span>
+          <span><strong>Trigger substorm</strong><small>Release stored tail energy</small></span>
+        </button>
+        <label class="control-block compact" for="auroraSlider">
+          <span class="control-head"><span>Aurora intensity</span><output id="auroraOutput">35%</output></span>
+          <input id="auroraSlider" type="range" min="0" max="100" value="35" step="1" />
+        </label>
+        <div class="rule"></div>
+        <div class="section-label">Field topology</div>
+        <button id="fieldToggle" class="switch-row" type="button" role="switch" aria-checked="true">
+          <span>Magnetic field lines</span><i class="switch"><b></b></i>
+        </button>
+        <div class="legend">
+          <span><i style="--c:#4d9dff"></i>Quiet</span>
+          <span><i style="--c:#ff9d4d"></i>Stretched</span>
+          <span><i style="--c:#ffffff"></i>Reconnecting</span>
+        </div>
+        <div class="rule"></div>
+        <div class="section-label">Camera</div>
+        <div class="preset-grid">
+          <button type="button" data-preset="sunward" class="active">Sunward</button>
+          <button type="button" data-preset="tail">Tail</button>
+          <button type="button" data-preset="polar">Polar</button>
+          <button type="button" data-preset="free">Free</button>
+        </div>
+        <a class="status-tag" href="https://science.nasa.gov/sun/" target="_blank" rel="noreferrer"><span></span> Reduced MHD · live model</a>
+      </aside>
+
+      <div class="scene-title"><span>Dayside</span><i></i><span>Magnetopause</span><i></i><span>Magnetotail</span></div>
+      <div class="coords">SUNWARD <b>←</b> &nbsp; X <span id="cameraDist">7.5</span> R<sub>E</sub></div>
+      <div class="pause-overlay" id="pauseOverlay"><span>Paused</span><small>Press Space to resume</small></div>
+    </main>
+  </body>
+</html>

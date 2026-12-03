@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#161210" />
+    <title>Escapement — A Single Key</title>
+    <script type="module" crossorigin src="./assets/index--std8VNf.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-DqlGTNj-.css">
+  </head>
+  <body>
+    <div id="app">
+      <canvas id="scene" aria-label="Interactive cutaway of a grand piano action"></canvas>
+      <div class="grain" aria-hidden="true"></div>
+      <div class="vignette" aria-hidden="true"></div>
+
+      <header class="masthead">
+        <p class="eyebrow">An anatomy of touch</p>
+        <h1>Escapement <span>— A Single Key</span></h1>
+        <p class="deck">Follow one keystroke through the hidden mechanics of a grand piano.</p>
+      </header>
+
+      <aside class="readout" aria-live="polite">
+        <div class="readout-head"><span>Action telemetry</span><span id="phaseLabel">At rest</span></div>
+        <div class="meters">
+          <div><span>Key travel</span><b id="keyValue">0%</b><i><em id="keyBar"></em></i></div>
+          <div><span>Hammer velocity</span><b id="hammerValue">0.00</b><i><em id="hammerBar"></em></i></div>
+          <div><span>Damper</span><b id="damperValue">Down</b><i><em id="damperBar"></em></i></div>
+        </div>
+        <p class="hint" id="hint">Press <kbd>Space</kbd> or the key below. Drag to orbit, scroll to inspect.</p>
+      </aside>
+
+      <section class="inspector" id="inspector" aria-label="Selected part">
+        <button id="closeInspector" aria-label="Close part details">×</button>
+        <p class="eyebrow">Component study</p>
+        <h2 id="partName">The action</h2>
+        <p id="partDescription">Select any numbered component to study its role in the chain of touch.</p>
+        <div class="inspector-meta"><span id="partMaterial"></span><span id="partPivot"></span></div>
+      </section>
+
+      <nav class="presets" aria-label="Camera presets">
+        <button data-preset="side" class="active">Side</button>
+        <button data-preset="top">Top</button>
+        <button data-preset="front">Front</button>
+        <button data-preset="macro">Macro</button>
+      </nav>
+
+      <div class="console">
+        <button class="press" id="pressKey" aria-label="Press the key">
+          <span class="press-icon">↓</span>
+          <span>Press key<small>Space</small></span>
+        </button>
+        <label class="slider-control">
+          <span>Slow motion <b id="speedValue">0.35×</b></span>
+          <input id="speed" type="range" min="0.05" max="1" step="0.05" value="0.35" />
+        </label>
+        <label class="slider-control explode-control">
+          <span>Explode <b id="explodeValue">0%</b></span>
+          <input id="explode" type="range" min="0" max="1" step="0.01" value="0" />
+        </label>
+        <button class="toggle active" id="labelsToggle" aria-pressed="true"><span></span>Labels <small>L</small></button>
+        <button class="toggle" id="resetView" aria-label="Reset the action and camera"><span>↺</span>Reset <small>R</small></button>
+      </div>
+
+      <div class="label-layer" id="labelLayer" aria-hidden="true"></div>
+      <div class="mechanics" id="mechanics" aria-hidden="true"></div>
+      <div class="grab-hint">DRAG TO ORBIT <i></i> SCROLL TO INSPECT</div>
+      <div class="axis" aria-hidden="true"><span>KEY BED</span><i></i><span>HAMMER RAIL</span></div>
+    </div>
+  </body>
+</html>

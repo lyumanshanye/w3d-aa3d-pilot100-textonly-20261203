@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#0d0f14" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <title>Stratovolcano Cutaway — Eruption Lab</title>
+    <script type="module" crossorigin src="./assets/index-BA4sb9wS.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-DZXMtm_y.css">
+  </head>
+  <body>
+    <div id="app">
+      <div id="viewport" aria-label="Three-dimensional volcano simulation viewport"></div>
+      <div id="labels"></div>
+      <div class="vignette" aria-hidden="true"></div>
+      <div class="grain" aria-hidden="true"></div>
+      <header class="topbar">
+        <div class="brand">
+          <div class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 32 26"><path d="M2 24 13 3l4 8 3-5 10 18Z" /><path d="M13 3c1.7 1.3 3.1 2.2 4 3.5" /></svg>
+          </div>
+          <div>
+            <div class="eyebrow">VOLCANOLOGY / FIELD STUDY 041</div>
+            <h1>STRATOVOLCANO <span>CUTAWAY</span></h1>
+          </div>
+        </div>
+        <nav class="camera-nav" aria-label="Camera presets">
+          <span class="nav-label">VIEW</span>
+          <button type="button" class="cam-btn is-active" data-preset="Cutaway" aria-label="Camera preset: cutaway" aria-pressed="true">Cutaway</button>
+          <button type="button" class="cam-btn" data-preset="Summit" aria-label="Camera preset: summit">Summit</button>
+          <button type="button" class="cam-btn" data-preset="Plume" aria-label="Camera preset: plume">Plume</button>
+          <button type="button" class="cam-btn" data-preset="Caldera" aria-label="Camera preset: caldera">Caldera</button>
+          <button type="button" class="cut-btn is-active" id="cut-toggle" aria-label="Toggle cutaway clipping plane" aria-pressed="true">◧ Section</button>
+        </nav>
+      </header>
+
+      <aside class="panel left-panel" aria-label="Simulation controls">
+        <div class="panel-head"><span>CONTROL DECK</span><span class="panel-code">01/04</span></div>
+        <section class="gauge-section">
+          <div class="section-label"><span>CHAMBER PRESSURE</span><span id="pressure-state">STABLE</span></div>
+          <div class="gauge-wrap">
+            <div class="gauge" role="meter" id="pressure-gauge" aria-label="Chamber overpressure" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+              <svg viewBox="0 0 180 112" aria-hidden="true">
+                <defs><linearGradient id="gauge-grad" x1="0" x2="1"><stop offset="0" stop-color="#5f513b"/><stop offset=".6" stop-color="#c78336"/><stop offset="1" stop-color="#e05b24"/></linearGradient></defs>
+                <path class="gauge-track" d="M22 92 A70 70 0 0 1 158 92" />
+                <path class="gauge-fill" id="gauge-fill" d="M22 92 A70 70 0 0 1 158 92" pathLength="100" />
+                <g class="gauge-ticks">
+                  <line x1="22" y1="92" x2="31" y2="87"/><line x1="35" y1="67" x2="43" y2="71"/><line x1="58" y1="46" x2="64" y2="53"/><line x1="90" y1="22" x2="90" y2="31"/><line x1="122" y1="46" x2="116" y2="53"/><line x1="145" y1="67" x2="137" y2="71"/><line x1="158" y1="92" x2="149" y2="87"/>
+                </g>
+              </svg>
+              <div class="gauge-readout"><span id="gauge-value">0.00</span><small>ΔP / CRIT</small></div>
+            </div>
+            <div class="gauge-scale"><span>0</span><span class="crit-mark">0.72<br><i>BREACH</i></span><span>1.0</span></div>
+          </div>
+        </section>
+
+        <section class="slider-section">
+          <div class="slider-row">
+            <label for="column-slider"><span>COLUMN HEIGHT</span><output id="column-out" for="column-slider">18 km</output></label>
+            <input id="column-slider" type="range" min="5" max="35" value="18" step="1" aria-label="Target eruption column height in kilometers" />
+            <div class="range-marks"><span>5 km</span><span>VULCANIAN</span><span>PLINIAN</span><span>35 km</span></div>
+          </div>
+          <div class="slider-row">
+            <label for="viscosity-slider"><span>MAGMA VISCOSITY</span><output id="viscosity-out" for="viscosity-slider">1.0 ×</output></label>
+            <input id="viscosity-slider" type="range" min="0.4" max="2.5" value="1" step="0.1" aria-label="Magma viscosity multiplier" />
+            <div class="range-marks"><span>FLUID</span><span>STIFF</span></div>
+          </div>
+          <div class="slider-row">
+            <label for="wind-slider"><span>WIND SPEED</span><output id="wind-out" for="wind-slider">5 m/s</output></label>
+            <input id="wind-slider" type="range" min="0" max="24" value="5" step="1" aria-label="Wind speed in meters per second" />
+            <div class="range-marks"><span>CALM</span><span>WESTERLY</span></div>
+          </div>
+        </section>
+
+        <section class="stage-section">
+          <div class="section-label"><span>STAGE CONTROL</span><span>MANUAL OVERRIDE</span></div>
+          <div class="stage-buttons" role="group" aria-label="Simulation stage">
+            <button type="button" data-stage="Charging" aria-label="Set stage: charge" class="is-active"><i></i>Charge</button>
+            <button type="button" data-stage="Plinian" aria-label="Set stage: Plinian eruption" class="is-plinian"><i></i>Plinian</button>
+            <button type="button" data-stage="Collapse" aria-label="Set stage: caldera collapse" class="is-collapse"><i></i>Collapse</button>
+          </div>
+          <div class="stage-track" aria-hidden="true">
+            <div id="stage-progress"></div>
+            <span class="node n1"></span><span class="node n2"></span><span class="node n3"></span><span class="node n4"></span><span class="node n5"></span>
+          </div>
+          <div class="stage-names"><span>CHARGE</span><span>PLINIAN</span><span>COLLAPSE</span></div>
+        </section>
+      </aside>
+
+      <aside class="panel right-panel" aria-label="Live eruption metrics">
+        <div class="panel-head"><span>LIVE TELEMETRY</span><span class="live-dot"><i></i>REC</span></div>
+        <div class="stage-badge"><span>ACTIVE STAGE</span><strong id="stage-name">CHARGING</strong></div>
+        <div class="metrics">
+          <div class="metric"><span class="metric-label">OVERPRESSURE</span><span class="metric-value" id="m-pressure">0.00</span><span class="metric-unit">ΔP</span><div class="meter"><i id="meter-pressure"></i></div></div>
+          <div class="metric"><span class="metric-label">COLUMN HEIGHT</span><span class="metric-value" id="m-column">18.0</span><span class="metric-unit">KM</span><div class="meter"><i id="meter-column"></i></div></div>
+          <div class="metric"><span class="metric-label">PDC RUNOUT</span><span class="metric-value" id="m-pdc">0.0</span><span class="metric-unit">KM</span><div class="meter warm"><i id="meter-pdc"></i></div></div>
+          <div class="metric"><span class="metric-label">CALDERA DEPTH</span><span class="metric-value" id="m-caldera">0.00</span><span class="metric-unit">KM</span><div class="meter"><i id="meter-caldera"></i></div></div>
+        </div>
+        <div class="stratigraphy">
+          <div class="section-label"><span>STRATIGRAPHY</span><span>SECTION A–A′</span></div>
+          <div class="strata-bars" aria-label="Lithology legend">
+            <div class="stratum" style="--h:18%;--c:#5b4c3b"><span>TEPHRA</span></div>
+            <div class="stratum" style="--h:13%;--c:#786043"><span>ANDESITE</span></div>
+            <div class="stratum" style="--h:22%;--c:#3f3934"><span>BRECCIA</span></div>
+            <div class="stratum" style="--h:11%;--c:#8a6b3c"><span>ALTERED</span></div>
+            <div class="stratum" style="--h:28%;--c:#272422"><span>BASEMENT</span></div>
+          </div>
+        </div>
+        <div class="legend">
+          <span><i style="background:#bd6a30"></i>MAGMA</span>
+          <span><i style="background:#686055"></i>ASH</span>
+          <span><i style="background:#8d713f"></i>HYDROTHERMAL</span>
+        </div>
+        <div class="telemetry-foot">
+          <span>FPS <b id="fps">—</b></span><span>PARTICLES <b id="particles">0</b></span><span>ROOF <b id="roof">STABLE</b></span>
+        </div>
+      </aside>
+
+      <div class="scale-bar" aria-hidden="true"><span></span><b>500 m</b></div>
+      <div class="view-caption">
+        <span class="caption-index">FIG. 01</span>
+        <p>Oblique section through an andesitic stratovolcano. The cutaway exposes a shallow crustal reservoir, a central conduit, and radial sill network.</p>
+      </div>
+
+      <footer class="bottombar" aria-label="Playback timeline">
+        <div class="transport">
+          <button type="button" id="play-btn" class="icon-btn" aria-label="Pause simulation" aria-pressed="true">
+            <svg class="pause-icon" viewBox="0 0 20 20"><path d="M6 4h3v12H6zM11 4h3v12h-3z"/></svg>
+          </button>
+          <button type="button" id="restart-btn" class="icon-btn" aria-label="Restart simulation">
+            <svg viewBox="0 0 20 20"><path d="M4.3 7A6.3 6.3 0 1 1 3.8 11" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M4 3.5V7h3.5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>
+          </button>
+        </div>
+        <span class="timecode" id="timecode">T+ 00:00.0</span>
+        <div class="timeline-wrap">
+          <input id="timeline" type="range" min="0" max="120" value="0" step="0.1" aria-label="Simulation timeline scrubber" />
+          <div class="timeline-markers" aria-hidden="true"><span style="left:0%">CHARGE</span><span style="left:38%">PLINIAN</span><span style="left:72%">COLLAPSE</span><span style="left:100%">POST</span></div>
+        </div>
+        <div class="speed-group" role="group" aria-label="Playback speed">
+          <span>SPEED</span>
+          <button type="button" data-speed="0.5" aria-label="Set speed to 0.5 times">.5×</button>
+          <button type="button" data-speed="1" class="is-active" aria-label="Set speed to 1 times">1×</button>
+          <button type="button" data-speed="2" aria-label="Set speed to 2 times">2×</button>
+          <button type="button" data-speed="4" aria-label="Set speed to 4 times">4×</button>
+        </div>
+      </footer>
+      <div id="toast" class="toast" role="status" aria-live="polite"></div>
+    </div>
+  </body>
+</html>

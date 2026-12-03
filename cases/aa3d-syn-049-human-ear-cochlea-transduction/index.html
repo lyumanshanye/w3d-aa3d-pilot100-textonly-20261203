@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#0a0f14" />
+    <meta name="description" content="An interactive atlas of sound transduction through the human ear." />
+    <title>Ear · Transduction Atlas</title>
+    <script type="module" crossorigin src="./assets/index-DbHnpN3a.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-BnFpo3Bq.css">
+  </head>
+  <body>
+    <main id="app">
+      <div id="stage" aria-label="Interactive 3D ear anatomy"></div>
+      <div class="vignette" aria-hidden="true"></div>
+      <header class="masthead">
+        <div class="eyebrow"><span class="live-dot"></span>MECHANOSENSORY SYSTEM / 01</div>
+        <h1>Ear <em>·</em> Transduction Atlas</h1>
+        <p class="subtitle">Pressure becomes perception.</p>
+      </header>
+      <aside class="readout" aria-live="polite">
+        <div class="readout-rule"></div>
+        <span id="stationIndex">01 / 05</span>
+        <h2 id="stationName">Pinna</h2>
+        <p id="stationCopy">The outer ear gathers and focuses pressure waves.</p>
+        <dl>
+          <div><dt>Frequency</dt><dd id="freqReadout">1.2 kHz</dd></div>
+          <div><dt>Tonotopic peak</dt><dd id="peakReadout">68%</dd></div>
+          <div><dt>Pressure</dt><dd id="pressureReadout">+0.00 p</dd></div>
+        </dl>
+      </aside>
+      <div class="scale-note" aria-hidden="true"><span>THE HUMAN EAR</span><i></i><span>APPROX. 1:3</span></div>
+      <nav class="dock" aria-label="Transduction controls">
+        <div class="mode-switch" role="group" aria-label="View mode">
+          <button id="guidedBtn" class="active" type="button">Guided</button>
+          <button id="exploreBtn" type="button">Explore</button>
+        </div>
+        <button id="playBtn" class="icon-btn play" type="button" aria-label="Pause animation" title="Play / pause (Space)">
+          <span class="play-icon" aria-hidden="true"></span><span id="playLabel">Pause</span>
+        </button>
+        <label class="slider-group" for="frequency">
+          <span><b>Frequency</b><output id="freqOutput">1.2 kHz</output></span>
+          <input id="frequency" type="range" min="200" max="8000" step="10" value="1200" />
+          <span class="range-scale"><i>200</i><i>8k Hz</i></span>
+        </label>
+        <label class="slider-group" for="amplitude">
+          <span><b>Amplitude</b><output id="ampOutput">0.65</output></span>
+          <input id="amplitude" type="range" min="0" max="1" step="0.01" value="0.65" />
+          <span class="range-scale"><i>soft</i><i>strong</i></span>
+        </label>
+        <div class="station-control" role="group" aria-label="Station navigation">
+          <button id="prevBtn" class="icon-btn" type="button" aria-label="Previous station">◀</button>
+          <span><small>STATION</small><b id="stationShort">01 Pinna</b></span>
+          <button id="nextBtn" class="icon-btn" type="button" aria-label="Next station">▶</button>
+        </div>
+        <button id="resetBtn" class="icon-btn reset" type="button" aria-label="Reset view" title="Reset view (R)">↺</button>
+        <button id="guideBtn" class="text-btn" type="button">Field guide <kbd>G</kbd></button>
+      </nav>
+      <div id="toast" class="toast" role="status"></div>
+      <dialog id="guideModal" aria-labelledby="guideTitle">
+        <button id="closeGuide" class="modal-close" type="button" aria-label="Close field guide">×</button>
+        <div class="eyebrow">ANATOMY KEYS / FIELD GUIDE</div>
+        <h2 id="guideTitle">Trace the signal.</h2>
+        <p>Each structure transforms a physical pressure wave. Select a station to follow the path.</p>
+        <ol id="guideStations"></ol>
+        <div class="shortcuts"><span><kbd>Space</kbd> Pause</span><span><kbd>←</kbd><kbd>→</kbd> Stations</span><span><kbd>F</kbd> Frequency</span><span><kbd>R</kbd> Reset</span></div>
+      </dialog>
+      <noscript>This atlas requires JavaScript and WebGL.</noscript>
+    </main>
+  </body>
+</html>

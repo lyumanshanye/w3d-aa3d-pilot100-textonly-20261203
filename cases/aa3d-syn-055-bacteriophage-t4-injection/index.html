@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>T4 Phage — Injection Sequence</title>
+  <meta name="description" content="Interactive, scrubbable 3D model of T4 bacteriophage landing and injecting DNA." />
+  <script type="module" crossorigin src="./assets/index-c6UaDnfZ.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-d1lG7U_t.css">
+</head>
+<body>
+  <div id="app">
+    <canvas id="scene" aria-label="Interactive 3D T4 bacteriophage injection scene"></canvas>
+    <div id="labels" aria-hidden="true"></div>
+
+    <header class="masthead">
+      <div class="eyebrow">Structural biology · Interactive model</div>
+      <h1>T4 <em>Bacteriophage</em></h1>
+      <p>Injection sequence · <span id="phase-caption">Approach</span></p>
+    </header>
+
+    <aside class="focus-card" id="focus-card" aria-live="polite">
+      <div class="focus-top"><span class="mini-label">Focus</span><span class="live-dot"></span></div>
+      <h2 id="focus-name">Capsid</h2>
+      <p id="focus-desc">Prolate icosahedral protein shell that stores the viral genome.</p>
+      <div class="focus-meta"><span id="focus-action">Select a structure</span></div>
+    </aside>
+
+    <nav class="camera-tools" aria-label="Camera presets">
+      <button class="icon-btn" id="zoom-in" title="Zoom in" aria-label="Zoom in">+</button>
+      <button class="icon-btn" id="zoom-out" title="Zoom out" aria-label="Zoom out">−</button>
+      <button class="icon-btn" id="reset-view" title="Reset view (R)" aria-label="Reset view">⌂</button>
+      <div class="preset-row" role="group" aria-label="View presets">
+        <button class="preset active" data-preset="hero" title="Hero three-quarter (1)">Hero</button>
+        <button class="preset" data-preset="side" title="Side profile (2)">Side</button>
+        <button class="preset" data-preset="top" title="Top-down (3)">Top</button>
+        <button class="preset" data-preset="membrane" title="Membrane close-up (4)">Membrane</button>
+      </div>
+    </nav>
+
+    <footer class="timeline">
+      <div class="timeline-head">
+        <div class="chips" id="chips" role="group" aria-label="Injection phases"></div>
+        <div class="transport">
+          <button class="play-btn" id="play" aria-label="Play or pause">❚❚</button>
+          <div class="speed">
+            <label for="speed">Speed</label>
+            <select id="speed">
+              <option value="0.5">0.5×</option>
+              <option value="1" selected>1×</option>
+              <option value="2">2×</option>
+            </select>
+          </div>
+          <span class="time-readout" id="time-readout">00.0 / 32.0 s</span>
+        </div>
+      </div>
+      <div class="scrub-wrap">
+        <div class="ticks" id="ticks"></div>
+        <input type="range" id="scrub" min="0" max="1" step="0.0005" value="0" aria-label="Injection timeline" />
+      </div>
+      <div class="timeline-foot">
+        <span id="phase-detail">Fibers detect the host surface.</span>
+        <div class="foot-right">
+          <button class="toggle on" id="labels-toggle" aria-pressed="true">Labels <kbd>L</kbd></button>
+          <span class="keys"><kbd>Space</kbd> play · <kbd>←</kbd><kbd>→</kbd> scrub · <kbd>R</kbd> reset · <kbd>1–4</kbd> views</span>
+        </div>
+      </div>
+    </footer>
+    <div class="drag-hint" id="drag-hint">Drag to orbit · Scroll to zoom · Click to inspect</div>
+  </div>
+</body>
+</html>

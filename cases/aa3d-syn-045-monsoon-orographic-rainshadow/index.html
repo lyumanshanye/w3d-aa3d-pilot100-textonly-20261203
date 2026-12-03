@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#0d1516" />
+    <title>Orographic — Coastal Rain Shadow</title>
+    <script type="module" crossorigin src="./assets/index-Dcs3ZKzh.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-Bk4lXlIV.css">
+  </head>
+  <body>
+    <div id="app">
+      <div id="scene"></div>
+      <div class="grain"></div>
+      <header class="masthead">
+        <div class="kicker">FIELD STUDY · 09° N / 78° E</div>
+        <h1>Orographic</h1>
+        <p class="subtitle">A coastal mountain in monsoon</p>
+        <div class="live"><span class="live-dot"></span><span id="clock">SIMULATION LIVE</span></div>
+      </header>
+
+      <section class="panel controls" aria-label="Wind and ocean controls">
+        <div class="panel-heading">
+          <span class="index">01</span>
+          <h2>Monsoon controls</h2>
+        </div>
+        <div class="control">
+          <label for="wind">Wind speed <output id="windVal">14 m/s</output></label>
+          <input id="wind" type="range" min="0" max="25" step="0.5" value="14" />
+          <div class="scale"><span>calm</span><span>gale</span></div>
+        </div>
+        <div class="control">
+          <label for="sst">Sea-surface temp <output id="sstVal">26.5 °C</output></label>
+          <input id="sst" type="range" min="18" max="32" step="0.5" value="26.5" />
+          <div class="scale"><span>cool</span><span>warm</span></div>
+        </div>
+        <div class="control">
+          <label for="humidity">Relative humidity <output id="humVal">78 %</output></label>
+          <input id="humidity" type="range" min="40" max="100" step="1" value="78" />
+          <div class="scale"><span>dry</span><span>saturated</span></div>
+        </div>
+        <div class="transport">
+          <button id="play" class="primary" aria-label="Pause simulation"><span class="icon">Ⅱ</span><span>Pause</span></button>
+          <button id="reset" aria-label="Reset simulation">↺ Reset</button>
+        </div>
+        <div class="scrub">
+          <div class="scrub-labels"><label for="traverse">Air parcel traverse</label><output id="traverseVal">42%</output></div>
+          <input id="traverse" type="range" min="0" max="100" step="0.5" value="42" />
+          <div class="scale"><span>ocean</span><span>crest</span><span>basin</span></div>
+        </div>
+      </section>
+
+      <section class="panel readouts" aria-label="Live field measurements">
+        <div class="panel-heading">
+          <span class="index">02</span>
+          <h2>Field readings</h2>
+        </div>
+        <div class="reading">
+          <div><span class="reading-label">Condensation altitude</span><span class="reading-value" id="lcl">—</span></div>
+          <canvas class="spark" id="sparkLcl" width="240" height="42"></canvas>
+        </div>
+        <div class="reading">
+          <div><span class="reading-label">Windward rainfall</span><span class="reading-value" id="rain">—</span></div>
+          <canvas class="spark" id="sparkRain" width="240" height="42"></canvas>
+        </div>
+        <div class="reading">
+          <div><span class="reading-label">Leeward humidity</span><span class="reading-value" id="leeRh">—</span></div>
+          <canvas class="spark" id="sparkRh" width="240" height="42"></canvas>
+        </div>
+        <div class="reading">
+          <div><span class="reading-label">Rain-shadow index</span><span class="reading-value" id="shadow">—</span></div>
+          <canvas class="spark" id="sparkShadow" width="240" height="42"></canvas>
+        </div>
+        <div class="soak">
+          <span>SAVANNA SOAK</span>
+          <div class="soak-track"><div id="soakFill"></div></div>
+        </div>
+      </section>
+
+      <nav class="camera-dock" aria-label="Camera presets">
+        <button data-cam="0" class="active"><kbd>1</kbd> Oblique</button>
+        <button data-cam="1"><kbd>2</kbd> Windward</button>
+        <button data-cam="2"><kbd>3</kbd> Basin</button>
+        <button id="compare"><span class="split-icon"></span>Compare sides</button>
+      </nav>
+
+      <div class="compare-view" id="compareView" aria-hidden="true">
+        <div class="compare-pane">
+          <span>WINDWARD · 1,840 m</span>
+          <b>Orographic lift</b>
+          <small>Moist air rises · cloud builds · rain falls</small>
+        </div>
+        <div class="compare-pane lee">
+          <span>LEEWARD · 620 m</span>
+          <b>Rain shadow</b>
+          <small>Sinking air · RH below 25% · virga only</small>
+        </div>
+      </div>
+      <div class="compare-divider" id="compareDivider"><span>COMPARE SIDES</span></div>
+
+      <button class="guide-toggle" id="guideToggle">Field guide <span>↗</span></button>
+      <div class="guide-modal" id="guideModal" role="dialog" aria-modal="true" aria-labelledby="guideTitle">
+        <div class="guide-card">
+          <button class="guide-close" id="guideClose" aria-label="Close field guide">×</button>
+          <div class="kicker">FIELD GUIDE · 03</div>
+          <h2 id="guideTitle">Why one slope is green<br />and the other is ochre.</h2>
+          <div class="guide-grid">
+            <article>
+              <span class="guide-num">01</span>
+              <h3>Orographic lift</h3>
+              <p>Moist ocean air meets the coastal range and is forced upward. It cools at the dry adiabatic rate, 9.8 °C per km, until it reaches the lifting condensation level. Above that altitude, latent heat slows cooling to about 5.5 °C per km — and cloud water condenses.</p>
+            </article>
+            <article>
+              <span class="guide-num">02</span>
+              <h3>Cloudburst</h3>
+              <p>Supersaturation drives coalescence. Puffs grow and darken, and rain begins as the parcel approaches the crest. Warm sea-surface temperatures and strong winds feed more vapour into the lift, deepening the cloudburst.</p>
+            </article>
+            <article>
+              <span class="guide-num">03</span>
+              <h3>Rain shadow</h3>
+              <p>Descending on the far side, the parcel warms at the dry rate. Its relative humidity collapses and its cloud droplets evaporate. Rain becomes sparse virga that rarely reaches the arid basin floor.</p>
+            </article>
+          </div>
+          <div class="guide-foot">Steer the wind, sea temperature and humidity. Watch the atmosphere answer within a few seconds.</div>
+        </div>
+      </div>
+      <div class="toast" id="toast"></div>
+    </div>
+  </body>
+</html>

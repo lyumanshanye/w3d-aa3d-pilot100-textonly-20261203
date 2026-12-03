@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#050811" />
+    <title>Roche Limit — Tidal Disruption</title>
+    <!-- styles imported by main.js -->
+    <script type="module" crossorigin src="./assets/index-BfaG9sc3.js"></script>
+  </head>
+  <body>
+    <div id="app">
+      <canvas id="scene" aria-label="Icy moon spiraling into a gas giant"></canvas>
+      <div class="vignette"></div>
+      <header class="masthead">
+        <div class="eyebrow"><span class="dot"></span> ORBITAL DISRUPTION STUDY · KEPLER-47c</div>
+        <h1>Roche <i>Limit</i></h1>
+        <p>An icy moon's last orbits, rendered as a tidal autopsy.</p>
+      </header>
+      <aside class="telemetry" aria-live="polite">
+        <div class="telemetry-top"><span>LIVE TELEMETRY</span><span class="pulse"></span></div>
+        <div class="readout"><label>ORBITAL RADIUS</label><span id="readout-radius">—</span></div>
+        <div class="readout"><label>AXIS RATIO</label><span id="readout-ratio">—</span></div>
+        <div class="readout"><label>MOON INTEGRITY</label><span id="readout-integrity">—</span></div>
+        <div class="meter"><span id="integrity-bar"></span></div>
+        <div class="telemetry-note" id="telemetry-note">Stable cryosphere</div>
+      </aside>
+      <section class="camera-dock" aria-label="Camera presets">
+        <span class="dock-label">VIEW</span>
+        <button data-camera="establishing" class="active">Establishing</button>
+        <button data-camera="edge">Edge-on</button>
+        <button data-camera="top">Top-down</button>
+        <button data-camera="closeup">Fracture</button>
+      </section>
+      <div class="ring-labels" id="ring-labels">
+        <div class="ring-label" data-ring="ringInner"><b>RING A</b><span>1.80–2.20 R<sub>♃</sub></span></div>
+        <div class="ring-label" data-ring="ringMid"><b>RING B</b><span>2.20–2.65 R<sub>♃</sub></span></div>
+        <div class="ring-label" data-ring="ringOuter"><b>RING C</b><span>2.65–3.12 R<sub>♃</sub></span></div>
+        <div class="ring-label braided" data-ring="ringBraided"><b>BRAIDED WAVE</b><span>resonant density</span></div>
+      </div>
+      <div class="hint">Drag to orbit <span>·</span> Scroll to zoom</div>
+      <footer class="control-deck">
+        <div class="transport">
+          <button id="play" class="play" aria-label="Pause timeline"><span id="play-icon">❚❚</span></button>
+          <div class="phase-readout">
+            <span class="phase-index" id="phase-index">01</span>
+            <div><span class="phase-name" id="phase-name">Approach</span><span class="phase-sub" id="phase-sub">Outer orbit · stable</span></div>
+          </div>
+          <div class="timecode"><span id="timecode">00:00</span><small>T + elapsed</small></div>
+        </div>
+        <div class="timeline-wrap">
+          <div class="timeline-labels" aria-hidden="true"><span>APPROACH</span><span>STRETCH</span><span>FRACTURE</span><span>RING</span></div>
+          <input id="timeline" type="range" min="0" max="1000" value="0" aria-label="Timeline progress" />
+          <div class="markers" id="markers" aria-hidden="true"><i style="left:0%"></i><i style="left:30%"></i><i style="left:55%"></i><i style="left:72%"></i><i style="left:100%"></i></div>
+          <div class="timeline-foot"><span id="progress-label">TIDAL APPROACH</span><span id="progress-pct">0%</span></div>
+        </div>
+        <div class="settings">
+          <label class="control-group"><span class="control-label">MOON DENSITY <output id="density-out">1.00 g/cm³</output></span><input id="density" type="range" min="40" max="180" value="100" aria-label="Moon density" /></label>
+          <label class="control-group compact"><span class="control-label">SPEED</span><select id="speed" aria-label="Simulation speed"><option value="0.25">0.25×</option><option value="0.5">0.5×</option><option value="1" selected>1×</option><option value="2">2×</option><option value="4">4×</option></select></label>
+          <label class="toggle"><input id="vectors" type="checkbox" /><span class="switch"></span>Tidal vectors</label>
+          <label class="toggle"><input id="labels" type="checkbox" /><span class="switch"></span>Ring labels</label>
+        </div>
+      </footer>
+      <div class="loading" id="loading"><div class="loader-ring"></div><span>Calibrating tidal field</span></div>
+    </div>
+  </body>
+</html>

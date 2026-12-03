@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#071521" />
+    <title>Convergence — Rogue Wave Observatory</title>
+    <script type="module" crossorigin src="./assets/index-COOJIqyk.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-AeWhgyPn.css">
+  </head>
+  <body>
+    <div id="app">
+      <canvas id="scene" aria-label="Interactive open-ocean rogue wave simulation"></canvas>
+      <div id="loading">Reading the sea state<span>···</span></div>
+      <header class="topbar">
+        <div class="brand"><span class="brand-mark"></span>PELAGIC / 47°N</div>
+        <div class="telemetry"><span class="live-dot"></span><span id="status">SIMULATION LIVE</span></div>
+      </header>
+      <aside id="hud" aria-label="Wave controls">
+        <div class="hud-scroll">
+          <div class="eyebrow">Sea state experiment 03</div>
+          <h1>Convergence</h1>
+          <p class="subtitle">Three crossing swell trains. One meeting point. Tune the interference to raise a rogue crest.</p>
+          <div class="readout">
+            <div class="readout-main"><span class="readout-label">Local wave height</span><strong id="wave-height">0.0 <small>m</small></strong></div>
+            <div class="readout-ratio" id="ratio">0.0×</div>
+          </div>
+          <div class="focus-block">
+            <div class="control-head"><label for="focus">Focusing</label><output id="focus-value">0.72</output></div>
+            <input id="focus" class="focus-range" type="range" min="0" max="1" step="0.01" value="0.72" />
+            <div class="range-labels"><span>Dispersed</span><span>Converged</span></div>
+          </div>
+          <div class="preset-row">
+            <button class="preset" data-preset="calm" type="button">Calm</button>
+            <button class="preset" data-preset="crossing" type="button">Crossing</button>
+            <button class="preset" data-preset="rogue" type="button">Rogue focus</button>
+          </div>
+          <div class="section-head"><span>Swell trains</span><span class="section-meta">λ / A / θ</span></div>
+          <div id="train-controls"></div>
+          <div class="action-row">
+            <button id="pause" class="button" type="button"><span id="pause-icon">Ⅱ</span> Pause <kbd>space</kbd></button>
+            <button id="reset" class="button" type="button">Reset <kbd>R</kbd></button>
+          </div>
+          <div class="camera-row">
+            <label for="camera-preset">Camera</label>
+            <select id="camera-preset">
+              <option value="orbit">Orbit</option>
+              <option value="side">Side</option>
+              <option value="top">Top</option>
+              <option value="focus">Focus</option>
+            </select>
+          </div>
+          <div class="hud-footer"><span>Drag to orbit · Scroll to zoom</span><span>↑ ↓ ← → orbit</span></div>
+        </div>
+      </aside>
+      <div class="right-rail">
+        <div class="compass"><span>N</span><div class="compass-ring"><i></i></div></div>
+        <div class="vertical-label">OPEN OCEAN · SWELL FIELD</div>
+      </div>
+      <div class="bottom-bar">
+        <div><span class="label">TRIPLE SWELL</span><span id="train-summary">A 07 · B 09 · C 05 m</span></div>
+        <div class="scale"><span>SEA LEVEL</span><i></i><span>25 m CREST</span></div>
+        <div><span class="label">WIND</span><span>NW 24 kt</span></div>
+      </div>
+    </div>
+  </body>
+</html>

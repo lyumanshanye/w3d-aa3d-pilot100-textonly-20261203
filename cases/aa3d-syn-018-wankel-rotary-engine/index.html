@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#0b0c0d" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <title>Wankel 13B · Cutaway Study</title>
+    <script type="module" crossorigin src="./assets/index-CA4e6fyx.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-CC_VyOE7.css">
+  </head>
+  <body>
+    <div id="app">
+      <canvas id="stage" aria-label="Interactive 3D Wankel rotary engine"></canvas>
+      <div id="hud">
+        <header class="brand">
+          <div class="kicker">ROTARY STUDY / UNIT 13</div>
+          <h1>WANKEL<span>°</span></h1>
+          <p>An exposed single-rotor study. Orbit, rotation and combustion in one continuous machine.</p>
+        </header>
+        <section class="panel controls" aria-label="Engine controls">
+          <div class="row title-row"><span>DRIVE PARAMETERS</span><span id="state-badge" class="badge">RUNNING</span></div>
+          <label class="control">
+            <span class="label">SHAFT SPEED <output id="rpm-out">2200 RPM</output></span>
+            <input id="rpm" type="range" min="300" max="9000" step="10" value="2200" />
+          </label>
+          <label class="control">
+            <span class="label">PHASE SCRUB <output id="theta-out">0°</output></span>
+            <input id="theta" type="range" min="0" max="720" step="0.5" value="0" />
+            <div class="ticks"><span>0°</span><span>180</span><span>360</span><span>540</span><span>720</span></div>
+          </label>
+          <div class="button-row">
+            <button id="play" class="primary" title="Play / pause (Space)"><span class="icon">Ⅱ</span> PAUSE</button>
+            <button id="step" title="Advance 5 degrees">STEP +5°</button>
+            <button id="reset" title="Reset (R)">RESET</button>
+          </div>
+          <div class="legend" id="legend">
+            <div class="chip intake" data-phase="intake"><i></i><span>INTAKE</span><b>0–180°</b></div>
+            <div class="chip compression" data-phase="compression"><i></i><span>COMPRESS</span><b>180–360°</b></div>
+            <div class="chip ignition" data-phase="ignition"><i></i><span>IGNITION</span><b>360–540°</b></div>
+            <div class="chip exhaust" data-phase="exhaust"><i></i><span>EXHAUST</span><b>540–720°</b></div>
+          </div>
+        </section>
+        <aside class="panel views" aria-label="Visualization settings">
+          <div class="row title-row"><span>INSPECTION</span><span class="live"><i></i>LIVE</span></div>
+          <div class="toggle-row">
+            <button id="cutaway" class="toggle active" title="Cutaway (C)">CUTAWAY <kbd>C</kbd></button>
+            <button id="explode-toggle" class="toggle" title="Exploded view (E)">EXPLODE <kbd>E</kbd></button>
+          </div>
+          <label class="control compact">
+            <span class="label">EXPLODED <output id="explode-out">0%</output></span>
+            <input id="explode" type="range" min="0" max="100" step="1" value="0" />
+          </label>
+          <div class="preset-label">CAMERA PRESET</div>
+          <div class="presets">
+            <button data-preset="hero" class="active">HERO <kbd>1</kbd></button>
+            <button data-preset="face">FACE-ON <kbd>2</kbd></button>
+            <button data-preset="macro">ROTOR-MACRO <kbd>3</kbd></button>
+            <button data-preset="shaft">SHAFT-AXIS <kbd>4</kbd></button>
+          </div>
+        </aside>
+        <div class="telemetry panel">
+          <div class="telemetry-title">CHAMBER TELEMETRY <span>REAL-TIME SOLVER</span></div>
+          <div class="telemetry-grid">
+            <div><span>ROTOR θ</span><b id="rotor-angle">0.0°</b></div>
+            <div><span>ECCENTRIC</span><b id="eccentric">−</b></div>
+            <div><span>SEAL GAP</span><b id="seal-gap">0.00 mm</b></div>
+            <div><span>CHAMBER</span><b id="live-phase">INTAKE</b></div>
+          </div>
+          <div class="bars"><div id="chamber-bars"></div></div>
+        </div>
+        <div class="thesis"><span>01</span> THE TRIANGLE<br>DOES NOT SPIN<br>ON ITS CENTER.</div>
+        <div class="footer-hint">DRAG TO ORBIT · SCROLL TO ZOOM · DOUBLE-CLICK TO RECENTER</div>
+        <div id="callouts" aria-hidden="true"></div>
+      </div>
+      <div id="loading"><div class="load-mark"></div><span>ASSEMBLING ROTOR</span></div>
+    </div>
+  </body>
+</html>

@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#090e14" />
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Crect width=%2232%22 height=%2232%22 fill=%22%23080d12%22/%3E%3Cpath d=%22M8 25C8 14 13 8 24 7%22 stroke=%22%23d89776%22 fill=%22none%22/%3E%3C/svg%3E" />
+    <title>Tendon Atlas — Human Grasp</title>
+    <script type="module" crossorigin src="./assets/index-5Uz4vT3b.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-D2Pc3xI8.css">
+  </head>
+  <body>
+    <canvas id="stage" aria-label="Interactive anatomical model of the human hand and forearm"></canvas>
+    <div class="vignette"></div>
+
+    <header class="masthead">
+      <div class="kicker"><span class="mark"></span> ANATOMICAL STUDY · 07</div>
+      <h1>Tendon Atlas<span> — Human Grasp</span></h1>
+      <p class="subtitle">A live study of flexion, excursion &amp; carpal mechanics</p>
+    </header>
+
+    <aside class="panel" aria-label="Atlas controls">
+      <section class="readout">
+        <div>
+          <span class="eyebrow">Current pose</span>
+          <strong id="poseLabel">Precision pinch</strong>
+        </div>
+        <span id="gripValue" class="number">0.15</span>
+      </section>
+
+      <section class="control">
+        <div class="label-row">
+          <label for="grip">Grip</label>
+          <span>Pinch <i>→</i> Power</span>
+        </div>
+        <input id="grip" type="range" min="0" max="1" step="0.01" value="0.15" aria-label="Grip parameter" />
+      </section>
+
+      <section class="control">
+        <div class="label-row">
+          <label for="wrist">Wrist flex</label>
+          <span id="wristValue">−8°</span>
+        </div>
+        <input id="wrist" type="range" min="-1" max="1" step="0.01" value="-0.23" aria-label="Wrist flex" />
+      </section>
+
+      <section class="layers">
+        <div class="section-title"><span>Layers</span><span>Visibility</span></div>
+        <div class="layer-grid" id="layers"></div>
+      </section>
+
+      <section class="presets">
+        <div class="section-title"><span>Grasp presets</span><span>Keys 1–4</span></div>
+        <div class="preset-grid" id="graspPresets" role="group">
+          <button data-grasp="pinch" class="active"><b>01</b><span>Precision<br />Pinch</span></button>
+          <button data-grasp="power"><b>02</b><span>Power<br />Grip</span></button>
+          <button data-grasp="open"><b>03</b><span>Open<br />Palm</span></button>
+          <button data-grasp="tunnel"><b>04</b><span>Carpal Tunnel<br />View</span></button>
+        </div>
+      </section>
+
+      <section class="stations">
+        <div class="section-title"><span>Camera stations</span><span>Orbit enabled</span></div>
+        <div class="station-row">
+          <button data-view="volar">Volar</button>
+          <button data-view="dorsal">Dorsal</button>
+          <button data-view="radial">Radial</button>
+          <button data-view="tunnel">Tunnel</button>
+        </div>
+      </section>
+
+      <footer class="panel-foot">
+        <span><kbd>G</kbd> cycle grip</span>
+        <span><kbd>L</kbd> layers</span>
+        <span><kbd>Space</kbd> pause</span>
+        <span><kbd>R</kbd> reset</span>
+      </footer>
+    </aside>
+
+    <div class="annotations" id="annotations" aria-hidden="true">
+      <div class="annotation flexor"><i></i><span>FDS / FDP flexor bundle</span></div>
+      <div class="annotation pulley"><i></i><span>A2 annular pulley</span></div>
+      <div class="annotation nerve"><i></i><span>Median nerve · carpal tunnel</span></div>
+    </div>
+
+    <div class="scale-readout">
+      <span class="live-dot"></span>
+      <span id="excursion">Excursion 0.00 mm</span>
+      <span class="divider"></span>
+      <span id="fps">LIVE</span>
+    </div>
+
+    <div class="loading" id="loading">
+      <div class="loading-mark"></div>
+      <p>Mapping flexor architecture</p>
+    </div>
+
+  </body>
+</html>

@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Ccircle cx=%2716%27 cy=%2716%27 r=%277%27 fill=%27%236ff3ff%27/%3E%3C/svg%3E" />
+    <title>Pulsar Lighthouse — Neutron Star Observatory</title>
+    <script type="module" crossorigin src="./assets/index-CclIvw8r.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-Dxu5q3d3.css">
+  </head>
+  <body>
+    <div id="app">
+      <canvas id="scene"></canvas>
+      <div id="flash"></div>
+      <div id="vignette"></div>
+
+      <header id="topbar">
+        <div class="brand">
+          <div class="brand-mark"><i></i><i></i><i></i></div>
+          <div>
+            <h1>PULSAR <span>OBSERVATORY</span></h1>
+            <p>PSR J0030+0451 · real-time magnetosphere model</p>
+          </div>
+        </div>
+        <div id="readouts">
+          <div><span>OBSERVER</span><b>4.0 R<sub>★</sub></b></div>
+          <div><span>PHASE</span><b id="phaseRead">0.000</b></div>
+          <div><span>FPS</span><b id="fpsRead">60</b></div>
+        </div>
+      </header>
+
+      <aside id="rail">
+        <div class="rail-head">
+          <span class="eyebrow">CONTROL DECK</span>
+          <span class="chip">LIVE</span>
+        </div>
+
+        <section class="panel">
+          <div class="panel-title"><span>SPIN PERIOD</span><b id="periodValue">1.40 s</b></div>
+          <input id="period" type="range" min="0" max="1000" value="617" />
+          <div class="ticks"><span>1.4 ms</span><span>8 s</span></div>
+          <p class="hint" id="periodHint">Neutron star rotation period. Drag toward the left for millisecond pulsar speeds.</p>
+        </section>
+
+        <section class="panel">
+          <div class="panel-title"><span>DIPOLE TILT</span><b id="tiltValue">30.0°</b></div>
+          <input id="tilt" type="range" min="0" max="90" step="1" value="30" />
+          <div class="ticks"><span>aligned</span><span>orthogonal</span></div>
+        </section>
+
+        <section class="panel">
+          <div class="panel-title"><span>BEAM INTENSITY</span><b id="beamValue">1.00×</b></div>
+          <input id="beam" type="range" min="0" max="2" step="0.01" value="1" />
+        </section>
+
+        <button id="pauseBtn" class="pause"><span class="pause-icon"></span><span id="pauseLabel">PAUSE SIMULATION</span><kbd>Space</kbd></button>
+
+        <section class="pulse-card">
+          <div class="panel-title"><span>PULSE MONITOR</span><b id="signalValue">—</b></div>
+          <canvas id="pulseCanvas" width="620" height="180"></canvas>
+          <div class="pulse-foot"><span>RX SIGNAL · LOS</span><span class="live-dot">LIVE</span></div>
+        </section>
+
+        <section class="presets">
+          <div class="panel-title"><span>VIEWPOINT</span><b id="presetName">BEAM-RIDER</b></div>
+          <div class="preset-grid">
+            <button data-preset="wide"><kbd>1</kbd>Wide</button>
+            <button data-preset="pole"><kbd>2</kbd>Pole-on</button>
+            <button data-preset="equator"><kbd>3</kbd>Equatorial</button>
+            <button data-preset="rider"><kbd>4</kbd>Beam-rider</button>
+          </div>
+          <button id="followBtn" class="follow" aria-pressed="true">◎ Follow pulsar</button>
+        </section>
+      </aside>
+
+      <footer id="bottombar">
+        <div id="starInfo"><span class="eyebrow">STAR SURFACE</span><b id="starRead">raycast idle</b></div>
+        <div class="hint-row"><span>Drag to orbit</span><span>Scroll to zoom</span><span>↑↓←→ orbit</span></div>
+        <div class="bottom-btns">
+          <button id="viz-toggle" class="ghost" aria-pressed="true" title="Toggle overlays">◫ Overlays</button>
+          <button id="soundBtn" class="ghost" aria-pressed="false">◉ RECEIVER AUDIO OFF</button>
+        </div>
+      </footer>
+    </div>
+  </body>
+</html>

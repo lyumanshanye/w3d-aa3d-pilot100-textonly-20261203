@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#e9e1cf" />
+    <title>Tower Bridge • Bascule study</title>
+    <script type="module" crossorigin src="./assets/index-Clg62_9q.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-CoCEExaC.css">
+  </head>
+  <body>
+    <div id="app">
+      <canvas id="scene" aria-label="Interactive 3D Tower Bridge bascule scene"></canvas>
+      <div class="grain" aria-hidden="true"></div>
+      <header class="masthead">
+        <div class="edition">London <span>·</span> Field note 04</div>
+        <h1>Tower Bridge <i>•</i> Bascule study</h1>
+        <div class="status" id="status"><span class="live-dot"></span><span id="statusText">Bridge closed</span></div>
+      </header>
+
+      <button class="mobile-toggle" id="mobileControls" aria-expanded="false">Bridge controls <span>↓</span></button>
+      <aside class="controls paper-panel" id="controlsPanel" aria-label="Bridge controls">
+        <div class="kicker">Operations</div>
+        <h2>Bridge controls <span class="leaf-state" id="leafBadge">Closed</span></h2>
+        <div class="button-grid">
+          <button id="openBtn" class="primary"><span>↑</span> Open bridge</button>
+          <button id="closeBtn"><span>↓</span> Close bridge</button>
+        </div>
+        <div class="switch-row">
+          <span class="switch-label" id="vesselLabel">Vessel passage</span>
+          <button id="vesselToggle" class="toggle" role="switch" aria-labelledby="vesselLabel" aria-checked="true"><span></span></button>
+        </div>
+        <div class="switch-row">
+          <span class="switch-label" id="trafficLabel">Traffic flow</span>
+          <button id="trafficToggle" class="toggle" role="switch" aria-labelledby="trafficLabel" aria-checked="true"><span></span></button>
+        </div>
+        <div class="angle-block">
+          <div class="angle-head"><label for="angleSlider">Leaf angle</label><output id="angleOut">0°</output></div>
+          <input id="angleSlider" type="range" min="0" max="86" value="0" step="1" aria-label="Bascule leaf angle in degrees" />
+          <div class="scale"><span>Closed</span><span>86° raised</span></div>
+        </div>
+        <div class="state-line"><span id="stateCaption">Roads open to traffic</span><span id="queueCount">04 waiting</span></div>
+        <p class="shortcuts">O open <b>·</b> C close <b>·</b> arrows orbit <b>·</b> +/− zoom <b>·</b> L labels</p>
+      </aside>
+
+      <aside class="inspect paper-panel" aria-label="Inspect and camera presets">
+        <div class="kicker">Camera & annotations</div>
+        <h2>Inspect <button class="panel-collapse" id="collapsePanel" aria-label="Collapse camera panel">–</button></h2>
+        <div class="inspect-body" id="inspectBody">
+          <div id="inspectMenu" class="inspect-grid">
+            <button data-inspect="tower">01 &nbsp;Tower</button>
+            <button data-inspect="walkway">02 &nbsp;Walkway</button>
+            <button data-inspect="hinge">03 &nbsp;Bascule hinge</button>
+            <button data-inspect="vessel">04 &nbsp;Vessel</button>
+          </div>
+          <div class="preset-row">
+            <button id="presetFull" data-preset="full" class="text-btn">Full bridge</button>
+            <button id="presetVessel" data-preset="vessel" class="text-btn">Vessel pass</button>
+            <button id="presetRiver" data-preset="river" class="text-btn">River survey</button>
+          </div>
+          <div class="icon-row">
+            <button id="zoomIn" aria-label="Zoom in" title="Zoom in">+</button>
+            <button id="zoomOut" aria-label="Zoom out" title="Zoom out">−</button>
+            <button id="recenter" aria-label="Recenter" title="Recenter (R)">R</button>
+            <button id="labelsBtn" aria-label="Toggle labels" aria-pressed="true" title="Labels (L)">Aa</button>
+            <button id="tourBtn" class="tour-btn">▶ Play guided tour</button>
+          </div>
+        </div>
+      </aside>
+
+      <div class="tour-card" id="tourCard" hidden>
+        <span id="tourNumber">01 / 04</span>
+        <strong id="tourTitle">The bascule hinge</strong>
+        <p id="tourCopy">Two independent leaves counterbalance beneath the towers.</p>
+        <button id="tourExit">Exit tour</button>
+      </div>
+      <div class="hover-label" id="hoverLabel" hidden></div>
+      <div id="labels" class="labels">
+        <button class="label" data-label="tower"><span>01</span> South tower<i>65 m</i></button>
+        <button class="label" data-label="walkway"><span>02</span> High walkway<i>42 m</i></button>
+        <button class="label" data-label="hinge"><span>03</span> Bascule hinge<i>2.4 m</i></button>
+        <button class="label" data-label="vessel"><span>04</span> M.V. Meridian<i>river passage</i></button>
+      </div>
+      <div class="footer-note"><span>51°30′20″ N</span><span>0°04′32″ W</span><span>Thames survey</span></div>
+      <div class="loading" id="loading"><div class="loading-rule"></div><p>Surveying the Thames</p><small>Building Tower Bridge</small></div>
+      <noscript>This study needs JavaScript and WebGL.</noscript>
+    </div>
+  </body>
+</html>

@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#080b16" />
+  <title>Shibuya Scramble — After Rain</title>
+  <script type="module" crossorigin src="./assets/index-CW9Y4BZS.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-BrU2vbR2.css">
+</head>
+<body>
+  <main id="app">
+    <div id="stage" aria-label="Interactive Shibuya crossing diorama"></div>
+    <header class="masthead">
+      <div class="eyebrow">35.6595° N &nbsp; 139.7005° E</div>
+      <h1>SHIBUYA<br><i>SCRAMBLE</i></h1>
+      <div class="subhead">Crossing study <span>—</span> dusk into rain</div>
+    </header>
+    <aside class="panel" id="panel">
+      <div class="panel-head">
+        <div><span class="kicker">LIVE DIORAMA</span><h2>Night control</h2></div>
+        <button class="icon-btn" id="collapse" aria-label="Collapse controls">−</button>
+      </div>
+      <section class="status">
+        <div class="status-line"><span class="pulse" id="pulse"></span><span id="phaseLabel">VEHICLE GREEN</span><b id="countdown">08</b></div>
+        <div class="phase-track"><i id="phaseVehicle"></i><i id="phasePed"></i><i id="phaseRed"></i></div>
+      </section>
+      <div class="controls">
+        <label class="control"><span>Time of day <output id="timeOut">Dusk</output></span>
+          <input id="time" type="range" min="0" max="100" value="12"><div class="range-marks"><span>DUSK</span><span>BLUE HOUR</span><span>NIGHT</span></div>
+        </label>
+        <label class="control"><span>Rainfall <output id="rainOut">Light</output></span>
+          <input id="rain" type="range" min="0" max="100" value="22"><div class="range-marks"><span>DRY</span><span>DRIZZLE</span><span>DOWNPOUR</span></div>
+        </label>
+        <label class="control"><span>Pedestrians <output id="crowdOut">240</output></span>
+          <input id="crowd" type="range" min="0" max="100" value="58"><div class="range-marks"><span>EMPTY</span><span>FLOW</span><span>CRUSH</span></div>
+        </label>
+        <label class="control"><span>Train frequency <output id="trainOut">Every 38s</output></span>
+          <input id="train" type="range" min="0" max="100" value="55"><div class="range-marks"><span>RARE</span><span>REGULAR</span><span>RUSH</span></div>
+        </label>
+      </div>
+      <div class="section-label">Viewpoints</div>
+      <div class="camera-buttons">
+        <button data-view="overview" class="active"><span>01</span>Overview</button>
+        <button data-view="crossing"><span>02</span>Crossing level</button>
+        <button data-view="station"><span>03</span>Station view</button>
+        <button data-view="rooftop"><span>04</span>Rooftop</button>
+      </div>
+      <div class="actions">
+        <button id="pause" class="primary">Ⅱ &nbsp;Pause time</button>
+        <button id="labels">Labels on</button>
+        <button id="reset">Reset</button>
+      </div>
+      <div class="hint">Drag to orbit · Scroll or + / − to zoom<br>1–4 viewpoints · Space pause · R reset</div>
+    </aside>
+    <div class="clock"><span id="clockTime">18:42</span><small>JST / TOKYO</small></div>
+    <div class="weather"><i></i><span id="weatherLabel">LIGHT RAIN</span></div>
+    <nav class="shortcuts" aria-label="Keyboard shortcuts"><span>DRAG <b>ORBIT</b></span><span>SCROLL <b>ZOOM</b></span><span>H <b>HUD</b></span></nav>
+    <div id="labelsLayer" class="labels-layer"></div>
+    <div class="loading" id="loading"><div class="load-mark">交叉</div><span>ASSEMBLING SHIBUYA</span></div>
+  </main>
+</body>
+</html>

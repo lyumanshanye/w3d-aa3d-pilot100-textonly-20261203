@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Interactive museum-grade high-bypass turbofan cutaway." />
+    <title>Cutaway 01 — High-Bypass Turbofan</title>
+    <script type="module" crossorigin src="./assets/index-dTnTxjoM.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-CW3Z3xg_.css">
+  </head>
+  <body>
+    <div id="app">
+      <canvas id="stage" aria-label="Interactive 3D turbofan engine"></canvas>
+      <div id="vignette"></div>
+      <header class="masthead">
+        <div class="brand"><span class="mark">C/01</span><span>PROPULSION LAB</span></div>
+        <div class="spec">
+          <span>HIGH-BYPASS TURBOFAN</span>
+          <span class="dim">CROSS-SECTION STUDY</span>
+        </div>
+        <div class="status"><i id="running-led"></i><span id="status-label">SYSTEM STANDBY</span></div>
+      </header>
+      <aside class="panel control-panel" aria-label="Engine Control">
+        <div class="panel-kicker">Operator Station</div>
+        <h1>Engine<br /><em>Control</em></h1>
+        <div class="rule"></div>
+        <label class="field-label" for="throttle">THROTTLE COMMAND <b id="throttle-value">0%</b></label>
+        <input id="throttle" type="range" min="0" max="100" value="0" step="1" />
+        <div class="scale"><span>IDLE</span><span>TOGA</span></div>
+        <div class="button-row">
+          <button id="start" class="primary" type="button"><span class="dot"></span><span>START ENGINE</span></button>
+        </div>
+        <div class="button-row two">
+          <button id="reverser" type="button" class="toggle">REVERSER <kbd>R</kbd></button>
+          <button id="cutaway" type="button" class="toggle active">CUTAWAY <kbd>C</kbd></button>
+        </div>
+        <div class="rule"></div>
+        <span class="field-label">CAMERA PRESETS</span>
+        <div class="views">
+          <button data-view="fan" type="button"><kbd>1</kbd> Fan face</button>
+          <button data-view="core" type="button"><kbd>2</kbd> Core cutaway</button>
+          <button data-view="turbine" type="button"><kbd>3</kbd> Turbine rear</button>
+          <button data-view="full" type="button"><kbd>4</kbd> Full engine</button>
+        </div>
+        <div class="rule"></div>
+        <div class="telemetry">
+          <div><span>N1 FAN</span><b id="n1">0.0</b><small>%</small></div>
+          <div><span>N2 CORE</span><b id="n2">0.0</b><small>%</small></div>
+          <div><span>FUEL</span><b id="fuel">0</b><small>kg/h</small></div>
+          <div><span>THRUST</span><b id="thrust">0</b><small>kN</small></div>
+        </div>
+      </aside>
+      <aside class="panel parts-panel" aria-label="Part index">
+        <div class="parts-head">
+          <div>
+            <div class="panel-kicker">Reference</div>
+            <h2>Part Index</h2>
+          </div>
+          <span id="part-count">—</span>
+        </div>
+        <div class="search-wrap"><span>⌕</span><input id="search" type="search" placeholder="Search components…" autocomplete="off" /></div>
+        <div id="part-list" class="part-list"></div>
+        <div id="detail" class="detail">
+          <div class="detail-eyebrow"><span id="detail-stage">SYSTEM OVERVIEW</span><i></i></div>
+          <h3 id="detail-name">Select a component</h3>
+          <div class="meta"><span>MATERIAL</span><b id="detail-material">—</b></div>
+          <p id="detail-function">Click any part in the engine or browse the index to inspect it.</p>
+        </div>
+      </aside>
+      <div class="hint"><span>DRAG</span> ORBIT <span>SCROLL</span> ZOOM <span>SPACE</span> PAUSE</div>
+      <div id="loader"><div class="loader-mark">C/01</div><div class="loader-line"><i></i></div><span>ASSEMBLING ENGINE</span></div>
+    </div>
+  </body>
+</html>

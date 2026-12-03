@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#05060c" />
+    <title>Kilonova — Binary Neutron Star Merger</title>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
+    <script type="module" crossorigin src="./assets/index-BFJ3iWSp.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-lz6ioATK.css">
+  </head>
+  <body>
+    <div id="scene" aria-hidden="true"></div>
+    <div id="labels" class="labels" aria-hidden="true"></div>
+
+    <header class="masthead">
+      <div class="brand">
+        <span class="mark"></span>
+        <div>
+          <h1>KILONOVA <em>OBSERVATORY</em></h1>
+          <p>GW170817 · BINARY NEUTRON STAR MERGER · SIMULATION</p>
+        </div>
+      </div>
+      <div class="badge"><span class="dot"></span><span id="phase-badge">INSPIRAL</span></div>
+    </header>
+
+    <aside class="hud-panel physics">
+      <div class="panel-label"><span>TELEMETRY</span><i></i></div>
+      <dl class="readouts">
+        <div><dt>SEPARATION</dt><dd><span id="separation">6.00</span><small>u</small></dd></div>
+        <div><dt>ORBITAL FREQ</dt><dd><span id="frequency">—</span><small>Hz</small></dd></div>
+        <div><dt>GW STRAIN h</dt><dd><span id="strain">—</span><small>×10⁻²¹</small></dd></div>
+        <div><dt>MERGER TIME</dt><dd><span id="remaining">—</span><small>s</small></dd></div>
+      </dl>
+      <div class="bar-wrap">
+        <div class="bar"><span id="strain-bar"></span></div>
+        <div class="bar-caption"><span>strain amplitude</span><span id="strain-level">NOMINAL</span></div>
+      </div>
+      <div class="panel-label sub"><span>PHASE</span></div>
+      <div class="phase-track">
+        <div class="phase-item"><i></i>INSPIRAL</div>
+        <div class="phase-item"><i></i>MERGER</div>
+        <div class="phase-item"><i></i>KILONOVA</div>
+      </div>
+    </aside>
+
+    <aside class="hud-panel presets">
+      <div class="panel-label"><span>CAMERA PRESETS</span><i></i></div>
+      <div class="preset-grid" id="preset-grid">
+        <button class="preset active" data-preset="director" type="button"><kbd>1</kbd><span>Director</span></button>
+        <button class="preset" data-preset="inspiral" type="button"><kbd>2</kbd><span>Inspiral Close-up</span></button>
+        <button class="preset" data-preset="merger" type="button"><kbd>3</kbd><span>Merger</span></button>
+        <button class="preset" data-preset="jet" type="button"><kbd>4</kbd><span>Jet View</span></button>
+      </div>
+      <div class="toggles">
+        <label class="switch"><input id="toggle-ripples" type="checkbox" checked /><span class="track"></span>Gravitational waves</label>
+        <label class="switch"><input id="toggle-labels" type="checkbox" checked /><span class="track"></span>Scene labels</label>
+      </div>
+    </aside>
+
+    <section class="timeline-shell">
+      <div class="transport">
+        <button id="play" class="play" type="button" aria-label="Play or pause">
+          <svg class="icon-pause" viewBox="0 0 24 24"><rect x="6" y="4" width="4" height="16" rx="1"/><rect x="14" y="4" width="4" height="16" rx="1"/></svg>
+          <svg class="icon-play" viewBox="0 0 24 24"><path d="M7 4.5v15l13-7.5z"/></svg>
+        </button>
+        <div class="tau"><span class="tau-name">τ</span><span id="tau-value">0.000</span></div>
+        <div class="timeline-wrap">
+          <div class="timeline-labels"><span>INSPIRAL</span><span class="merger-mark">MERGER τ 0.82</span><span>KILONOVA</span></div>
+          <input id="timeline" type="range" min="0" max="1" step="0.001" value="0" aria-label="Merger timeline tau" />
+          <div class="ticks"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
+        </div>
+        <label class="speed"><span>SPEED</span>
+          <select id="speed" aria-label="Playback speed">
+            <option value="0.25">0.25×</option><option value="0.5">0.5×</option><option value="1" selected>1×</option><option value="2">2×</option><option value="4">4×</option>
+          </select>
+        </label>
+      </div>
+      <p class="hint">Drag to orbit · Scroll to zoom · Space play/pause · ← → step · 1–4 presets</p>
+    </section>
+
+    <div class="vignette"></div>
+    <div id="loader" class="loader"><span></span>CALIBRATING INTERFEROMETERS</div>
+  </body>
+</html>

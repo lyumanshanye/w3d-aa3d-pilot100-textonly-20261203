@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#17140f" />
+    <title>Hagia Sophia — Cutaway Structure Study</title>
+    <script type="module" crossorigin src="./assets/index-BLl2mmpI.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-Bl0xaFUM.css">
+  </head>
+  <body>
+    <div id="app">
+      <canvas id="scene" aria-label="Interactive cutaway of Hagia Sophia's dome and buttress structure" role="img"></canvas>
+      <div class="vignette"></div>
+      <header class="title-chip">
+        <span class="kicker">Byzantine structure study</span>
+        <h1>Hagia Sophia</h1>
+        <p>Constantinople · 532–537 CE · <span id="clock-readout">09:12</span></p>
+      </header>
+      <div class="side-legend" aria-hidden="true">
+        <span class="rule"></span>
+        <span>Σοφία</span>
+        <span class="rule"></span>
+      </div>
+      <aside class="readout" aria-live="polite">
+        <div><span>Sun azimuth</span><b id="azimuth-readout">—</b></div>
+        <div><span>Sun elevation</span><b id="elevation-readout">—</b></div>
+        <div><span>Cast shadow</span><b id="shadow-readout">—</b></div>
+      </aside>
+      <button id="notes-btn" class="notes-btn" aria-label="Open field notes">Field notes <span>↗</span></button>
+      <div class="bottom-bar">
+        <div class="solar-block">
+          <div class="control-label"><span>Solar clock</span><output id="solar-value" for="solar">09:12</output></div>
+          <div class="solar-row">
+            <button id="play-btn" class="play-btn" aria-label="Play solar clock" aria-pressed="true">❚❚</button>
+            <div class="slider-wrap">
+              <input id="solar" type="range" min="5" max="20" step="0.0167" value="9.2" aria-label="Solar clock from 5 AM to 8 PM" />
+              <div class="ticks" aria-hidden="true"><span>05</span><span>09</span><span>13</span><span>17</span><span>20</span></div>
+            </div>
+          </div>
+        </div>
+        <div class="controls-block">
+          <div class="toggle-row">
+            <button id="cutaway-btn" class="toggle-btn" aria-label="Toggle cutaway view" aria-pressed="true"><i></i>Cutaway</button>
+            <button id="loadpath-btn" class="toggle-btn" aria-label="Toggle load path overlay" aria-pressed="true"><i></i>Load path</button>
+            <button id="explode-btn" class="toggle-btn" aria-label="Toggle dome inspection mode" aria-pressed="false"><i></i>Inspect</button>
+          </div>
+          <div class="explode-row">
+            <label for="explode">Explode</label>
+            <input id="explode" type="range" min="0" max="1" step="0.01" value="0" aria-label="Dome explode factor" />
+            <output id="explode-value" for="explode">0.00</output>
+          </div>
+        </div>
+        <div class="preset-block">
+          <span class="control-label">Camera</span>
+          <div class="preset-row" role="group" aria-label="Camera presets">
+            <button class="preset-btn" data-preset="nave" aria-label="Nave axis camera preset">Nave axis</button>
+            <button class="preset-btn" data-preset="underside" aria-label="Dome underside camera preset">Dome underside</button>
+            <button class="preset-btn" data-preset="buttress" aria-label="Buttress section camera preset">Buttress section</button>
+            <button class="preset-btn" data-preset="aerial" aria-label="Aerial camera preset">Aerial</button>
+          </div>
+        </div>
+      </div>
+      <div class="key-hint">drag orbit · scroll zoom · <kbd>←→↑↓</kbd> orbit · <kbd>+−</kbd> zoom · <kbd>R</kbd> reset · <kbd>C</kbd> cutaway · <kbd>L</kbd> load path</div>
+      <dialog id="notes" aria-labelledby="notes-title">
+        <button class="close" id="notes-close" aria-label="Close field notes">×</button>
+        <span class="kicker">Field notes · plate IV</span>
+        <h2 id="notes-title">How the dome stands</h2>
+        <p>The great dome does not sit on a cylinder. Four pendentives — spherical triangles at the corners of a square — gather its circular ring and carry the weight to four massive piers.</p>
+        <p>Forty windows ring the base of the dome, dissolving its lower edge in light. Flyers and counterweights outside resist the outward thrust; the visible marble is a skin over that skeleton.</p>
+        <div class="note-grid">
+          <div><span>Dome radius</span><b>1.0</b></div>
+          <div><span>Drum height</span><b>0.6</b></div>
+          <div><span>Pier height</span><b>1.4</b></div>
+        </div>
+        <p class="small">Toggle <b>Load path</b> to trace force through core, rib, flyer and counterweight. Drag the solar clock to watch the shafts sweep the marble.</p>
+      </dialog>
+      <div id="loading" class="loading">Raising the dome…</div>
+    </div>
+    <div id="fatal" role="alert" hidden></div>
+  </body>
+</html>

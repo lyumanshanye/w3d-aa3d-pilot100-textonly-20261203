@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" href="data:," />
+  <title>Pulmonary | A Breath in Motion</title>
+  <script type="module" crossorigin src="./assets/index-DznaOvSL.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-6H0PZze4.css">
+</head>
+<body>
+  <div id="app">
+    <canvas id="scene" aria-label="Interactive 3D breathing anatomy"></canvas>
+    <div class="vignette"></div>
+    <header class="topbar">
+      <div class="brand"><span class="brand-mark"></span> ANATOMY / 04</div>
+      <div class="top-center"><span class="pulse-dot"></span> LIVE PHYSIOLOGY</div>
+      <div class="top-right">BREATH → ALVEOLUS</div>
+    </header>
+    <aside class="panel panel-left">
+      <div class="eyebrow">RESPIRATORY SYSTEM</div>
+      <h1>The breath<br><em>of life</em></h1>
+      <p class="lede">Ribs rise. The diaphragm flattens. Every breath moves oxygen across a membrane less than a micron wide.</p>
+      <div class="section-title"><span>Playback</span><span id="bpmBadge">14 bpm</span></div>
+      <button id="playBtn" class="play-btn" aria-label="Pause animation"><span class="play-icon">Ⅱ</span><span id="playLabel">Pause breath</span></button>
+      <label class="range-label"><span>Breath rate</span><output id="rateOut">14 bpm</output></label>
+      <input id="rate" type="range" min="8" max="24" step="1" value="14" aria-label="Breath rate" />
+      <label class="range-label"><span>Breath depth</span><output id="depthOut">1.00 ×</output></label>
+      <input id="depth" type="range" min="0.5" max="1.5" step="0.01" value="1" aria-label="Breath depth" />
+      <div class="section-title"><span>View</span><span class="mono" id="viewHint">1 — 3</span></div>
+      <div class="segmented" role="group" aria-label="Camera view">
+        <button class="view-btn active" data-view="torso">Torso</button>
+        <button class="view-btn" data-view="alveolus">Alveolus</button>
+        <button class="view-btn" data-view="split">Split</button>
+      </div>
+      <div class="section-title"><span>Layers</span><span class="mono">VISIBLE</span></div>
+      <div class="layers">
+        <label class="layer"><input type="checkbox" data-layer="ribs" checked><span class="tick"></span><i class="swatch c-ribs"></i>Rib cage</label>
+        <label class="layer"><input type="checkbox" data-layer="diaphragm" checked><span class="tick"></span><i class="swatch c-dia"></i>Diaphragm</label>
+        <label class="layer"><input type="checkbox" data-layer="lungs" checked><span class="tick"></span><i class="swatch c-lung"></i>Lungs</label>
+        <label class="layer"><input type="checkbox" data-layer="capillaries" checked><span class="tick"></span><i class="swatch c-cap"></i>Capillaries</label>
+        <label class="layer"><input type="checkbox" data-layer="particles" checked><span class="tick"></span><i class="swatch c-o2"></i>Gas particles</label>
+      </div>
+      <div class="readouts">
+        <div><span>TIDAL VOLUME</span><strong id="tidalVol">0.50 <small>L</small></strong></div>
+        <div><span>RATE</span><strong id="rateRead">14 <small>bpm</small></strong></div>
+      </div>
+    </aside>
+    <aside class="panel panel-right">
+      <div class="eyebrow">VENTILATION</div>
+      <h2>Volume / time</h2>
+      <canvas id="chart" width="520" height="180"></canvas>
+      <div class="chart-legend"><span><i class="dot dot-accent"></i>Lung volume</span><span class="mono">4.2 s window</span></div>
+      <div class="divider"></div>
+      <div class="eyebrow">GAS EXCHANGE</div>
+      <h2>Blood saturation</h2>
+      <div class="sat-row"><span><i class="dot o2"></i>Oxygen · O<sub>2</sub></span><strong id="o2Out">--</strong></div>
+      <div class="meter"><div id="o2Bar" class="meter-fill o2-fill"></div></div>
+      <div class="sat-row"><span><i class="dot co2"></i>Carbon dioxide · CO<sub>2</sub></span><strong id="co2Out">--</strong></div>
+      <div class="meter"><div id="co2Bar" class="meter-fill co2-fill"></div></div>
+      <p class="note">O₂ diffuses into the capillary while CO₂ moves the other way, down its partial-pressure gradient.</p>
+      <div class="divider"></div>
+      <div class="orientation">
+        <span class="eyebrow">ORIENTATION</span>
+        <div class="compass"><span>ANT</span><div class="ring"><i id="needle"></i></div><span>POST</span></div>
+        <span class="tip">Drag to orbit · Scroll to zoom</span>
+      </div>
+    </aside>
+    <div id="zoomBanner" class="zoom-banner">
+      <div><span class="eyebrow">ALVEOLAR EXCHANGE</span><h3>One tiny meeting point.</h3></div>
+      <div class="zoom-key"><span><i class="dot o2"></i>O₂ in</span><span><i class="dot co2"></i>CO₂ out</span></div>
+    </div>
+    <div class="bottom-hud">
+      <span class="mono">SPACE PAUSE</span><span class="mono">1–3 VIEW</span><span class="mono">R RESET</span>
+      <span id="status" class="status">● SIMULATING</span>
+      <span id="phaseLabel" class="phase">INHALING</span>
+    </div>
+  </div>
+</body>
+</html>

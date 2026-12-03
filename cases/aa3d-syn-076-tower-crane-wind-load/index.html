@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SWAYLINE — Tower Crane Operator</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Crect width=%2232%22 height=%2232%22 fill=%22%23f5b81b%22/%3E%3Cpath d=%22M16 5v22M8 10h16%22 stroke=%22%23102029%22 stroke-width=%223%22/%3E%3C/svg%3E">  <script type="module" crossorigin src="./assets/index-CHBThKuR.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-DP0qfyp7.css">
+</head>
+<body>
+  <div id="app"></div>
+  <div id="hud">
+    <header class="brand">
+      <div class="mark">SL</div>
+      <div><h1>SWAYLINE</h1><p>LUFFING JIB · SWAY CONTROL</p></div>
+      <span class="live"><i></i> LIVE</span>
+    </header>
+    <aside class="panel">
+      <div class="section-label">ENVIRONMENT <span>WIND</span></div>
+      <div class="control"><label for="windSpeed">Wind speed <output id="windSpeedVal">7.0 m/s</output></label><input id="windSpeed" type="range" min="0" max="20" step="0.1" value="7"></div>
+      <div class="control"><label for="windDir">Wind direction <output id="windDirVal">225°</output></label><input id="windDir" type="range" min="0" max="360" step="1" value="225"></div>
+      <div class="section-label">MACHINE LIMITS <span>RATE</span></div>
+      <div class="control"><label for="hoistSpeed">Hoist speed <output id="hoistSpeedVal">1.2 m/s</output></label><input id="hoistSpeed" type="range" min="0" max="3" step="0.1" value="1.2"></div>
+      <div class="control"><label for="slewSpeed">Slew speed <output id="slewSpeedVal">0.10 rad/s</output></label><input id="slewSpeed" type="range" min="0.02" max="0.25" step="0.01" value="0.1"></div>
+      <div class="control"><label for="luffSpeed">Luff speed <output id="luffSpeedVal">0.05 rad/s</output></label><input id="luffSpeed" type="range" min="0.01" max="0.1" step="0.01" value="0.05"></div>
+      <div class="control"><label for="cableLength">Cable length <output id="cableLengthVal">30.0 m</output></label><input id="cableLength" type="range" min="12" max="52" step="0.1" value="30"></div>
+      <div class="button-row">
+        <button id="autoDamp" class="active"><span class="key">D</span>Auto-damp <b>ON</b></button>
+        <button id="resetLoad"><span class="key">R</span>Reset load</button>
+      </div>
+      <div class="button-row"><button id="dropLoad" class="danger"><span class="key">X</span>Drop load</button><button id="estop" class="danger"><span class="key">SPACE</span>E-stop</button></div>
+      <div class="section-label">CAMERA <span>1–4</span></div>
+      <div class="cameras">
+        <button data-camera="operator" class="active">Operator</button><button data-camera="ground">Ground</button><button data-camera="aerial">Aerial</button><button data-camera="hook">Hook</button>
+      </div>
+      <div class="hint">W/S hoist · A/D slew · Q/E luff<br>← → trolley · drag scene to orbit</div>
+    </aside>
+    <section class="telemetry" aria-live="polite">
+      <div class="tele-rise"><label>Sway angle</label><strong id="swayVal">0.0°</strong><small id="swayTrend">stable</small></div>
+      <div><label>Wind gust</label><strong id="gustVal">0.0 m/s</strong><small id="windTrend">crosswind</small></div>
+      <div><label>Hook AGL</label><strong id="hookVal">00.0 m</strong><small id="cableVal">cable 30.0 m</small></div>
+    </section>
+    <div id="status">SYSTEM NOMINAL · AUTO-DAMP ENGAGED</div>
+    <div class="wind-compass"><div class="compass-ring"><i id="windArrow">↑</i></div><span>WIND</span></div>
+    <footer><span><b>LOAD</b> W18×50 STEEL BEAM · 1.38 t</span><span><b>SLOT</b> BAY 04 / LEVEL 08</span></footer>
+  </div>
+  <div id="boot"><div class="boot-mark">SL</div><h2>SWAYLINE</h2><p>INITIALIZING CRANE SYSTEMS</p><div class="boot-bar"><i></i></div></div>
+</body>
+</html>

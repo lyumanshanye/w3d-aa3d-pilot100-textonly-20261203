@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#101b22" />
+    <title>Nacelle Pitch Lab</title>
+    <script type="module" crossorigin src="./assets/index-BAAIYj4P.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-DAP7w7aR.css">
+  </head>
+  <body>
+    <div id="app">
+      <canvas id="scene" aria-label="Interactive offshore wind turbine cutaway"></canvas>
+      <div id="vignette" aria-hidden="true"></div>
+      <header class="masthead">
+        <div class="eyebrow"><span class="live-dot"></span> OFFSHORE DYNAMICS / FIELD STUDY 04</div>
+        <h1>Nacelle <em>Pitch</em> Lab</h1>
+        <div class="wind-readout"><span id="windValue">10.0</span><small>m/s</small><i></i><span id="beaufort">Fresh breeze</span></div>
+        <p class="subtitle">A sectional study of rotor control, power conversion, and weathervaning. Drag to orbit · scroll to zoom · open the shell for gears.</p>
+      </header>
+      <aside class="telemetry" aria-label="Turbine telemetry">
+        <div class="telemetry-title">OPERATING STATE <span id="modePill">RUNNING</span></div>
+        <div class="telemetry-grid">
+          <div><b id="pitchReadout">0.0°</b><span>blade pitch</span></div>
+          <div><b id="yawReadout">0°</b><span>nacelle yaw</span></div>
+          <div><b id="rpmReadout">0.0</b><span>rotor rpm</span></div>
+          <div><b id="gearReadout">0</b><span>HSS rpm</span></div>
+        </div>
+        <div class="wind-gauge"><span>0</span><div class="gauge-track"><div id="windFill"></div><i></i></div><span>30</span></div>
+      </aside>
+      <div id="labelLayer" aria-hidden="true"></div>
+      <section class="control-deck" aria-label="Turbine controls">
+        <div class="control-row">
+          <label class="slider-field">
+            <span class="field-head">WIND SPEED <b id="windLabel">10.0 m/s</b></span>
+            <input id="windSlider" type="range" min="0" max="30" step="0.1" value="10" />
+          </label>
+          <label class="slider-field">
+            <span class="field-head">BLADE PITCH <b id="pitchLabel">0.0°</b></span>
+            <input id="pitchSlider" type="range" min="0" max="90" step="0.5" value="0" />
+          </label>
+          <label class="slider-field">
+            <span class="field-head">NACELLE YAW <b id="yawLabel">0°</b></span>
+            <input id="yawSlider" type="range" min="-180" max="180" step="1" value="0" />
+          </label>
+        </div>
+        <div class="control-row actions">
+          <div class="toggles">
+            <button class="toggle active" id="cutawayBtn" aria-pressed="true"><span class="switch"></span>CUTAWAY</button>
+            <button class="toggle active" id="labelsBtn" aria-pressed="true"><span class="switch"></span>LABELS</button>
+            <button class="toggle active" id="autoBtn" aria-pressed="true"><span class="switch"></span>AUTO CONTROLLER</button>
+          </div>
+          <div class="presets" role="group" aria-label="Camera presets">
+            <span>VIEW</span>
+            <button data-preset="overview" class="active">OVERVIEW</button>
+            <button data-preset="gearbox">GEARBOX</button>
+            <button data-preset="hub">HUB</button>
+            <button data-preset="yaw">YAW</button>
+          </div>
+          <button class="storm" id="stormBtn">STORM CUTOUT <span>↘</span></button>
+        </div>
+      </section>
+      <footer class="key-hint">W/S wind · A/D yaw · Q/E pitch · C cutaway · L labels · R reset</footer>
+      <div id="loading">Assembling nacelle…</div>
+    </div>
+  </body>
+</html>

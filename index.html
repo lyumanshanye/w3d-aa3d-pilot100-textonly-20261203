@@ -1,0 +1,865 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AA3D Pilot100 — Pure-Text DeepSeek Rollouts (65 scenes)</title>
+<style>
+  :root { --bg:#0b0f17; --card:#131a26; --border:#243047; --text:#e8eef9; --muted:#8fa3bf; --accent:#4ea1ff; --ok:#22c55e; --warn:#f59e0b; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif; background:var(--bg); color:var(--text); }
+  header { padding:20px 28px; border-bottom:1px solid var(--border); display:flex; flex-wrap:wrap; gap:14px; align-items:center; justify-content:space-between; position:sticky; top:0; background:rgba(11,15,23,.94); backdrop-filter:blur(8px); z-index:10; }
+  h1 { margin:0; font-size:20px; }
+  .sub { color:var(--muted); font-size:13px; margin-top:4px; }
+  .controls { display:flex; gap:10px; align-items:center; flex-wrap:wrap; }
+  input { background:#0f1623; border:1px solid var(--border); color:var(--text); padding:8px 12px; border-radius:8px; width:260px; font-size:14px; }
+  select { background:#0f1623; border:1px solid var(--border); color:var(--text); padding:8px 10px; border-radius:8px; font-size:14px; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(320px,1fr)); gap:14px; padding:22px 28px; }
+  .card { background:var(--card); border:1px solid var(--border); border-radius:12px; padding:16px; display:flex; flex-direction:column; gap:10px; }
+  .card-head { display:flex; justify-content:space-between; align-items:center; gap:8px; }
+  .badge { font-size:11px; font-weight:600; padding:3px 8px; border-radius:999px; }
+  .badge.ok { background:rgba(34,197,94,.16); color:#4ade80; }
+  .badge.warn { background:rgba(245,158,11,.16); color:#fbbf24; }
+  .meta { font-size:12px; color:var(--muted); }
+  h3 { margin:0; font-size:15px; line-height:1.35; }
+  .slug { font-family:ui-monospace,SFMono-Regular,Menlo,monospace; font-size:11px; color:var(--muted); word-break:break-all; }
+  .actions { display:flex; gap:8px; margin-top:auto; padding-top:4px; }
+  .btn { text-decoration:none; border:1px solid var(--border); background:#192334; color:var(--text); padding:7px 11px; border-radius:8px; font-size:12px; cursor:pointer; }
+  .btn.primary { background:var(--accent); border-color:var(--accent); color:#041122; font-weight:600; }
+  .modal { position:fixed; inset:0; background:rgba(0,0,0,.78); display:none; flex-direction:column; z-index:100; }
+  .modal.open { display:flex; }
+  .modal-bar { display:flex; justify-content:space-between; align-items:center; padding:10px 18px; background:#111827; border-bottom:1px solid var(--border); }
+  .modal iframe { flex:1; border:0; width:100%; background:#000; }
+</style>
+</head>
+<body>
+<header>
+  <div>
+    <h1>AA3D Pilot100 — Pure-Text DeepSeek Rollouts</h1>
+    <div class="sub">65 built 3D Web scenes (56 HTTP_REACHABLE) · Pure-text DeepSeek-V4.1-Flash (0 image inputs) · Evaluation not yet run</div>
+  </div>
+  <div class="controls">
+    <input id="q" type="search" placeholder="Search testcase or title..." oninput="filterCards()">
+    <select id="st" onchange="filterCards()">
+      <option value="ALL">All (65)</option>
+      <option value="HTTP_REACHABLE">HTTP_REACHABLE (56)</option>
+    </select>
+  </div>
+</header>
+<div class="grid" id="grid">
+
+    <div class="card" data-name="aa3d-syn-001-panama-canal-gatun-locks gatun locks transit" data-status="HTTP_REACHABLE">
+      <div class="card-head">
+        <span class="badge ok">HTTP_REACHABLE</span>
+        <span class="meta">637 KB · 154 turns · 53m06s</span>
+      </div>
+      <h3>Gatun Locks Transit</h3>
+      <div class="slug">aa3d-syn-001-panama-canal-gatun-locks</div>
+      <div class="actions">
+        <a class="btn primary" href="./cases/aa3d-syn-001-panama-canal-gatun-locks/index.html" target="_blank" rel="noopener">Open 3D Scene ↗</a>
+        <button class="btn" onclick="previewScene('./cases/aa3d-syn-001-panama-canal-gatun-locks/index.html', 'Gatun Locks Transit')">Inline Preview</button>
+      </div>
+    </div>
+    <div class="card" data-name="aa3d-syn-003-roman-colosseum-hypogeum roman colosseum hypogeum" data-status="HTTP_REACHABLE">
+      <div class="card-head">
+        <span class="badge ok">HTTP_REACHABLE</span>
+        <span class="meta">565 KB · 258 turns · 89m37s</span>
+      </div>
+      <h3>Roman Colosseum Hypogeum</h3>
+      <div class="slug">aa3d-syn-003-roman-colosseum-hypogeum</div>
+      <div class="actions">
+        <a class="btn primary" href="./cases/aa3d-syn-003-roman-colosseum-hypogeum/index.html" target="_blank" rel="noopener">Open 3D Scene ↗</a>
+        <button class="btn" onclick="previewScene('./cases/aa3d-syn-003-roman-colosseum-hypogeum/index.html', 'Roman Colosseum Hypogeum')">Inline Preview</button>
+      </div>
+    </div>
+    <div class="card" data-name="aa3d-syn-004-tower-bridge-bascule-lift tower bridge bascule lift" data-status="HTTP_REACHABLE">
+      <div class="card-head">
+        <span class="badge ok">HTTP_REACHABLE</span>
+        <span class="meta">619 KB · 179 turns · 61m01s</span>
+      </div>
+      <h3>Tower Bridge Bascule Lift</h3>
+      <div class="slug">aa3d-syn-004-tower-bridge-bascule-lift</div>
+      <div class="actions">
+        <a class="btn primary" href="./cases/aa3d-syn-004-tower-bridge-bascule-lift/index.html" target="_blank" rel="noopener">Open 3D Scene ↗</a>
+        <button class="btn" onclick="previewScene('./cases/aa3d-syn-004-tower-bridge-bascule-lift/index.html', 'Tower Bridge Bascule Lift')">Inline Preview</button>
+      </div>
+    </div>
+    <div class="card" data-name="aa3d-syn-005-venice-mose-flood-barrier mose venice flood barrier" data-status="HTTP_REACHABLE">
+      <div class="card-head">
+        <span class="badge ok">HTTP_REACHABLE</span>
+        <span class="meta">742 KB · 58 turns · 20m36s</span>
+      </div>
+      <h3>MOSE Venice Flood Barrier</h3>
+      <div class="slug">aa3d-syn-005-venice-mose-flood-barrier</div>
+      <div class="actions">
+        <a class="btn primary" href="./cases/aa3d-syn-005-venice-mose-flood-barrier/index.html" target="_blank" rel="noopener">Open 3D Scene ↗</a>
+        <button class="btn" onclick="previewScene('./cases/aa3d-syn-005-venice-mose-flood-barrier/index.html', 'MOSE Venice Flood Barrier')">Inline Preview</button>
+      </div>
+    </div>
+    <div class="card" data-name="aa3d-syn-006-falkirk-rotating-boat-lift falkirk wheel boat lift" data-status="HTTP_REACHABLE">
+      <div class="card-head">
+        <span class="badge ok">HTTP_REACHABLE</span>
+        <span class="meta">566 KB · 90 turns · 36m30s</span>
+      </div>
+      <h3>Falkirk Wheel Boat Lift</h3>
+      <div class="slug">aa3d-syn-006-falkirk-rotating-boat-lift</div>
+      <div class="actions">
+        <a class="btn primary" href="./cases/aa3d-syn-006-falkirk-rotating-boat-lift/index.html" target="_blank" rel="noopener">Open 3D Scene ↗</a>
+        <button class="btn" onclick="previewScene('./cases/aa3d-syn-006-falkirk-rotating-boat-lift/index.html', 'Falkirk Wheel Boat Lift')">Inline Preview</button>
+      </div>
+    </div>
+    <div class="card" data-name="aa3d-syn-007-petra-treasury-siq-canyon petra: the treasury revealed" data-status="HTTP_REACHABLE">
+      <div class="card-head">
+        <span class="badge ok">HTTP_REACHABLE</span>
+        <span class="meta">588 KB · 160 turns · 49m09s</span>
+      </div>
+      <h3>Petra: The Treasury Revealed</h3>
+      <div class="slug">aa3d-syn-007-petra-treasury-siq-canyon</div>
+      <div class="actions">
+        <a class="btn primary" href="./cases/aa3d-syn-007-petra-treasury-siq-canyon/index.html" target="_blank" rel="noopener">Open 3D Scene ↗</a>
+        <button class="btn" onclick="previewScene('./cases/aa3d-syn-007-petra-treasury-siq-canyon/index.html', 'Petra: The Treasury Revealed')">Inline Preview</button>
+      </div>
+    </div>
+    <div class="card" data-name="aa3d-syn-008-hoover-dam-hydroelectric hoover dam hydroelectric" data-status="HTTP_REACHABLE">
+      <div class="card-head">
+        <span class="badge ok">HTTP_REACHABLE</span>
+        <span class="meta">575 KB · 199 turns · 89m06s</span>
+      </div>
+      <h3>Hoover Dam Hydroelectric</h3>
+      <div class="slug">aa3d-syn-008-hoover-dam-hydroelectric</div>
+      <div class="actions">
+        <a class="btn primary" href="./cases/aa3d-syn-008-hoover-dam-hydroelectric/index.html" target="_blank" rel="noopener">Open 3D Scene ↗</a>
+        <button class="btn" onclick="previewScene('./cases/aa3d-syn-008-hoover-dam-hydroelectric/index.html', 'Hoover Dam Hydroelectric')">Inline Preview</button>
+      </div>
+    </div>
+    <div class="card" data-name="aa3d-syn-010-hagia-sophia-dome-light hagia sophia dome light" data-status="HTTP_REACHABLE">
+      <div class="card-head">
+        <span class="badge ok">HTTP_REACHABLE</span>
+        <span class="meta">533 KB · 97 turns · 48m39s</span>
+      </div>
+      <h3>Hagia Sophia Dome Light</h3>
+      <div class="slug">aa3d-syn-010-hagia-sophia-dome-light</div>
+      <div class="actions">
+        <a class="btn primary" href="./cases/aa3d-syn-010-hagia-sophia-dome-light/index.html" target="_blank" rel="noopener">Open 3D Scene ↗</a>
+        <button class="btn" onclick="previewScene('./cases/aa3d-syn-010-hagia-sophia-dome-light/index.html', 'Hagia Sophia Dome Light')">Inline Preview</button>
+      </div>
+    </div>
+    <div class="card" data-name="aa3d-syn-013-chichen-itza-equinox-serpent chichén itzá equinox serpent" data-status="HTTP_REACHABLE">
+      <div class="card-head">
+        <span class="badge ok">HTTP_REACHABLE</span>
+        <span class="meta">545 KB · 129 turns · 44m30s</span>
+      </div>
+      <h3>Chichén Itzá Equinox Serpent</h3>
+      <div class="slug">aa3d-syn-013-chichen-itza-equinox-serpent</div>
+      <div class="actions">
+        <a class="btn primary" href="./cases/aa3d-syn-013-chichen-itza-equinox-serpent/index.html" target="_blank" rel="noopener">Open 3D Scene ↗</a>
+        <button class="btn" onclick="previewScene('./cases/aa3d-syn-013-chichen-itza-equinox-serpent/index.html', 'Chichén Itzá Equinox Serpent')">Inline Preview</button>
+      </div>
+    </div>
+    <div class="card" data-name="aa3d-syn-015-stepwell-chand-baori chand baori stepwell" data-status="HTTP_REACHABLE">
+      <div class="card-head">
+        <span class="badge ok">HTTP_REACHABLE</span>
+        <span class="meta">631 KB · 293 turns · 86m06s</span>
+      </div>
+      <h3>Chand Baori Stepwell</h3>
+      <div class="slug">aa3d-syn-015-stepwell-chand-baori</div>
+      <div class="actions">
+        <a class="btn primary" href="./cases/aa3d-syn-015-stepwell-chand-baori/index.html" target="_blank" rel="noopener">Open 3D Scene ↗</a>
+        <button class="btn" onclick="previewScene('./cases/aa3d-syn-015-stepwell-chand-baori/index.html', 'Chand Baori Stepwell')">Inline Preview</button>
+      </div>
+    </div>
+    <div class="card" data-name="aa3d-syn-016-swiss-gotthard-spiral-railway gotthard spiral railway" data-status="HTTP_REACHABLE">
+      <div class="card-head">
+        <span class="badge ok">HTTP_REACHABLE</span>
+        <span class="meta">594 KB · 96 turns · 36m28s</span>
+      </div>
+      <h3>Gotthard Spiral Railway</h3>
+      <div class="slug">aa3d-syn-016-swiss-gotthard-spiral-railway</div>
+      <div class="actions">
+        <a class="btn primary" href="./cases/aa3d-syn-016-swiss-gotthard-spiral-railway/index.html" target="_blank" rel="noopener">Open 3D Scene ↗</a>
+        <button class="btn" onclick="previewScene('./cases/aa3d-syn-016-swiss-gotthard-spiral-railway/index.html', 'Gotthard Spiral Railway')">Inline Preview</button>
+      </div>
+    </div>
+    <div class="card" data-name="aa3d-syn-018-wankel-rotary-engine wankel rotary engine" data-status="HTTP_REACHABLE">
+      <div class="card-head">
+        <span class="badge ok">HTTP_REACHABLE</span>
+        <span class="meta">621 KB · 336 turns · 90m05s</span>
+      </div>
+      <h3>Wankel Rotary Engine</h3>
+      <div class="slug">aa3d-syn-018-wankel-rotary-engine</div>
+      <div class="actions">
+        <a class="btn primary" href="./cases/aa3d-syn-018-wankel-rotary-engine/index.html" target="_blank" rel="noopener">Open 3D Scene ↗</a>
+        <button class="btn" onclick="previewScene('./cases/aa3d-syn-018-wankel-rotary-engine/index.html', 'Wankel Rotary Engine')">Inline Preview</button>
+      </div>
+    </div>
+    <div class="card" data-name="aa3d-syn-021-helicopter-swashplate-head helicopter swashplate head" data-status="HTTP_REACHABLE">
+      <div class="card-head">
+        <span class="badge ok">HTTP_REACHABLE</span>
+        <span class="meta">625 KB · 133 turns · 40m57s</span>
+      </div>
+      <h3>Helicopter Swashplate Head</h3>
+      <div class="slug">aa3d-syn-021-helicopter-swashplate-head</div>
+      <div class="actions">
+        <a class="btn primary" href="./cases/aa3d-syn-021-helicopter-swashplate-head/index.html" target="_blank" rel="noopener">Open 3D Scene ↗</a>
+        <button class="btn" onclick="previewScene('./cases/aa3d-syn-021-helicopter-swashplate-head/index.html', 'Helicopter Swashplate Head')">Inline Preview</button>
+      </div>
+    </div>
+    <div class="card" data-name="aa3d-syn-022-espresso-lever-extraction lever espresso grouphead" data-status="HTTP_REACHABLE">
+      <div class="card-head">
+        <span class="badge ok">HTTP_REACHABLE</span>
+        <span class="meta">561 KB · 132 turns · 60m50s</span>
+      </div>
+      <h3>Lever Espresso Grouphead</h3>
+      <div class="slug">aa3d-syn-022-espresso-lever-extraction</div>
+      <div class="actions">
+        <a class="btn primary" href="./cases/aa3d-syn-022-espresso-lever-extraction/index.html" target="_blank" rel="noopener">Open 3D Scene ↗</a>
+        <button class="btn" onclick="previewScene('./cases/aa3d-syn-022-espresso-lever-extraction/index.html', 'Lever Espresso Grouphead')">Inline Preview</button>
+      </div>
+    </div>
+    <div class="card" data-name="aa3d-syn-024-grand-piano-escapement-action grand piano escapement action" data-status="HTTP_REACHABLE">
+      <div class="card-head">
+        <span class="badge ok">HTTP_REACHABLE</span>
+        <span class="meta">639 KB · 226 turns · 57m30s</span>
+      </div>
+      <h3>Grand Piano Escapement Action</h3>
+      <div class="slug">aa3d-syn-024-grand-piano-escapement-action</div>
+      <div class="actions">
+        <a class="btn primary" href="./cases/aa3d-syn-024-grand-piano-escapement-action/index.html" target="_blank" rel="noopener">Open 3D Scene ↗</a>
+        <button class="btn" onclick="previewScene('./cases/aa3d-syn-024-grand-piano-escapement-action/index.html', 'Grand Piano Escapement Action')">Inline Preview</button>
+      </div>
+    </div>
+    <div class="card" data-name="aa3d-syn-025-turbofan-jet-bypass turbofan bypass atlas" data-status="HTTP_REACHABLE">
+      <div class="card-head">
+        <span class="badge ok">HTTP_REACHABLE</span>
+        <span class="meta">553 KB · 119 turns · 40m29s</span>
+      </div>
+      <h3>Turbofan Bypass Atlas</h3>
+      <div class="slug">aa3d-syn-025-turbofan-jet-bypass</div>
+      <div class="actions">
+        <a class="btn primary" href="./cases/aa3d-syn-025-turbofan-jet-bypass/index.html" target="_blank" rel="noopener">Open 3D Scene ↗</a>
+        <button class="btn" onclick="previewScene('./cases/aa3d-syn-025-turbofan-jet-bypass/index.html', 'Turbofan Bypass Atlas')">Inline Preview</button>
+      </div>
+    </div>
+    <div class="card" data-name="aa3d-syn-027-differential-axle-gearing differential axle gearing" data-status="HTTP_REACHABLE">
+      <div class="card-head">
+        <span class="badge ok">HTTP_REACHABLE</span>
+        <span class="meta">550 KB · 157 turns · 48m40s</span>
+      </div>
+      <h3>Differential Axle Gearing</h3>
+      <div class="slug">aa3d-syn-027-differential-axle-gearing</div>
+      <div class="actions">
+        <a class="btn primary" href="./cases/aa3d-syn-027-differential-axle-gearing/index.html" target="_blank" rel="noopener">Open 3D Scene ↗</a>
+        <button class="btn" onclick="previewScene('./cases/aa3d-syn-027-differential-axle-gearing/index.html', 'Differential Axle Gearing')">Inline Preview</button>
+      </div>
+    </div>
+    <div class="card" data-name="aa3d-syn-028-wind-turbine-nacelle-pitch offshore nacelle pitch lab" data-status="HTTP_REACHABLE">
+      <div class="card-head">
+        <span class="badge ok">HTTP_REACHABLE</span>
+        <span class="meta">563 KB · 160 turns · 52m57s</span>
+      </div>
+      <h3>Offshore Nacelle Pitch Lab</h3>
+      <div class="slug">aa3d-syn-028-wind-turbine-nacelle-pitch</div>
+      <div class="actions">
+        <a class="btn primary" href="./cases/aa3d-syn-028-wind-turbine-nacelle-pitch/index.html" target="_blank" rel="noopener">Open 3D Scene ↗</a>
+        <button class="btn" onclick="previewScene('./cases/aa3d-syn-028-wind-turbine-nacelle-pitch/index.html', 'Offshore Nacelle Pitch Lab')">Inline Preview</button>
+      </div>
+    </div>
+    <div class="card" data-name="aa3d-syn-034-supercell-tornado-mesocyclone supercell tornado mesocyclone" data-status="HTTP_REACHABLE">
+      <div class="card-head">
+        <span class="badge ok">HTTP_REACHABLE</span>
+        <span class="meta">592 KB · 127 turns · 40m34s</span>
+      </div>
+      <h3>Supercell Tornado Mesocyclone</h3>
+      <div class="slug">aa3d-syn-034-supercell-tornado-mesocyclone</div>
+      <div class="actions">
+        <a class="btn primary" href="./cases/aa3d-syn-034-supercell-tornado-mesocyclone/index.html" target="_blank" rel="noopener">Open 3D Scene ↗</a>
+        <button class="btn" onclick="previewScene('./cases/aa3d-syn-034-supercell-tornado-mesocyclone/index.html', 'Supercell Tornado Mesocyclone')">Inline Preview</button>
+      </div>
+    </div>
+    <div class="card" data-name="aa3d-syn-035-glacier-calving-fjord glacier calving fjord" data-status="HTTP_REACHABLE">
+      <div class="card-head">
+        <span class="badge ok">HTTP_REACHABLE</span>
+        <span class="meta">531 KB · 96 turns · 24m33s</span>
+      </div>
+      <h3>Glacier Calving Fjord</h3>
+      <div class="slug">aa3d-syn-035-glacier-calving-fjord</div>
+      <div class="actions">
+        <a class="btn primary" href="./cases/aa3d-syn-035-glacier-calving-fjord/index.html" target="_blank" rel="noopener">Open 3D Scene ↗</a>
+        <button class="btn" onclick="previewScene('./cases/aa3d-syn-035-glacier-calving-fjord/index.html', 'Glacier Calving Fjord')">Inline Preview</button>
+      </div>
+    </div>
+    <div class="card" data-name="aa3d-syn-036-aurora-magnetosphere-substorm aurora magnetosphere substorm" data-status="HTTP_REACHABLE">
+      <div class="card-head">
+        <span class="badge ok">HTTP_REACHABLE</span>
+        <span class="meta">524 KB · 150 turns · 56m39s</span>
+      </div>
+      <h3>Aurora Magnetosphere Substorm</h3>
+      <div class="slug">aa3d-syn-036-aurora-magnetosphere-substorm</div>
+      <div class="actions">
+        <a class="btn primary" href="./cases/aa3d-syn-036-aurora-magnetosphere-substorm/index.html" target="_blank" rel="noopener">Open 3D Scene ↗</a>
+        <button class="btn" onclick="previewScene('./cases/aa3d-syn-036-aurora-magnetosphere-substorm/index.html', 'Aurora Magnetosphere Substorm')">Inline Preview</button>
+      </div>
+    </div>
+    <div class="card" data-name="aa3d-syn-037-volcanic-caldera-eruption caldera pressure" data-status="HTTP_REACHABLE">
+      <div class="card-head">
+        <span class="badge ok">HTTP_REACHABLE</span>
+        <span class="meta">577 KB · 93 turns · 28m54s</span>
+      </div>
+      <h3>Caldera Pressure</h3>
+      <div class="slug">aa3d-syn-037-volcanic-caldera-eruption</div>
+      <div class="actions">
+        <a class="btn primary" href="./cases/aa3d-syn-037-volcanic-caldera-eruption/index.html" target="_blank" rel="noopener">Open 3D Scene ↗</a>
+        <button class="btn" onclick="previewScene('./cases/aa3d-syn-037-volcanic-caldera-eruption/index.html', 'Caldera Pressure')">Inline Preview</button>
+      </div>
+    </div>
+    <div class="card" data-name="aa3d-syn-040-meandering-oxbow-river meandering oxbow river" data-status="HTTP_REACHABLE">
+      <div class="card-head">
+        <span class="badge ok">HTTP_REACHABLE</span>
+        <span class="meta">580 KB · 110 turns · 32m49s</span>
+      </div>
+      <h3>Meandering Oxbow River</h3>
+      <div class="slug">aa3d-syn-040-meandering-oxbow-river</div>
+      <div class="actions">
+        <a class="btn primary" href="./cases/aa3d-syn-040-meandering-oxbow-river/index.html" target="_blank" rel="noopener">Open 3D Scene ↗</a>
+        <button class="btn" onclick="previewScene('./cases/aa3d-syn-040-meandering-oxbow-river/index.html', 'Meandering Oxbow River')">Inline Preview</button>
+      </div>
+    </div>
+    <div class="card" data-name="aa3d-syn-041-chladni-resonance-plate chladni resonance plate" data-status="HTTP_REACHABLE">
+      <div class="card-head">
+        <span class="badge ok">HTTP_REACHABLE</span>
+        <span class="meta">552 KB · 69 turns · 36m23s</span>
+      </div>
+      <h3>Chladni Resonance Plate</h3>
+      <div class="slug">aa3d-syn-041-chladni-resonance-plate</div>
+      <div class="actions">
+        <a class="btn primary" href="./cases/aa3d-syn-041-chladni-resonance-plate/index.html" target="_blank" rel="noopener">Open 3D Scene ↗</a>
+        <button class="btn" onclick="previewScene('./cases/aa3d-syn-041-chladni-resonance-plate/index.html', 'Chladni Resonance Plate')">Inline Preview</button>
+      </div>
+    </div>
+    <div class="card" data-name="aa3d-syn-042-rogue-wave-constructive-focus rogue wave constructive focus" data-status="HTTP_REACHABLE">
+      <div class="card-head">
+        <span class="badge ok">HTTP_REACHABLE</span>
+        <span class="meta">540 KB · 79 turns · 20m20s</span>
+      </div>
+      <h3>Rogue Wave Constructive Focus</h3>
+      <div class="slug">aa3d-syn-042-rogue-wave-constructive-focus</div>
+      <div class="actions">
+        <a class="btn primary" href="./cases/aa3d-syn-042-rogue-wave-constructive-focus/index.html" target="_blank" rel="noopener">Open 3D Scene ↗</a>
+        <button class="btn" onclick="previewScene('./cases/aa3d-syn-042-rogue-wave-constructive-focus/index.html', 'Rogue Wave Constructive Focus')">Inline Preview</button>
+      </div>
+    </div>
+    <div class="card" data-name="aa3d-syn-043-desert-barchan-dune-migration barchan dune migration" data-status="HTTP_REACHABLE">
+      <div class="card-head">
+        <span class="badge ok">HTTP_REACHABLE</span>
+        <span class="meta">863 KB · 238 turns · 77m23s</span>
+      </div>
+      <h3>Barchan Dune Migration</h3>
+      <div class="slug">aa3d-syn-043-desert-barchan-dune-migration</div>
+      <div class="actions">
+        <a class="btn primary" href="./cases/aa3d-syn-043-desert-barchan-dune-migration/index.html" target="_blank" rel="noopener">Open 3D Scene ↗</a>
+        <button class="btn" onclick="previewScene('./cases/aa3d-syn-043-desert-barchan-dune-migration/index.html', 'Barchan Dune Migration')">Inline Preview</button>
+      </div>
+    </div>
+    <div class="card" data-name="aa3d-syn-046-soap-film-minimal-surfaces iridescent plateau films" data-status="HTTP_REACHABLE">
+      <div class="card-head">
+        <span class="badge ok">HTTP_REACHABLE</span>
+        <span class="meta">534 KB · 112 turns · 40m33s</span>
+      </div>
+      <h3>Iridescent Plateau Films</h3>
+      <div class="slug">aa3d-syn-046-soap-film-minimal-surfaces</div>
+      <div class="actions">
+        <a class="btn primary" href="./cases/aa3d-syn-046-soap-film-minimal-surfaces/index.html" target="_blank" rel="noopener">Open 3D Scene ↗</a>
+        <button class="btn" onclick="previewScene('./cases/aa3d-syn-046-soap-film-minimal-surfaces/index.html', 'Iridescent Plateau Films')">Inline Preview</button>
+      </div>
+    </div>
+    <div class="card" data-name="aa3d-syn-047-bioluminescent-dinoflagellate-surf bioluminescent surf" data-status="HTTP_REACHABLE">
+      <div class="card-head">
+        <span class="badge ok">HTTP_REACHABLE</span>
+        <span class="meta">555 KB · 112 turns · 32m47s</span>
+      </div>
+      <h3>Bioluminescent Surf</h3>
+      <div class="slug">aa3d-syn-047-bioluminescent-dinoflagellate-surf</div>
+      <div class="actions">
+        <a class="btn primary" href="./cases/aa3d-syn-047-bioluminescent-dinoflagellate-surf/index.html" target="_blank" rel="noopener">Open 3D Scene ↗</a>
+        <button class="btn" onclick="previewScene('./cases/aa3d-syn-047-bioluminescent-dinoflagellate-surf/index.html', 'Bioluminescent Surf')">Inline Preview</button>
+      </div>
+    </div>
+    <div class="card" data-name="aa3d-syn-052-human-eye-accommodation-pupil eye accommodation study" data-status="HTTP_REACHABLE">
+      <div class="card-head">
+        <span class="badge ok">HTTP_REACHABLE</span>
+        <span class="meta">567 KB · 144 turns · 69m19s</span>
+      </div>
+      <h3>Eye Accommodation Study</h3>
+      <div class="slug">aa3d-syn-052-human-eye-accommodation-pupil</div>
+      <div class="actions">
+        <a class="btn primary" href="./cases/aa3d-syn-052-human-eye-accommodation-pupil/index.html" target="_blank" rel="noopener">Open 3D Scene ↗</a>
+        <button class="btn" onclick="previewScene('./cases/aa3d-syn-052-human-eye-accommodation-pupil/index.html', 'Eye Accommodation Study')">Inline Preview</button>
+      </div>
+    </div>
+    <div class="card" data-name="aa3d-syn-054-venus-flytrap-snap-buckle venus flytrap snap buckle" data-status="HTTP_REACHABLE">
+      <div class="card-head">
+        <span class="badge ok">HTTP_REACHABLE</span>
+        <span class="meta">550 KB · 192 turns · 73m14s</span>
+      </div>
+      <h3>Venus Flytrap Snap Buckle</h3>
+      <div class="slug">aa3d-syn-054-venus-flytrap-snap-buckle</div>
+      <div class="actions">
+        <a class="btn primary" href="./cases/aa3d-syn-054-venus-flytrap-snap-buckle/index.html" target="_blank" rel="noopener">Open 3D Scene ↗</a>
+        <button class="btn" onclick="previewScene('./cases/aa3d-syn-054-venus-flytrap-snap-buckle/index.html', 'Venus Flytrap Snap Buckle')">Inline Preview</button>
+      </div>
+    </div>
+    <div class="card" data-name="aa3d-syn-055-bacteriophage-t4-injection phage injection atlas" data-status="HTTP_REACHABLE">
+      <div class="card-head">
+        <span class="badge ok">HTTP_REACHABLE</span>
+        <span class="meta">550 KB · 198 turns · 77m13s</span>
+      </div>
+      <h3>Phage Injection Atlas</h3>
+      <div class="slug">aa3d-syn-055-bacteriophage-t4-injection</div>
+      <div class="actions">
+        <a class="btn primary" href="./cases/aa3d-syn-055-bacteriophage-t4-injection/index.html" target="_blank" rel="noopener">Open 3D Scene ↗</a>
+        <button class="btn" onclick="previewScene('./cases/aa3d-syn-055-bacteriophage-t4-injection/index.html', 'Phage Injection Atlas')">Inline Preview</button>
+      </div>
+    </div>
+    <div class="card" data-name="aa3d-syn-056-human-hand-tendon-grasp tendon atlas — human grasp" data-status="HTTP_REACHABLE">
+      <div class="card-head">
+        <span class="badge ok">HTTP_REACHABLE</span>
+        <span class="meta">555 KB · 208 turns · 73m14s</span>
+      </div>
+      <h3>Tendon Atlas — Human Grasp</h3>
+      <div class="slug">aa3d-syn-056-human-hand-tendon-grasp</div>
+      <div class="actions">
+        <a class="btn primary" href="./cases/aa3d-syn-056-human-hand-tendon-grasp/index.html" target="_blank" rel="noopener">Open 3D Scene ↗</a>
+        <button class="btn" onclick="previewScene('./cases/aa3d-syn-056-human-hand-tendon-grasp/index.html', 'Tendon Atlas — Human Grasp')">Inline Preview</button>
+      </div>
+    </div>
+    <div class="card" data-name="aa3d-syn-058-alveoli-diaphragm-respiration alveoli &amp; diaphragm respiration" data-status="HTTP_REACHABLE">
+      <div class="card-head">
+        <span class="badge ok">HTTP_REACHABLE</span>
+        <span class="meta">724 KB · 198 turns · 73m21s</span>
+      </div>
+      <h3>Alveoli &amp; Diaphragm Respiration</h3>
+      <div class="slug">aa3d-syn-058-alveoli-diaphragm-respiration</div>
+      <div class="actions">
+        <a class="btn primary" href="./cases/aa3d-syn-058-alveoli-diaphragm-respiration/index.html" target="_blank" rel="noopener">Open 3D Scene ↗</a>
+        <button class="btn" onclick="previewScene('./cases/aa3d-syn-058-alveoli-diaphragm-respiration/index.html', 'Alveoli &amp; Diaphragm Respiration')">Inline Preview</button>
+      </div>
+    </div>
+    <div class="card" data-name="aa3d-syn-060-atp-synthase-rotary-motor atp synthase rotary motor" data-status="HTTP_REACHABLE">
+      <div class="card-head">
+        <span class="badge ok">HTTP_REACHABLE</span>
+        <span class="meta">643 KB · 93 turns · 36m56s</span>
+      </div>
+      <h3>ATP Synthase Rotary Motor</h3>
+      <div class="slug">aa3d-syn-060-atp-synthase-rotary-motor</div>
+      <div class="actions">
+        <a class="btn primary" href="./cases/aa3d-syn-060-atp-synthase-rotary-motor/index.html" target="_blank" rel="noopener">Open 3D Scene ↗</a>
+        <button class="btn" onclick="previewScene('./cases/aa3d-syn-060-atp-synthase-rotary-motor/index.html', 'ATP Synthase Rotary Motor')">Inline Preview</button>
+      </div>
+    </div>
+    <div class="card" data-name="aa3d-syn-064-olympic-curling-sheet olympic curling sheet" data-status="HTTP_REACHABLE">
+      <div class="card-head">
+        <span class="badge ok">HTTP_REACHABLE</span>
+        <span class="meta">596 KB · 331 turns · 57m56s</span>
+      </div>
+      <h3>Olympic Curling Sheet</h3>
+      <div class="slug">aa3d-syn-064-olympic-curling-sheet</div>
+      <div class="actions">
+        <a class="btn primary" href="./cases/aa3d-syn-064-olympic-curling-sheet/index.html" target="_blank" rel="noopener">Open 3D Scene ↗</a>
+        <button class="btn" onclick="previewScene('./cases/aa3d-syn-064-olympic-curling-sheet/index.html', 'Olympic Curling Sheet')">Inline Preview</button>
+      </div>
+    </div>
+    <div class="card" data-name="aa3d-syn-065-harbor-tugboat-docking harbor tugboat docking" data-status="HTTP_REACHABLE">
+      <div class="card-head">
+        <span class="badge ok">HTTP_REACHABLE</span>
+        <span class="meta">581 KB · 153 turns · 36m54s</span>
+      </div>
+      <h3>Harbor Tugboat Docking</h3>
+      <div class="slug">aa3d-syn-065-harbor-tugboat-docking</div>
+      <div class="actions">
+        <a class="btn primary" href="./cases/aa3d-syn-065-harbor-tugboat-docking/index.html" target="_blank" rel="noopener">Open 3D Scene ↗</a>
+        <button class="btn" onclick="previewScene('./cases/aa3d-syn-065-harbor-tugboat-docking/index.html', 'Harbor Tugboat Docking')">Inline Preview</button>
+      </div>
+    </div>
+    <div class="card" data-name="aa3d-syn-069-table-tennis-spin-rally table tennis spin rally" data-status="HTTP_REACHABLE">
+      <div class="card-head">
+        <span class="badge ok">HTTP_REACHABLE</span>
+        <span class="meta">577 KB · 167 turns · 52m41s</span>
+      </div>
+      <h3>Table Tennis Spin Rally</h3>
+      <div class="slug">aa3d-syn-069-table-tennis-spin-rally</div>
+      <div class="actions">
+        <a class="btn primary" href="./cases/aa3d-syn-069-table-tennis-spin-rally/index.html" target="_blank" rel="noopener">Open 3D Scene ↗</a>
+        <button class="btn" onclick="previewScene('./cases/aa3d-syn-069-table-tennis-spin-rally/index.html', 'Table Tennis Spin Rally')">Inline Preview</button>
+      </div>
+    </div>
+    <div class="card" data-name="aa3d-syn-070-lunar-lander-descent-burn lunar descent burn" data-status="HTTP_REACHABLE">
+      <div class="card-head">
+        <span class="badge ok">HTTP_REACHABLE</span>
+        <span class="meta">769 KB · 218 turns · 61m10s</span>
+      </div>
+      <h3>Lunar Descent Burn</h3>
+      <div class="slug">aa3d-syn-070-lunar-lander-descent-burn</div>
+      <div class="actions">
+        <a class="btn primary" href="./cases/aa3d-syn-070-lunar-lander-descent-burn/index.html" target="_blank" rel="noopener">Open 3D Scene ↗</a>
+        <button class="btn" onclick="previewScene('./cases/aa3d-syn-070-lunar-lander-descent-burn/index.html', 'Lunar Descent Burn')">Inline Preview</button>
+      </div>
+    </div>
+    <div class="card" data-name="aa3d-syn-073-billiards-nine-ball-spin nine-ball spin studio" data-status="HTTP_REACHABLE">
+      <div class="card-head">
+        <span class="badge ok">HTTP_REACHABLE</span>
+        <span class="meta">627 KB · 232 turns · 89m38s</span>
+      </div>
+      <h3>Nine-Ball Spin Studio</h3>
+      <div class="slug">aa3d-syn-073-billiards-nine-ball-spin</div>
+      <div class="actions">
+        <a class="btn primary" href="./cases/aa3d-syn-073-billiards-nine-ball-spin/index.html" target="_blank" rel="noopener">Open 3D Scene ↗</a>
+        <button class="btn" onclick="previewScene('./cases/aa3d-syn-073-billiards-nine-ball-spin/index.html', 'Nine-Ball Spin Studio')">Inline Preview</button>
+      </div>
+    </div>
+    <div class="card" data-name="aa3d-syn-074-drone-fpv-obstacle-course drone fpv gauntlet" data-status="HTTP_REACHABLE">
+      <div class="card-head">
+        <span class="badge ok">HTTP_REACHABLE</span>
+        <span class="meta">597 KB · 206 turns · 73m27s</span>
+      </div>
+      <h3>Drone FPV Gauntlet</h3>
+      <div class="slug">aa3d-syn-074-drone-fpv-obstacle-course</div>
+      <div class="actions">
+        <a class="btn primary" href="./cases/aa3d-syn-074-drone-fpv-obstacle-course/index.html" target="_blank" rel="noopener">Open 3D Scene ↗</a>
+        <button class="btn" onclick="previewScene('./cases/aa3d-syn-074-drone-fpv-obstacle-course/index.html', 'Drone FPV Gauntlet')">Inline Preview</button>
+      </div>
+    </div>
+    <div class="card" data-name="aa3d-syn-078-binary-neutron-star-kilonova binary neutron star kilonova" data-status="HTTP_REACHABLE">
+      <div class="card-head">
+        <span class="badge ok">HTTP_REACHABLE</span>
+        <span class="meta">551 KB · 69 turns · 32m32s</span>
+      </div>
+      <h3>Binary Neutron Star Kilonova</h3>
+      <div class="slug">aa3d-syn-078-binary-neutron-star-kilonova</div>
+      <div class="actions">
+        <a class="btn primary" href="./cases/aa3d-syn-078-binary-neutron-star-kilonova/index.html" target="_blank" rel="noopener">Open 3D Scene ↗</a>
+        <button class="btn" onclick="previewScene('./cases/aa3d-syn-078-binary-neutron-star-kilonova/index.html', 'Binary Neutron Star Kilonova')">Inline Preview</button>
+      </div>
+    </div>
+    <div class="card" data-name="aa3d-syn-079-mars-perseverance-skycrane perseverance sky crane" data-status="HTTP_REACHABLE">
+      <div class="card-head">
+        <span class="badge ok">HTTP_REACHABLE</span>
+        <span class="meta">615 KB · 187 turns · 73m24s</span>
+      </div>
+      <h3>Perseverance Sky Crane</h3>
+      <div class="slug">aa3d-syn-079-mars-perseverance-skycrane</div>
+      <div class="actions">
+        <a class="btn primary" href="./cases/aa3d-syn-079-mars-perseverance-skycrane/index.html" target="_blank" rel="noopener">Open 3D Scene ↗</a>
+        <button class="btn" onclick="previewScene('./cases/aa3d-syn-079-mars-perseverance-skycrane/index.html', 'Perseverance Sky Crane')">Inline Preview</button>
+      </div>
+    </div>
+    <div class="card" data-name="aa3d-syn-080-roche-limit-ring-formation roche limit ring formation" data-status="HTTP_REACHABLE">
+      <div class="card-head">
+        <span class="badge ok">HTTP_REACHABLE</span>
+        <span class="meta">548 KB · 83 turns · 36m29s</span>
+      </div>
+      <h3>Roche Limit Ring Formation</h3>
+      <div class="slug">aa3d-syn-080-roche-limit-ring-formation</div>
+      <div class="actions">
+        <a class="btn primary" href="./cases/aa3d-syn-080-roche-limit-ring-formation/index.html" target="_blank" rel="noopener">Open 3D Scene ↗</a>
+        <button class="btn" onclick="previewScene('./cases/aa3d-syn-080-roche-limit-ring-formation/index.html', 'Roche Limit Ring Formation')">Inline Preview</button>
+      </div>
+    </div>
+    <div class="card" data-name="aa3d-syn-081-iss-orbital-docking-port iss orbital docking port" data-status="HTTP_REACHABLE">
+      <div class="card-head">
+        <span class="badge ok">HTTP_REACHABLE</span>
+        <span class="meta">566 KB · 164 turns · 61m03s</span>
+      </div>
+      <h3>ISS Orbital Docking Port</h3>
+      <div class="slug">aa3d-syn-081-iss-orbital-docking-port</div>
+      <div class="actions">
+        <a class="btn primary" href="./cases/aa3d-syn-081-iss-orbital-docking-port/index.html" target="_blank" rel="noopener">Open 3D Scene ↗</a>
+        <button class="btn" onclick="previewScene('./cases/aa3d-syn-081-iss-orbital-docking-port/index.html', 'ISS Orbital Docking Port')">Inline Preview</button>
+      </div>
+    </div>
+    <div class="card" data-name="aa3d-syn-082-pulsar-lighthouse-magnetosphere pulsar lighthouse magnetosphere" data-status="HTTP_REACHABLE">
+      <div class="card-head">
+        <span class="badge ok">HTTP_REACHABLE</span>
+        <span class="meta">563 KB · 227 turns · 77m35s</span>
+      </div>
+      <h3>Pulsar Lighthouse Magnetosphere</h3>
+      <div class="slug">aa3d-syn-082-pulsar-lighthouse-magnetosphere</div>
+      <div class="actions">
+        <a class="btn primary" href="./cases/aa3d-syn-082-pulsar-lighthouse-magnetosphere/index.html" target="_blank" rel="noopener">Open 3D Scene ↗</a>
+        <button class="btn" onclick="previewScene('./cases/aa3d-syn-082-pulsar-lighthouse-magnetosphere/index.html', 'Pulsar Lighthouse Magnetosphere')">Inline Preview</button>
+      </div>
+    </div>
+    <div class="card" data-name="aa3d-syn-083-voyager-grand-tour-slingshot voyager grand tour" data-status="HTTP_REACHABLE">
+      <div class="card-head">
+        <span class="badge ok">HTTP_REACHABLE</span>
+        <span class="meta">548 KB · 244 turns · 61m26s</span>
+      </div>
+      <h3>Voyager Grand Tour</h3>
+      <div class="slug">aa3d-syn-083-voyager-grand-tour-slingshot</div>
+      <div class="actions">
+        <a class="btn primary" href="./cases/aa3d-syn-083-voyager-grand-tour-slingshot/index.html" target="_blank" rel="noopener">Open 3D Scene ↗</a>
+        <button class="btn" onclick="previewScene('./cases/aa3d-syn-083-voyager-grand-tour-slingshot/index.html', 'Voyager Grand Tour')">Inline Preview</button>
+      </div>
+    </div>
+    <div class="card" data-name="aa3d-syn-085-solar-coronal-mass-ejection solar cme observatory" data-status="HTTP_REACHABLE">
+      <div class="card-head">
+        <span class="badge ok">HTTP_REACHABLE</span>
+        <span class="meta">531 KB · 199 turns · 77m11s</span>
+      </div>
+      <h3>Solar CME Observatory</h3>
+      <div class="slug">aa3d-syn-085-solar-coronal-mass-ejection</div>
+      <div class="actions">
+        <a class="btn primary" href="./cases/aa3d-syn-085-solar-coronal-mass-ejection/index.html" target="_blank" rel="noopener">Open 3D Scene ↗</a>
+        <button class="btn" onclick="previewScene('./cases/aa3d-syn-085-solar-coronal-mass-ejection/index.html', 'Solar CME Observatory')">Inline Preview</button>
+      </div>
+    </div>
+    <div class="card" data-name="aa3d-syn-086-rotating-stanford-torus-colony stanford torus colony" data-status="HTTP_REACHABLE">
+      <div class="card-head">
+        <span class="badge ok">HTTP_REACHABLE</span>
+        <span class="meta">615 KB · 179 turns · 60m54s</span>
+      </div>
+      <h3>Stanford Torus Colony</h3>
+      <div class="slug">aa3d-syn-086-rotating-stanford-torus-colony</div>
+      <div class="actions">
+        <a class="btn primary" href="./cases/aa3d-syn-086-rotating-stanford-torus-colony/index.html" target="_blank" rel="noopener">Open 3D Scene ↗</a>
+        <button class="btn" onclick="previewScene('./cases/aa3d-syn-086-rotating-stanford-torus-colony/index.html', 'Stanford Torus Colony')">Inline Preview</button>
+      </div>
+    </div>
+    <div class="card" data-name="aa3d-syn-087-comet-perihelion-dual-tails comet perihelion dual tails" data-status="HTTP_REACHABLE">
+      <div class="card-head">
+        <span class="badge ok">HTTP_REACHABLE</span>
+        <span class="meta">577 KB · 55 turns · 20m22s</span>
+      </div>
+      <h3>Comet Perihelion Dual Tails</h3>
+      <div class="slug">aa3d-syn-087-comet-perihelion-dual-tails</div>
+      <div class="actions">
+        <a class="btn primary" href="./cases/aa3d-syn-087-comet-perihelion-dual-tails/index.html" target="_blank" rel="noopener">Open 3D Scene ↗</a>
+        <button class="btn" onclick="previewScene('./cases/aa3d-syn-087-comet-perihelion-dual-tails/index.html', 'Comet Perihelion Dual Tails')">Inline Preview</button>
+      </div>
+    </div>
+    <div class="card" data-name="aa3d-syn-088-dart-dimorphos-kinetic-impact dart dimorphos kinetic impact" data-status="HTTP_REACHABLE">
+      <div class="card-head">
+        <span class="badge ok">HTTP_REACHABLE</span>
+        <span class="meta">761 KB · 104 turns · 32m27s</span>
+      </div>
+      <h3>DART Dimorphos Kinetic Impact</h3>
+      <div class="slug">aa3d-syn-088-dart-dimorphos-kinetic-impact</div>
+      <div class="actions">
+        <a class="btn primary" href="./cases/aa3d-syn-088-dart-dimorphos-kinetic-impact/index.html" target="_blank" rel="noopener">Open 3D Scene ↗</a>
+        <button class="btn" onclick="previewScene('./cases/aa3d-syn-088-dart-dimorphos-kinetic-impact/index.html', 'DART Dimorphos Kinetic Impact')">Inline Preview</button>
+      </div>
+    </div>
+    <div class="card" data-name="aa3d-syn-090-crab-conducting-symphony crab conducts the tidepool symphony" data-status="HTTP_REACHABLE">
+      <div class="card-head">
+        <span class="badge ok">HTTP_REACHABLE</span>
+        <span class="meta">555 KB · 158 turns · 48m43s</span>
+      </div>
+      <h3>Crab Conducts the Tidepool Symphony</h3>
+      <div class="slug">aa3d-syn-090-crab-conducting-symphony</div>
+      <div class="actions">
+        <a class="btn primary" href="./cases/aa3d-syn-090-crab-conducting-symphony/index.html" target="_blank" rel="noopener">Open 3D Scene ↗</a>
+        <button class="btn" onclick="previewScene('./cases/aa3d-syn-090-crab-conducting-symphony/index.html', 'Crab Conducts the Tidepool Symphony')">Inline Preview</button>
+      </div>
+    </div>
+    <div class="card" data-name="aa3d-syn-091-miniature-train-breakfast-table breakfast table express" data-status="HTTP_REACHABLE">
+      <div class="card-head">
+        <span class="badge ok">HTTP_REACHABLE</span>
+        <span class="meta">567 KB · 105 turns · 28m33s</span>
+      </div>
+      <h3>Breakfast Table Express</h3>
+      <div class="slug">aa3d-syn-091-miniature-train-breakfast-table</div>
+      <div class="actions">
+        <a class="btn primary" href="./cases/aa3d-syn-091-miniature-train-breakfast-table/index.html" target="_blank" rel="noopener">Open 3D Scene ↗</a>
+        <button class="btn" onclick="previewScene('./cases/aa3d-syn-091-miniature-train-breakfast-table/index.html', 'Breakfast Table Express')">Inline Preview</button>
+      </div>
+    </div>
+    <div class="card" data-name="aa3d-syn-092-steampunk-airship-cloud-dock brasswing sky dock" data-status="HTTP_REACHABLE">
+      <div class="card-head">
+        <span class="badge ok">HTTP_REACHABLE</span>
+        <span class="meta">567 KB · 192 turns · 57m14s</span>
+      </div>
+      <h3>Brasswing Sky Dock</h3>
+      <div class="slug">aa3d-syn-092-steampunk-airship-cloud-dock</div>
+      <div class="actions">
+        <a class="btn primary" href="./cases/aa3d-syn-092-steampunk-airship-cloud-dock/index.html" target="_blank" rel="noopener">Open 3D Scene ↗</a>
+        <button class="btn" onclick="previewScene('./cases/aa3d-syn-092-steampunk-airship-cloud-dock/index.html', 'Brasswing Sky Dock')">Inline Preview</button>
+      </div>
+    </div>
+    <div class="card" data-name="aa3d-syn-094-origami-paper-crane-metamorphosis origami crane metamorphosis" data-status="HTTP_REACHABLE">
+      <div class="card-head">
+        <span class="badge ok">HTTP_REACHABLE</span>
+        <span class="meta">523 KB · 67 turns · 24m42s</span>
+      </div>
+      <h3>Origami Crane Metamorphosis</h3>
+      <div class="slug">aa3d-syn-094-origami-paper-crane-metamorphosis</div>
+      <div class="actions">
+        <a class="btn primary" href="./cases/aa3d-syn-094-origami-paper-crane-metamorphosis/index.html" target="_blank" rel="noopener">Open 3D Scene ↗</a>
+        <button class="btn" onclick="previewScene('./cases/aa3d-syn-094-origami-paper-crane-metamorphosis/index.html', 'Origami Crane Metamorphosis')">Inline Preview</button>
+      </div>
+    </div>
+    <div class="card" data-name="aa3d-syn-095-squirrel-heist-birdfeeder squirrel feeder heist" data-status="HTTP_REACHABLE">
+      <div class="card-head">
+        <span class="badge ok">HTTP_REACHABLE</span>
+        <span class="meta">569 KB · 229 turns · 57m31s</span>
+      </div>
+      <h3>Squirrel Feeder Heist</h3>
+      <div class="slug">aa3d-syn-095-squirrel-heist-birdfeeder</div>
+      <div class="actions">
+        <a class="btn primary" href="./cases/aa3d-syn-095-squirrel-heist-birdfeeder/index.html" target="_blank" rel="noopener">Open 3D Scene ↗</a>
+        <button class="btn" onclick="previewScene('./cases/aa3d-syn-095-squirrel-heist-birdfeeder/index.html', 'Squirrel Feeder Heist')">Inline Preview</button>
+      </div>
+    </div>
+    <div class="card" data-name="aa3d-syn-099-frog-jazz-lilypad-quartet frog jazz lilypad quartet" data-status="HTTP_REACHABLE">
+      <div class="card-head">
+        <span class="badge ok">HTTP_REACHABLE</span>
+        <span class="meta">573 KB · 103 turns · 52m43s</span>
+      </div>
+      <h3>Frog Jazz Lilypad Quartet</h3>
+      <div class="slug">aa3d-syn-099-frog-jazz-lilypad-quartet</div>
+      <div class="actions">
+        <a class="btn primary" href="./cases/aa3d-syn-099-frog-jazz-lilypad-quartet/index.html" target="_blank" rel="noopener">Open 3D Scene ↗</a>
+        <button class="btn" onclick="previewScene('./cases/aa3d-syn-099-frog-jazz-lilypad-quartet/index.html', 'Frog Jazz Lilypad Quartet')">Inline Preview</button>
+      </div>
+    </div>
+    <div class="card" data-name="aa3d-syn-009-shibuya-scramble-rain-night shibuya scramble rain night" data-status="FAILED">
+      <div class="card-head">
+        <span class="badge warn">FAILED</span>
+        <span class="meta">626 KB · 77 turns · 24m20s</span>
+      </div>
+      <h3>Shibuya Scramble Rain Night</h3>
+      <div class="slug">aa3d-syn-009-shibuya-scramble-rain-night</div>
+      <div class="actions">
+        <a class="btn primary" href="./cases/aa3d-syn-009-shibuya-scramble-rain-night/index.html" target="_blank" rel="noopener">Open 3D Scene ↗</a>
+        <button class="btn" onclick="previewScene('./cases/aa3d-syn-009-shibuya-scramble-rain-night/index.html', 'Shibuya Scramble Rain Night')">Inline Preview</button>
+      </div>
+    </div>
+    <div class="card" data-name="aa3d-syn-011-itaipu-spillway-gates itaipu spillway gates" data-status="FAILED">
+      <div class="card-head">
+        <span class="badge warn">FAILED</span>
+        <span class="meta">621 KB · 96 turns · 32m47s</span>
+      </div>
+      <h3>Itaipu Spillway Gates</h3>
+      <div class="slug">aa3d-syn-011-itaipu-spillway-gates</div>
+      <div class="actions">
+        <a class="btn primary" href="./cases/aa3d-syn-011-itaipu-spillway-gates/index.html" target="_blank" rel="noopener">Open 3D Scene ↗</a>
+        <button class="btn" onclick="previewScene('./cases/aa3d-syn-011-itaipu-spillway-gates/index.html', 'Itaipu Spillway Gates')">Inline Preview</button>
+      </div>
+    </div>
+    <div class="card" data-name="aa3d-syn-026-mechanical-curta-calculator curta stepped-drum calculator" data-status="FAILED">
+      <div class="card-head">
+        <span class="badge warn">FAILED</span>
+        <span class="meta">669 KB · 265 turns · 69m21s</span>
+      </div>
+      <h3>Curta Stepped-Drum Calculator</h3>
+      <div class="slug">aa3d-syn-026-mechanical-curta-calculator</div>
+      <div class="actions">
+        <a class="btn primary" href="./cases/aa3d-syn-026-mechanical-curta-calculator/index.html" target="_blank" rel="noopener">Open 3D Scene ↗</a>
+        <button class="btn" onclick="previewScene('./cases/aa3d-syn-026-mechanical-curta-calculator/index.html', 'Curta Stepped-Drum Calculator')">Inline Preview</button>
+      </div>
+    </div>
+    <div class="card" data-name="aa3d-syn-045-monsoon-orographic-rainshadow monsoon orographic rain shadow" data-status="FAILED">
+      <div class="card-head">
+        <span class="badge warn">FAILED</span>
+        <span class="meta">602 KB · 130 turns · 32m49s</span>
+      </div>
+      <h3>Monsoon Orographic Rain Shadow</h3>
+      <div class="slug">aa3d-syn-045-monsoon-orographic-rainshadow</div>
+      <div class="actions">
+        <a class="btn primary" href="./cases/aa3d-syn-045-monsoon-orographic-rainshadow/index.html" target="_blank" rel="noopener">Open 3D Scene ↗</a>
+        <button class="btn" onclick="previewScene('./cases/aa3d-syn-045-monsoon-orographic-rainshadow/index.html', 'Monsoon Orographic Rain Shadow')">Inline Preview</button>
+      </div>
+    </div>
+    <div class="card" data-name="aa3d-syn-049-human-ear-cochlea-transduction ear canal to cochlea" data-status="ERROR">
+      <div class="card-head">
+        <span class="badge warn">ERROR</span>
+        <span class="meta">558 KB · 132 turns · 16m23s</span>
+      </div>
+      <h3>Ear Canal to Cochlea</h3>
+      <div class="slug">aa3d-syn-049-human-ear-cochlea-transduction</div>
+      <div class="actions">
+        <a class="btn primary" href="./cases/aa3d-syn-049-human-ear-cochlea-transduction/index.html" target="_blank" rel="noopener">Open 3D Scene ↗</a>
+        <button class="btn" onclick="previewScene('./cases/aa3d-syn-049-human-ear-cochlea-transduction/index.html', 'Ear Canal to Cochlea')">Inline Preview</button>
+      </div>
+    </div>
+    <div class="card" data-name="aa3d-syn-053-manta-ray-cephalic-glide manta ray cephalic glide" data-status="FAILED">
+      <div class="card-head">
+        <span class="badge warn">FAILED</span>
+        <span class="meta">599 KB · 83 turns · 28m48s</span>
+      </div>
+      <h3>Manta Ray Cephalic Glide</h3>
+      <div class="slug">aa3d-syn-053-manta-ray-cephalic-glide</div>
+      <div class="actions">
+        <a class="btn primary" href="./cases/aa3d-syn-053-manta-ray-cephalic-glide/index.html" target="_blank" rel="noopener">Open 3D Scene ↗</a>
+        <button class="btn" onclick="previewScene('./cases/aa3d-syn-053-manta-ray-cephalic-glide/index.html', 'Manta Ray Cephalic Glide')">Inline Preview</button>
+      </div>
+    </div>
+    <div class="card" data-name="aa3d-syn-067-playable-claw-crane-arcade neon claw catcher" data-status="FAILED">
+      <div class="card-head">
+        <span class="badge warn">FAILED</span>
+        <span class="meta">615 KB · 295 turns · 73m44s</span>
+      </div>
+      <h3>Neon Claw Catcher</h3>
+      <div class="slug">aa3d-syn-067-playable-claw-crane-arcade</div>
+      <div class="actions">
+        <a class="btn primary" href="./cases/aa3d-syn-067-playable-claw-crane-arcade/index.html" target="_blank" rel="noopener">Open 3D Scene ↗</a>
+        <button class="btn" onclick="previewScene('./cases/aa3d-syn-067-playable-claw-crane-arcade/index.html', 'Neon Claw Catcher')">Inline Preview</button>
+      </div>
+    </div>
+    <div class="card" data-name="aa3d-syn-068-americas-cup-foiling-yacht ac75 foiling yacht race" data-status="FAILED">
+      <div class="card-head">
+        <span class="badge warn">FAILED</span>
+        <span class="meta">605 KB · 59 turns · 20m20s</span>
+      </div>
+      <h3>AC75 Foiling Yacht Race</h3>
+      <div class="slug">aa3d-syn-068-americas-cup-foiling-yacht</div>
+      <div class="actions">
+        <a class="btn primary" href="./cases/aa3d-syn-068-americas-cup-foiling-yacht/index.html" target="_blank" rel="noopener">Open 3D Scene ↗</a>
+        <button class="btn" onclick="previewScene('./cases/aa3d-syn-068-americas-cup-foiling-yacht/index.html', 'AC75 Foiling Yacht Race')">Inline Preview</button>
+      </div>
+    </div>
+    <div class="card" data-name="aa3d-syn-076-tower-crane-wind-load tower crane wind load" data-status="FAILED">
+      <div class="card-head">
+        <span class="badge warn">FAILED</span>
+        <span class="meta">583 KB · 193 turns · 61m05s</span>
+      </div>
+      <h3>Tower Crane Wind Load</h3>
+      <div class="slug">aa3d-syn-076-tower-crane-wind-load</div>
+      <div class="actions">
+        <a class="btn primary" href="./cases/aa3d-syn-076-tower-crane-wind-load/index.html" target="_blank" rel="noopener">Open 3D Scene ↗</a>
+        <button class="btn" onclick="previewScene('./cases/aa3d-syn-076-tower-crane-wind-load/index.html', 'Tower Crane Wind Load')">Inline Preview</button>
+      </div>
+    </div>
+</div>
+<div class="modal" id="modal">
+  <div class="modal-bar">
+    <strong id="mTitle"></strong>
+    <div style="display:flex;gap:8px;">
+      <a id="mOpen" class="btn primary" target="_blank" rel="noopener">Open Full Tab ↗</a>
+      <button class="btn" onclick="closePreview()">Close ✕</button>
+    </div>
+  </div>
+  <iframe id="mFrame"></iframe>
+</div>
+<script>
+function filterCards() {
+  const q = document.getElementById('q').value.trim().toLowerCase();
+  const st = document.getElementById('st').value;
+  for (const el of document.querySelectorAll('.card')) {
+    const okQ = !q || el.dataset.name.includes(q);
+    const okS = st === 'ALL' || el.dataset.status === st;
+    el.style.display = (okQ && okS) ? '' : 'none';
+  }
+}
+function previewScene(url, title) {
+  document.getElementById('mTitle').textContent = title;
+  document.getElementById('mOpen').href = url;
+  document.getElementById('mFrame').src = url;
+  document.getElementById('modal').classList.add('open');
+}
+function closePreview() {
+  document.getElementById('mFrame').src = 'about:blank';
+  document.getElementById('modal').classList.remove('open');
+}
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closePreview(); });
+</script>
+</body>
+</html>

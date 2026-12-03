@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#05080d" />
+    <title>DART — Kinetic Impact</title>
+    <script type="module" crossorigin src="./assets/index-D0TH_8Vp.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-CD7rTVSc.css">
+  </head>
+  <body>
+    <canvas id="scene" aria-label="Interactive 3D visualization of NASA DART impacting Dimorphos"></canvas>
+    <div id="loading"><span>ACQUIRING TARGET</span><i></i></div>
+
+    <div id="hud">
+      <header class="masthead">
+        <div class="brand">
+          <div class="patch">DART</div>
+          <div>
+            <div class="eyebrow">NASA · JHUAPL · DLR</div>
+            <h1>Double Asteroid Redirection Test</h1>
+          </div>
+        </div>
+        <div class="mission-clock">
+          <span>T+ TO IMPACT</span>
+          <strong id="clock">T−00:45:00</strong>
+          <em id="met">MET 000:00:00:00</em>
+        </div>
+        <button id="info-btn" class="icon-btn" aria-label="Mission information">i</button>
+      </header>
+
+      <nav class="chapters" aria-label="Mission phases">
+        <button data-phase="0"><b>01</b><span>Cruise</span><small>T−45:00</small></button>
+        <button data-phase="1"><b>02</b><span>Terminal</span><small>T−30:00</small></button>
+        <button data-phase="2"><b>03</b><span>Impact</span><small>T−00:00</small></button>
+        <button data-phase="3"><b>04</b><span>Ejecta</span><small>+00:00:10</small></button>
+        <button data-phase="4"><b>05</b><span>Orbit Shift</span><small>+00:00:20</small></button>
+      </nav>
+
+      <section class="telemetry panel" aria-label="Telemetry">
+        <div class="panel-title"><span>LIVE TELEMETRY</span><i class="live-dot"></i></div>
+        <dl>
+          <div><dt>RANGE TO DIMORPHOS</dt><dd id="range">1,180 m</dd></div>
+          <div><dt>CLOSING SPEED</dt><dd id="speed">6.14 km/s</dd></div>
+          <div><dt>MOMENTUM β</dt><dd id="beta">—</dd></div>
+          <div><dt>ORBITAL PERIOD</dt><dd id="period">11.92 h</dd></div>
+          <div><dt>PERIOD DELTA</dt><dd id="delta">0.000 s</dd></div>
+        </dl>
+        <div class="spark"><i></i></div>
+        <div class="link"><span>● DSN 43</span><span>DRACO nominal</span></div>
+      </section>
+
+      <section class="target panel" aria-label="Target tracking">
+        <div class="panel-title"><span>OPTICAL NAV</span><span class="mono" id="tracking-mode">CRUISE</span></div>
+        <div class="reticle" aria-hidden="true"></div>
+        <div class="target-meta"><span>65803 DIDYMOS</span><b>DIMORPHOS</b><small id="sun-angle">SOLAR EL. 72.4°</small></div>
+      </section>
+
+      <aside class="event-log" aria-label="Mission log">
+        <div class="panel-title"><span>MISSION EVENTS</span><span class="mono">LOG</span></div>
+        <ol id="log"></ol>
+      </aside>
+
+      <section class="timeline-wrap">
+        <div class="timeline-head">
+          <span>MISSION TIMELINE</span>
+          <span class="mono" id="scale-label">30 DAYS → 20 s</span>
+        </div>
+        <div class="timeline">
+          <div class="track-markers" aria-hidden="true"></div>
+          <input id="scrubber" type="range" min="0" max="1000" value="0" step="1" aria-label="Scrub mission timeline" />
+          <div class="markers" aria-hidden="true">
+            <i style="left:0%"><b>T−45</b></i>
+            <i style="left:16.6%"><b>T−30</b></i>
+            <i style="left:26.6%"><b>NAV</b></i>
+            <i style="left:33.3%"><b>IMPACT</b></i>
+            <i style="left:44.4%"><b>EJECTA</b></i>
+            <i style="left:55.5%"><b>ORBIT</b></i>
+            <i style="left:100%"><b>D+30</b></i>
+          </div>
+        </div>
+      </section>
+
+      <footer class="controls">
+        <div class="transport">
+          <button id="play" class="play" aria-label="Play or pause">
+            <svg viewBox="0 0 24 24"><path id="play-icon" d="M8 5v14l11-7z"/></svg>
+          </button>
+          <button id="reset" class="text-btn" title="Reset (R)">RESET</button>
+          <label class="speed-label">RATE
+            <select id="speed" aria-label="Playback speed">
+              <option value="0.25">0.25×</option>
+              <option value="0.5">0.5×</option>
+              <option value="1" selected>1×</option>
+              <option value="2">2×</option>
+              <option value="4">4×</option>
+              <option value="8">8×</option>
+            </select>
+          </label>
+        </div>
+        <div class="cameras" role="group" aria-label="Camera presets">
+          <button data-cam="director" class="active"><kbd>1</kbd>Director</button>
+          <button data-cam="chase"><kbd>2</kbd>DART chase</button>
+          <button data-cam="close"><kbd>3</kbd>Dimorphos</button>
+          <button data-cam="system"><kbd>4</kbd>System wide</button>
+          <button data-cam="replay"><kbd>5</kbd>Impact replay</button>
+        </div>
+        <div class="options">
+          <label class="switch"><input id="ejecta-toggle" type="checkbox" checked /><i></i>Ejecta</label>
+          <label class="switch"><input id="track-toggle" type="checkbox" /><i></i>LICIACube track</label>
+          <label class="slider-opt">ORBIT ×<span id="exaggeration-val">25</span>
+            <input id="exaggeration" type="range" min="1" max="100" value="25" aria-label="Orbit shift exaggeration" />
+          </label>
+        </div>
+      </footer>
+
+      <div class="hint">DRAG ORBIT · SCROLL ZOOM · RIGHT-DRAG PAN · <kbd>SPACE</kbd> PLAY · <kbd>←</kbd><kbd>→</kbd> PHASE</div>
+      <div class="frame-corners" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+    </div>
+
+    <dialog id="info-dialog">
+      <button id="close-info" aria-label="Close">×</button>
+      <div class="eyebrow">DART MISSION BRIEF</div>
+      <h2>A kinetic impact test.</h2>
+      <p>On 26 September 2022, NASA's Double Asteroid Redirection Test struck Dimorphos, the 160-metre moonlet of asteroid Didymos, at roughly 6.1 km/s.</p>
+      <p>This visualization compresses approach, impact, ejecta evolution, and the measured 32-minute orbital period reduction into a single scrubbable timeline.</p>
+      <div class="info-grid"><div><b>1,180 m</b><span>SEPARATION</span></div><div><b>11.92 h</b><span>PRE-IMPACT ORBIT</span></div><div><b>3.6</b><span>MOMENTUM β</span></div></div>
+      <p class="fine">Illustrative visualization. Spacecraft geometry is simplified; orbital and impact values follow published mission data.</p>
+    </dialog>
+  </body>
+</html>

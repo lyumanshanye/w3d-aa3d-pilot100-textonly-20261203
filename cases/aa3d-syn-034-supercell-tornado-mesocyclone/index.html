@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MESO — Supercell Observatory</title>
+  <script type="module" crossorigin src="./assets/index-yuNYMDbB.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-CGpKJej3.css">
+</head>
+<body>
+  <div id="app"></div>
+  <div id="hud">
+    <header class="masthead">
+      <div class="eyebrow">FIELD OBSERVATION · 35.46°N 97.51°W</div>
+      <h1>MESO<span>CYCLONE</span></h1>
+      <div class="subtitle">A rotating supercell, reconstructed in real time.</div>
+    </header>
+    <aside class="telemetry">
+      <div class="section-label">STORM STATE</div>
+      <div class="status"><i id="live-dot"></i><span id="storm-state">MESOCYCLONE</span></div>
+      <div class="telemetry-grid">
+        <div><b id="vid-omega">0.00</b><small>Ω rad/s</small></div>
+        <div><b id="vid-updraft">0</b><small>UPDRAFT %</small></div>
+        <div><b id="vid-funnel">0</b><small>FUNNEL m</small></div>
+        <div><b id="vid-time">00:00</b><small>ELAPSED</small></div>
+      </div>
+      <div class="gauge"><span style="width:0%" id="gauge-fill"></span></div>
+      <div class="gauge-caption"><span>INFLOW</span><span id="vid-inflow">0 m/s</span></div>
+    </aside>
+    <div class="bottom-ui">
+      <div class="control-panel">
+        <div class="control-head">
+          <div class="section-label">STORM PARAMETERS</div>
+          <div class="modes" role="group" aria-label="Storm intensity presets">
+            <button data-preset="weak">Weak</button>
+            <button data-preset="moderate" class="active">Moderate</button>
+            <button data-preset="violent">Violent</button>
+          </div>
+        </div>
+        <label class="slider-row">
+          <span><b>Rotation</b><em id="omega-value">0.92 rad/s</em></span>
+          <input id="rotation" type="range" min="0.2" max="1.5" step="0.01" value="0.92" />
+        </label>
+        <label class="slider-row">
+          <span><b>Updraft</b><em id="updraft-value">68%</em></span>
+          <input id="updraft" type="range" min="0" max="1" step="0.01" value="0.68" />
+        </label>
+        <label class="slider-row">
+          <span><b>Wind shear</b><em id="shear-value">0.45</em></span>
+          <input id="shear" type="range" min="0" max="1" step="0.01" value="0.45" />
+        </label>
+        <label class="slider-row timeline">
+          <span><b>Lifecycle</b><em id="timeline-value">00:18</em></span>
+          <input id="timeline" type="range" min="0" max="90" step="0.1" value="18" />
+        </label>
+      </div>
+      <div class="transport">
+        <button id="pause" class="icon-btn" title="Pause (Space)"><span id="pause-icon">Ⅱ</span><small>Pause</small></button>
+        <button id="replay" class="icon-btn" title="Replay storm"><span>↻</span><small>Replay</small></button>
+      </div>
+      <div class="camera-panel">
+        <div class="section-label">CAMERA</div>
+        <div class="cameras">
+          <button data-cam="chase" class="active"><kbd>1</kbd>Chase</button>
+          <button data-cam="ground"><kbd>2</kbd>Ground</button>
+          <button data-cam="aerial"><kbd>3</kbd>Aerial</button>
+        </div>
+        <div class="layers">
+          <button data-layer="funnel" class="active">Funnel</button>
+          <button data-layer="debris" class="active">Debris</button>
+          <button data-layer="inflow" class="active">Inflow</button>
+        </div>
+      </div>
+    </div>
+    <div id="toast" aria-live="polite"></div>
+    <div class="hint">DRAG TO ORBIT · SCROLL TO ZOOM · SPACE TO PAUSE</div>
+  </div>
+</body>
+</html>

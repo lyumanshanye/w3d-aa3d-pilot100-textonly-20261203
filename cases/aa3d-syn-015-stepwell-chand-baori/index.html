@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#d9c9ab" />
+    <meta name="description" content="Descend the 3,500 steps of Chand Baori, an interactive architectural study." />
+    <title>Chand Baori · The Well of Steps</title>
+    <script type="module" crossorigin src="./assets/index-CtdRZ3Ko.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-DoNO_E6A.css">
+  </head>
+  <body>
+    <div id="app">
+      <canvas id="scene" aria-label="Three-dimensional view of Chand Baori stepwell"></canvas>
+      <div class="grain" aria-hidden="true"></div>
+      <div class="vignette" aria-hidden="true"></div>
+
+      <header class="masthead">
+        <div class="eyebrow"><span class="rule"></span>Abhaneri · Rajasthan</div>
+        <h1>Chand Baori</h1>
+        <p class="subtitle">The well of steps</p>
+        <p class="intro">Thirteen storeys cut into the earth. Sunlight gives way to cool stone,<br />and the water answers the monsoon.</p>
+      </header>
+
+      <div class="depth-gauge" aria-hidden="true">
+        <span class="gauge-top">00</span>
+        <div class="gauge-line"><i id="gauge-dot"></i></div>
+        <span class="gauge-bottom">35m</span>
+      </div>
+
+      <aside class="controls" aria-label="Well controls">
+        <div class="panel-heading"><span>Descent</span><span class="live"><i></i>Live</span></div>
+        <div class="readout">
+          <div><span class="readout-label">Depth</span><output id="depth-value">0.0 <small>m</small></output></div>
+          <div class="readout-right"><span class="readout-label">Tier</span><output id="tier-value">Rim</output></div>
+        </div>
+        <div class="section">
+          <label for="season">Monsoon season <output id="season-value">0.32</output></label>
+          <input id="season" type="range" min="0" max="1" step="0.01" value="0.32" />
+          <div class="range-labels"><span>Dry</span><span>Full</span></div>
+        </div>
+        <div class="section water-readout">
+          <span>Pool level</span><strong id="pool-value">5.8 m</strong>
+          <span class="water-chip"><i></i><span id="water-state">Monsoon rising</span></span>
+        </div>
+        <div class="button-grid">
+          <button id="tour" class="primary" type="button"><span class="icon">↓</span><span id="tour-label">Descend</span></button>
+          <button id="shutters" type="button" aria-pressed="false"><span class="icon">◫</span><span id="shutter-label">Shutters</span></button>
+        </div>
+        <div class="fine-controls">
+          <button id="labels" type="button" aria-pressed="true">Labels <kbd>L</kbd></button>
+          <button id="reset" type="button">Reset <kbd>R</kbd></button>
+          <button id="zoom-in" type="button" aria-label="Zoom in">+</button>
+          <button id="zoom-out" type="button" aria-label="Zoom out">−</button>
+        </div>
+        <p class="hint">Drag to orbit · Scroll to zoom · <kbd>1</kbd>–<kbd>5</kbd> stations</p>
+      </aside>
+
+      <nav class="stations" aria-label="Descent stations">
+        <button data-station="0" class="active" type="button"><span>01</span>Rim</button>
+        <button data-station="1" type="button"><span>02</span>Upper gallery</button>
+        <button data-station="2" type="button"><span>03</span>Mid-shaft</button>
+        <button data-station="3" type="button"><span>04</span>Water edge</button>
+        <button data-station="4" type="button"><span>05</span>Base chamber</button>
+      </nav>
+
+      <div id="station-card" class="station-card">
+        <span class="station-index">Station 01</span>
+        <h2>At the rim</h2>
+        <p>Thirty-five metres of cut sandstone open beneath the desert floor.</p>
+      </div>
+
+      <div id="probe" class="probe" role="status">
+        <span class="probe-kicker">Stone probe</span>
+        <strong id="probe-tier">Tier 01</strong>
+        <span id="probe-step">Step 1 of 3,500</span>
+        <span id="probe-height">0.0 m below rim</span>
+      </div>
+
+      <div class="compass" aria-hidden="true"><span>N</span><i></i></div>
+      <div class="credit">ABHANERI · 950 CE</div>
+    </div>
+  </body>
+</html>

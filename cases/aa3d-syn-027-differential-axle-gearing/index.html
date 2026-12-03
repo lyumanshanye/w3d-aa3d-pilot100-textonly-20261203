@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Differential Lab — Open Carrier Cutaway</title>
+  
+  
+  
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <script type="module" crossorigin src="./assets/index-C1LghCUA.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-C_g7HhAT.css">
+</head>
+<body>
+  <div id="app">
+    <canvas id="stage" aria-label="Interactive 3D cutaway automotive differential"></canvas>
+    <div class="vignette"></div>
+    <header class="masthead">
+      <div class="mark">DL<span>/</span>01</div>
+      <div class="brand">DIFFERENTIAL<br><b>LABORATORY</b></div>
+      <div class="head-meta"><i></i> OPEN CARRIER CUTAWAY &nbsp;·&nbsp; 3.73 FINAL DRIVE</div>
+    </header>
+
+    <aside class="left-plate">
+      <div class="plate-kicker">LIVE DRIVELINE / BENCH 04</div>
+      <h1>Split the<br><em>torque.</em></h1>
+      <p class="lede">An open differential gives each wheel the freedom to find its own radius. Steer the carrier and watch the spider gears make up the difference.</p>
+      <div class="rule"></div>
+
+      <label class="control-label" for="speed">Input shaft <output id="speedOut">620 rpm</output></label>
+      <div class="slider-row">
+        <input id="speed" type="range" min="0" max="1200" step="5" value="620" aria-label="Input shaft speed">
+        <span class="ticks"><span>0</span><span>600</span><span>1200</span></span>
+      </div>
+      <label class="control-label" for="steer">Turn radius <output id="steerOut">∞ straight</output></label>
+      <div class="slider-row">
+        <input id="steer" type="range" min="4" max="40" step="0.1" value="40" aria-label="Steering radius">
+        <span class="ticks"><span>4 m</span><span>20</span><span>∞</span></span>
+      </div>
+
+      <div class="switch-row">
+        <button id="lock" class="toggle" role="switch" aria-checked="false"><span class="toggle-knob"></span><span>LOCK SIDE GEARS</span><kbd>L</kbd></button>
+        <button id="slow" class="toggle slow" aria-pressed="false"><span class="dot"></span>0.1× SLOW <kbd>M</kbd></button>
+      </div>
+      <div class="bind" id="bindRow"><span>Bind torque</span><b id="bindOut">0 Nm</b><i id="bindBar"></i></div>
+
+      <div class="readouts">
+        <div class="readout"><span>LEFT WHEEL</span><strong id="leftRpm">0</strong><small>rpm</small><div class="speedbar"><i id="leftBar"></i></div></div>
+        <div class="readout"><span>RIGHT WHEEL</span><strong id="rightRpm">0</strong><small>rpm</small><div class="speedbar"><i id="rightBar"></i></div></div>
+        <div class="split">
+          <span>TORQUE SPLIT</span>
+          <div class="split-values"><b id="leftTorque">50%</b><i>L / R</i><b id="rightTorque">50%</b></div>
+          <div class="split-bar"><i id="leftTorqueBar" style="width:50%"></i></div>
+        </div>
+      </div>
+      <div class="constraint">ω<sub>L</sub> + ω<sub>R</sub> = 2ω<sub>C</sub> <span id="constraintOut">VERIFIED · 0.00</span></div>
+    </aside>
+
+    <aside class="right-panel">
+      <div class="panel-title">ASSEMBLY INDEX <span id="partCount">0 PARTS</span></div>
+      <div class="search-wrap"><span>⌕</span><input id="partSearch" type="search" placeholder="Filter components…" aria-label="Search components"></div>
+      <div class="part-list" id="partList"></div>
+      <button id="trace" class="trace-btn" aria-pressed="false"><i></i>TRACE TORQUE PATH <kbd>T</kbd></button>
+      <div class="detail" id="detail">
+        <div class="detail-tag" id="detailTag">SELECT A PART</div>
+        <h3 id="detailName">Hover the cutaway</h3>
+        <p id="detailDesc">Raycast any gear, shaft, or housing component to inspect its place in the power path.</p>
+        <div class="detail-spec" id="detailSpec"></div>
+      </div>
+    </aside>
+
+    <div class="camera-presets" role="toolbar" aria-label="Camera presets">
+      <button data-preset="cutaway" class="active">CUTAWAY</button>
+      <button data-preset="top">TOP</button>
+      <button data-preset="side">SIDE</button>
+      <button data-preset="carrier">FOLLOW CARRIER</button>
+    </div>
+    <div class="statusline"><span><i class="live"></i>SIMULATION LIVE</span><span>DRAG TO ORBIT</span><span>SCROLL ± ZOOM</span><span>120 HZ FIXED STEP</span></div>
+    <div class="toast" id="toast"></div>
+    <div class="loading" id="loading"><div class="spin"></div>ASSEMBLING CARRIER…</div>
+  </div>
+</body>
+</html>

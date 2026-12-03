@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Colosseum — Velarium &amp; Hypogeum</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Crect width=%2232%22 height=%2232%22 fill=%22%23191713%22/%3E%3Cpath d=%22M7 25V13l9-5 9 5v12M11 25v-8h10v8%22 fill=%22none%22 stroke=%22%23d5c5a4%22 stroke-width=%221.5%22/%3E%3C/svg%3E" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <script type="module" crossorigin src="./assets/index-B-8DYXsy.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-CzpjDYWy.css">
+  </head>
+  <body>
+    <div id="app">
+      <div id="viewport" aria-label="Interactive 3D Roman Colosseum"></div>
+      <header class="masthead">
+        <div class="eyebrow">ROMA · ANNO MCMXXVI</div>
+        <h1>Colosseum</h1>
+        <div class="rule"><span></span><i>Amphitheatrum Flavium</i><span></span></div>
+      </header>
+      <aside class="panel">
+        <section class="panel-section">
+          <div class="section-label">Hora diei <output id="timeOut">15:00</output></div>
+          <input id="timeSlider" aria-label="Time of day" type="range" min="6" max="19" step="0.05" value="15" />
+          <div class="range-labels"><span>VI · dawn</span><span>XIX · dusk</span></div>
+        </section>
+        <section class="panel-section">
+          <button class="toggle" id="velariumBtn" aria-pressed="false">
+            <span><b>Unfurl velarium</b><small>Spread the linen canopy</small></span>
+            <i class="switch"></i>
+          </button>
+          <button class="toggle" id="cutawayBtn" aria-pressed="false">
+            <span><b>Cutaway floor</b><small>Open the arena &amp; hypogeum</small></span>
+            <i class="switch"></i>
+          </button>
+        </section>
+        <section class="panel-section lifts">
+          <div class="section-label">Lift roster <span class="live-dot">LIVE</span></div>
+          <div id="liftGrid" class="lift-grid"></div>
+          <button id="releaseBtn" class="primary">Release animals <span>↥</span></button>
+        </section>
+        <section class="panel-section log-section">
+          <div class="section-label">Arena log</div>
+          <div id="log" class="log">Awaiting the editor's signal…</div>
+        </section>
+      </aside>
+      <nav class="presets" aria-label="Camera presets">
+        <button data-preset="rim" class="active"><kbd>1</kbd><span>Rim</span></button>
+        <button data-preset="arena"><kbd>2</kbd><span>Arena</span></button>
+        <button data-preset="hypogeum"><kbd>3</kbd><span>Hypogeum</span></button>
+        <button data-preset="aerial"><kbd>4</kbd><span>Aerial</span></button>
+        <button data-preset="reset"><kbd>R</kbd><span>Reset</span></button>
+        <button id="playBtn"><kbd>␣</kbd><span>Pause</span></button>
+      </nav>
+      <div class="status-strip">
+        <span><i class="status-light"></i> SIMULATION</span>
+        <span id="sunStatus">SUN · 41°</span>
+        <span id="liftStatus">LIFTS · 12 STANDBY</span>
+        <span class="drag-hint">DRAG TO ORBIT · SCROLL TO ZOOM</span>
+      </div>
+      <div id="loading"><div class="loader-mark">SPQR</div><p>Surveying the amphitheatre…</p></div>
+    </div>
+  </body>
+</html>

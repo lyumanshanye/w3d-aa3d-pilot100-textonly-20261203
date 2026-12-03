@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#18231c" />
+    <title>Nut Job — Backyard Heist</title>
+    <script type="module" crossorigin src="./assets/index-fLGNAnzG.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-C30QpAFC.css">
+  </head>
+  <body>
+    <main id="app">
+      <canvas id="scene" aria-label="Interactive backyard squirrel heist diorama"></canvas>
+      <div class="grain" aria-hidden="true"></div>
+      <header class="masthead">
+        <div class="eyebrow"><span class="live-dot"></span> Backyard field report · No. 07</div>
+        <h1>Nut <em>Job</em></h1>
+        <p class="subtitle">A highly scientific study in squirrel audacity.</p>
+      </header>
+      <div class="status-card" id="statusCard">
+        <span class="status-label">Operation</span>
+        <strong id="statusText">Casing the joint</strong>
+        <div class="status-track"><span id="statusBar"></span></div>
+      </div>
+      <aside class="panel" aria-label="Heist controls">
+        <div class="panel-head">
+          <div>
+            <span class="eyebrow">Mission console</span>
+            <h2>Obstacle rig</h2>
+          </div>
+          <span class="rig-id">RIG<br />A-01</span>
+        </div>
+        <div class="control">
+          <label for="spin">Baffle spin <output id="spinOut">2.4 rad/s</output></label>
+          <input id="spin" type="range" min="0" max="5" step="0.1" value="2.4" />
+          <div class="ticks"><span>still</span><span>whirl</span></div>
+        </div>
+        <div class="control">
+          <label for="tension">Perch tension <output id="tensionOut">1.0×</output></label>
+          <input id="tension" type="range" min="0.2" max="2" step="0.1" value="1" />
+          <div class="ticks"><span>soggy</span><span>springy</span></div>
+        </div>
+        <div class="control">
+          <label for="mass">Counterweight <output id="massOut">1.2 kg</output></label>
+          <input id="mass" type="range" min="0.5" max="2" step="0.1" value="1.2" />
+          <div class="ticks"><span>feather</span><span>anvil</span></div>
+        </div>
+        <button class="heist-btn" id="heist">
+          <span class="btn-kicker">Commence</span>
+          <span class="btn-title">Trigger Heist</span>
+          <kbd>space</kbd>
+        </button>
+        <div class="row">
+          <button class="secondary" id="reset">Reset <kbd>R</kbd></button>
+          <span class="seed-count"><i></i><span id="seeds">0</span> seeds spilled</span>
+        </div>
+        <div class="camera-block">
+          <div class="camera-title"><span>Camera</span><span class="camera-hint">keys 1–4</span></div>
+          <div class="camera-grid" role="group" aria-label="Camera presets">
+            <button data-camera="orbit" class="active">Orbit</button>
+            <button data-camera="close">Close-up</button>
+            <button data-camera="side">Side</button>
+            <button data-camera="top">Top</button>
+          </div>
+        </div>
+        <p class="panel-foot">Drag to orbit · scroll to zoom<br />Arrow keys nudge the baffle</p>
+      </aside>
+      <div class="tip" id="tip">
+        <span class="tip-mark">!</span>
+        <p><strong>Aerial insertion complete.</strong><br />Spin, spring and tilt the rig to make a cleaner getaway.</p>
+        <button id="dismiss" aria-label="Dismiss tip">×</button>
+      </div>
+      <div class="no-webgl" id="noWebgl" hidden>
+        <strong>This heist needs WebGL.</strong>
+        <p>Please enable hardware acceleration or try a current browser.</p>
+      </div>
+      <div class="fps" id="fps">-- fps</div>
+    </main>
+  </body>
+</html>

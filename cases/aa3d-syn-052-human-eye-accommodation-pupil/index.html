@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Accommodation — Human Eye Study</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Ccircle cx=%2216%22 cy=%2216%22 r=%2214%22 fill=%22%2320302f%22/%3E%3Ccircle cx=%2216%22 cy=%2216%22 r=%226%22 fill=%22%23e8b16a%22/%3E%3Ccircle cx=%2216%22 cy=%2216%22 r=%222.5%22 fill=%22%23020303%22/%3E%3C/svg%3E" />
+    <script type="module" crossorigin src="./assets/index-DbUlaKR_.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-BifXQp2A.css">
+  </head>
+  <body>
+    <div id="app">
+      <canvas id="scene" aria-label="Interactive 3D anatomical study of the human eye"></canvas>
+      <div class="vignette"></div>
+
+      <aside class="hud" id="hud">
+        <header class="masthead">
+          <p class="eyebrow">Anatomical study · No. 04</p>
+          <h1>Accommodation<span>Human Eye Study</span></h1>
+          <p class="dek">How a 9&nbsp;mm crystalline lens reshapes itself to bring a near page — or a far mountain — into focus.</p>
+        </header>
+
+        <section class="panel">
+          <div class="panel-head"><span>Stations</span><span class="idx" id="stationIdx">01 / 05</span></div>
+          <ol class="stations" id="stations">
+            <li data-station="0"><span>01</span>Exterior</li>
+            <li data-station="1"><span>02</span>Cornea</li>
+            <li data-station="2"><span>03</span>Anterior chamber</li>
+            <li data-station="3"><span>04</span>Lens equator</li>
+            <li data-station="4"><span>05</span>Retina</li>
+          </ol>
+        </section>
+
+        <section class="panel">
+          <div class="panel-head"><span>Focus</span>
+            <div class="toggle" role="group" aria-label="Focus mode">
+              <button id="autoFocus" class="on" aria-pressed="true">Auto</button>
+              <button id="manualFocus" aria-pressed="false">Manual</button>
+            </div>
+          </div>
+          <label class="slider">
+            <span>Accommodation <em id="accVal">0.00</em></span>
+            <input id="accommodation" type="range" min="0" max="1" step="0.01" value="0" />
+            <span class="scale"><i>distance</i><i>near</i></span>
+          </label>
+          <label class="slider">
+            <span>Light level <em id="lightVal">0.55</em></span>
+            <input id="lightLevel" type="range" min="0" max="1" step="0.01" value="0.55" />
+            <span class="scale"><i>dim</i><i>bright</i></span>
+          </label>
+          <div class="readouts">
+            <div><span>Pupil Ø</span><b id="pupilOut">4.5 mm</b></div>
+            <div><span>Lens power</span><b id="lensOut">19.0 D</b></div>
+          </div>
+          <svg class="schema" viewBox="0 0 280 66" aria-label="Live schematic of lens and pupil">
+            <line x1="0" y1="50" x2="280" y2="50" class="axis"/>
+            <g class="lensG" transform="translate(70 31)">
+              <path id="lensPath" d="" fill="rgba(243,230,200,.12)" stroke="#f3e6c8" stroke-width="1.2"/>
+              <circle cx="0" cy="0" r="2" fill="#e8b16a"/>
+            </g>
+            <g class="eyeG" transform="translate(200 32)">
+              <circle r="22" fill="none" stroke="rgba(233,227,214,.22)"/>
+              <circle id="pupilRing" r="6" fill="none" stroke="#e8b16a" stroke-width="1.4"/>
+              <circle r="2" fill="#020303"/>
+            </g>
+            <text x="36" y="63" class="cap">lens · sagittal</text>
+            <text x="176" y="63" class="cap">pupil · frontal</text>
+          </svg>
+        </section>
+
+        <section class="panel">
+          <div class="panel-head"><span>Layers</span><button class="link" id="allLayers">all on</button></div>
+          <div class="layers" id="layers">
+            <label><input type="checkbox" data-layer="sclera" checked /><i class="sw sclera"></i>Sclera</label>
+            <label><input type="checkbox" data-layer="iris" checked /><i class="sw iris"></i>Iris</label>
+            <label><input type="checkbox" data-layer="lens" checked /><i class="sw lens"></i>Lens</label>
+            <label><input type="checkbox" data-layer="ciliary" checked /><i class="sw ciliary"></i>Ciliary</label>
+            <label><input type="checkbox" data-layer="zonules" checked /><i class="sw zonules"></i>Zonules</label>
+            <label><input type="checkbox" data-layer="retina" checked /><i class="sw retina"></i>Retina</label>
+          </div>
+          <div class="presets">
+            <button data-preset="hero">Exterior hero</button>
+            <button data-preset="cutaway">Cutaway side</button>
+            <button data-preset="lens">Lens close-up</button>
+          </div>
+        </section>
+        <button class="reset" id="reset">Reset view <kbd>R</kbd></button>
+      </aside>
+
+      <div class="station-label" id="stationLabel">
+        <span class="dot"></span><b id="labelTitle">Exterior</b><span id="labelText">Whole globe, 24 mm</span>
+      </div>
+
+      <div class="callout" id="callout">
+        <p class="callout-k">State</p>
+        <h2 id="calloutTitle">Relaxed · distance</h2>
+        <p id="calloutText">Ciliary ring relaxed, zonules taut, lens flattest. Pupil open for the dim scene.</p>
+      </div>
+
+      <footer class="transport">
+        <button id="play" class="play" aria-label="Pause"><span class="icon"></span><span id="playTxt">Pause</span></button>
+        <label class="pace">Pace <input id="pace" type="range" min="0.25" max="2.5" step="0.05" value="1" /><em id="paceVal">1.0×</em></label>
+        <div class="targets" role="group" aria-label="Active target">
+          <span>Target</span>
+          <button data-target="book" class="on">Book · near</button>
+          <button data-target="mountain">Mountain · far</button>
+          <button data-target="light">Light</button>
+        </div>
+        <div class="keys">Space play · ← → stations · R reset</div>
+      </footer>
+      <div class="loading" id="loading"><span></span>Preparing dissection…</div>
+    </div>
+  </body>
+</html>

@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#040d12" />
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 64 64%27%3E%3Crect width=%2764%27 height=%2764%27 fill=%27%23041015%27/%3E%3Cpath d=%27M6 32c11-13 24-16 26-2 2-14 15-11 26 2-13 4-24 7-26 18-2-11-13-14-26-18Z%27 fill=%27none%27 stroke=%27%238ae6df%27 stroke-width=%271.5%27/%3E%3C/svg%3E" />
+    <title>Abyssal Drift — Reef Manta Ray</title>
+    <script type="module" crossorigin src="./assets/index-tntAbkO7.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-Dk188zgt.css">
+  </head>
+  <body>
+    <div id="app">
+      <canvas id="stage" aria-label="Animated reef manta ray swimming through glowing plankton"></canvas>
+      <div id="vignette"></div>
+
+      <header class="brand">
+        <div class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 64 40"><path d="M2 20c10-11 22-14 30-3 8-11 20-8 30 3-11 3-22 6-30 14-8-8-19-11-30-14Z" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M32 17v17" stroke="currentColor" stroke-width="1"/></svg>
+        </div>
+        <div>
+          <p class="eyebrow">Reef study · 04</p>
+          <h1>Abyssal Drift</h1>
+          <p class="subtitle">Manta birostris <span>/</span> nocturnal feeding pass</p>
+        </div>
+      </header>
+
+      <div class="telemetry" id="telemetry">
+        <span class="live-dot"></span>
+        <span>LIVE PLANKTON FIELD</span>
+        <span class="telemetry-sep"></span>
+        <span id="rollStat">ROLL 000°</span>
+      </div>
+
+      <aside class="panel" id="controlPanel" aria-label="Simulation controls">
+        <div class="panel-head">
+          <span>Field controls</span>
+          <button class="panel-toggle" id="panelToggle" aria-label="Collapse controls" aria-expanded="true">
+            <svg viewBox="0 0 16 16"><path d="M3 6l5 5 5-5"/></svg>
+          </button>
+        </div>
+
+        <div class="panel-body">
+          <label class="slider-row" for="speed">
+            <span class="label">Swim speed <output id="speedOut">1.00×</output></span>
+            <input id="speed" type="range" min="0.2" max="2" step="0.01" value="1" />
+            <span class="range-ticks"><i>0.2</i><i>1.0</i><i>2.0</i></span>
+          </label>
+
+          <label class="slider-row" for="amplitude">
+            <span class="label">Fin-wave amplitude <output id="amplitudeOut">0.35 rad</output></span>
+            <input id="amplitude" type="range" min="0" max="0.65" step="0.01" value="0.35" />
+            <span class="range-ticks"><i>rest</i><i>wide</i></span>
+          </label>
+
+          <div class="action-row">
+            <button class="toggle-btn" id="lobeBtn" aria-pressed="false">
+              <span>Unfurl lobes</span><kbd>L</kbd>
+            </button>
+            <button class="toggle-btn" id="glowBtn" aria-pressed="true">
+              <span>Plankton glow</span><i class="switch"></i>
+            </button>
+          </div>
+
+          <button class="roll-btn" id="rollBtn">
+            <span class="roll-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M20 11a8 8 0 1 0-2.3 6.3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M20 5v6h-6" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </span>
+            <span><strong>Barrel roll</strong><small>2π in 4 seconds</small></span>
+          </button>
+
+          <div class="menu">
+            <button class="menu-title" id="layersBtn" aria-expanded="true">
+              <span>Layers</span>
+              <svg viewBox="0 0 16 16"><path d="M3 6l5 5 5-5"/></svg>
+            </button>
+            <div class="layer-list" id="layerList">
+              <label class="layer-item"><input type="checkbox" data-layer="ray" checked /><span class="swatch ray"></span><span>Manta ray</span></label>
+              <label class="layer-item"><input type="checkbox" data-layer="plankton" checked /><span class="swatch plankton"></span><span>Plankton field</span></label>
+              <label class="layer-item"><input type="checkbox" data-layer="caustics" checked /><span class="swatch caustics"></span><span>Caustic light</span></label>
+            </div>
+          </div>
+        </div>
+      </aside>
+
+      <div class="camera-dock">
+        <span class="dock-label">VIEW</span>
+        <button data-camera="hero" class="active">Hero</button>
+        <button data-camera="top">Top</button>
+        <button data-camera="follow">Follow</button>
+      </div>
+
+      <footer class="transport">
+        <button id="playBtn" class="icon-btn" aria-label="Pause" title="Pause (Space)">
+          <svg class="pause-icon" viewBox="0 0 24 24"><path d="M7 5v14M17 5v14" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+          <svg class="play-icon" viewBox="0 0 24 24"><path d="M8 5l11 7-11 7V5Z" fill="currentColor"/></svg>
+        </button>
+        <div class="transport-meta">
+          <span class="eyebrow">SWIM CLOCK</span>
+          <span class="phase-label" id="phaseOut">00:00.0 / 00:00.0</span>
+        </div>
+        <div class="phase-track" aria-hidden="true"><div class="phase-fill" id="phaseFill"></div><div class="phase-marker" id="phaseMarker"></div></div>
+        <div class="wave-readout">
+          <span class="wave-icon" aria-hidden="true"><svg viewBox="0 0 48 14"><path d="M1 7c5-8 9 8 14 0s9 8 14 0 9 8 14 0" fill="none" stroke="currentColor" stroke-width="1.2"/></svg></span>
+          <span id="phaseStat">0.6 Hz</span>
+        </div>
+        <button id="resetBtn" class="icon-btn reset-btn" aria-label="Reset simulation" title="Reset (R)">
+          <svg viewBox="0 0 24 24"><path d="M5 5v5h5M5.8 9.7a8 8 0 1 1-.6 4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+      </footer>
+
+      <div class="hint"><span>SPACE pause</span><span>R reset</span><span>C camera</span><span>L lobes</span></div>
+      <div id="errorOverlay" class="error-overlay" hidden></div>
+    </div>
+  </body>
+</html>

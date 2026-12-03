@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#070b0f" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@300;400;500&family=Syne:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <title>Stanford Torus — Orbital Habitat Atlas</title>
+    <script type="module" crossorigin src="./assets/index-CZcN728x.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-Bwm4FqRd.css">
+  </head>
+  <body>
+    <div id="app">
+      <canvas id="scene" aria-label="Rotating Stanford Torus orbital habitat 3D view"></canvas>
+      <div class="vignette"></div>
+      <header class="masthead">
+        <div class="brand-mark"><span></span><span></span><span></span></div>
+        <div>
+          <p class="eyebrow">L5 COLONY / STRUCTURAL ATLAS 07</p>
+          <h1>Stanford Torus <em>— Orbital Habitat Atlas</em></h1>
+        </div>
+        <div class="status-cluster">
+          <span class="live-dot"></span><span id="fpsReadout">NOMINAL</span><span class="sep">/</span><span id="missionReadout">T+00:00</span>
+        </div>
+      </header>
+
+      <aside class="left-panel panel" id="controlsPanel">
+        <div class="panel-heading"><span>FLIGHT CONTROL</span><span class="index">01</span></div>
+        <button id="spinToggle" class="primary-action" aria-pressed="true">
+          <span class="icon" id="spinIcon">Ⅱ</span>
+          <span><b id="spinLabel">Pause rotation</b><small>Master spin clock</small></span>
+          <kbd>SPACE</kbd>
+        </button>
+        <div class="control-block">
+          <div class="control-label"><label for="gravitySlider">Spin gravity</label><output id="gravityValue">1.00 g</output></div>
+          <input id="gravitySlider" type="range" min="0.2" max="1.2" step="0.01" value="1" />
+          <div class="metric-row"><span><b id="rpmValue">0.995</b> RPM</span><span><b id="accelValue">9.81</b> m/s²</span><span>r = 900 m</span></div>
+        </div>
+        <div class="control-block">
+          <div class="control-label"><label for="sunSlider">Solar angle</label><output id="sunValue">32°</output></div>
+          <input id="sunSlider" type="range" min="-75" max="75" step="0.5" value="32" />
+          <div class="metric-row"><span>Incidence <b id="incidenceValue">0.0°</b></span><span>Flux <b id="illuminationValue">100%</b></span></div>
+        </div>
+        <div class="control-block">
+          <div class="control-label"><label for="incidenceSlider">Mirror incidence</label><output id="incidenceSettingValue">0°</output></div>
+          <input id="incidenceSlider" type="range" min="-40" max="40" step="1" value="0" />
+        </div>
+        <div class="toggle-row">
+          <div><b>Sun tracking</b><small>Two-axis gimbal slerp</small></div>
+          <button id="trackToggle" class="switch on" role="switch" aria-checked="true" aria-label="Toggle mirror sun tracking"><span></span></button>
+        </div>
+        <div class="toggle-row">
+          <div><b>Drone path</b><small>Hub → habitat elevator</small></div>
+          <button id="pathToggle" class="switch on" role="switch" aria-checked="true" aria-label="Toggle drone mission path"><span></span></button>
+        </div>
+        <div class="control-block sector-block">
+          <div class="control-label"><label for="sectorSelect">Focus sector</label><output id="sectorValue">01</output></div>
+          <select id="sectorSelect" aria-label="Select habitat sector"></select>
+          <button class="text-action" id="inspectSector">Open sector inspector <span>↗</span></button>
+        </div>
+        <div class="timeline">
+          <div class="control-label"><label for="timeSlider">Mission clock</label><output id="timeValue">00:00 / 10:00</output></div>
+          <input id="timeSlider" type="range" min="0" max="600" step="0.1" value="0" />
+        </div>
+      </aside>
+
+      <aside class="inspector panel hidden" id="inspector" aria-live="polite">
+        <div class="panel-heading"><span>SECTOR DOSSIER</span><button id="closeInspector" aria-label="Close inspector">×</button></div>
+        <div class="sector-code" id="inspectorCode">SECTOR 01</div>
+        <h2 id="inspectorName">Meridian Commons</h2>
+        <p class="sector-purpose" id="inspectorPurpose">Residential / civic</p>
+        <div class="inspector-stats">
+          <div><span>POPULATION</span><b id="inspectorPopulation">1,840</b><small>residents</small></div>
+          <div><span>AGRICULTURE</span><b id="inspectorAgri">38%</b><small>cultivated</small></div>
+          <div><span>STRUCTURAL</span><b id="inspectorStructure">Nominal</b><small id="inspectorLoad">load 61%</small></div>
+        </div>
+        <div class="mini-plan"><span>LIVE SECTION</span><div class="plan-arc" id="planArc"></div></div>
+        <button id="flySector" class="primary-action compact">Fly to sector <span>→</span></button>
+      </aside>
+
+      <nav class="view-nav" aria-label="Camera presets">
+        <span class="nav-label">VIEWPOINTS</span>
+        <button data-preset="overview" class="active"><kbd>1</kbd><span>Overview</span></button>
+        <button data-preset="interior"><kbd>2</kbd><span>Ring interior</span></button>
+        <button data-preset="hub"><kbd>3</kbd><span>Hub docking</span></button>
+        <button data-preset="mirror"><kbd>4</kbd><span>Mirror array</span></button>
+        <button data-preset="earth"><kbd>5</kbd><span>Earth-rise</span></button>
+      </nav>
+
+      <div class="telemetry panel">
+        <div class="telemetry-title"><span>HABITAT TELEMETRY</span><span class="live-dot"></span></div>
+        <div class="telemetry-grid">
+          <div><span>HUB ROTOR</span><b id="hubRotor">−0.995</b><small>RPM · inertial hold</small></div>
+          <div><span>ILLUMINATION</span><b id="ringFlux">100</b><small>% design flux</small></div>
+          <div><span>DRONE MISSION</span><b id="dronePhase">HUB LINK</b><small id="droneProgressText">BERTH 01 · 0%</small></div>
+        </div>
+        <div class="telemetry-bar"><span id="telemetryBar"></span></div>
+      </div>
+
+      <div class="hint">DRAG TO ORBIT · SCROLL TO ZOOM · SELECT A SECTOR TO INSPECT</div>
+      <div class="loading" id="loading"><div class="loader-ring"></div><span>ALIGNING HABITAT</span></div>
+    </div>
+  </body>
+</html>

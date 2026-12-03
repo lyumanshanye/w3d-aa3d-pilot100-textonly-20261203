@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#0b1413" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <title>Nine &amp; Ivy — Nine-Ball Club</title>
+    <script type="module" crossorigin src="./assets/index-cX_murOT.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-DgMzl4MC.css">
+  </head>
+  <body>
+    <div id="app">
+      <div id="stage" aria-label="Interactive nine-ball pool table"></div>
+      <div class="vignette"></div>
+      <div class="grain"></div>
+
+      <header class="topbar">
+        <div class="brand">
+          <div class="brand-mark"><span>9</span></div>
+          <div>
+            <div class="eyebrow">THE NINE-BALL CLUB</div>
+            <h1>Nine <em>&amp;</em> Ivy</h1>
+          </div>
+        </div>
+        <div class="top-actions">
+          <div class="status-pill"><i></i><span id="table-status">READY TO BREAK</span></div>
+          <button class="icon-btn" id="help-btn" aria-label="Show controls">?</button>
+        </div>
+      </header>
+
+      <aside class="panel left-panel">
+        <div class="panel-kicker">Aim line</div>
+        <h2>Table read</h2>
+        <div class="rule"></div>
+        <label class="toggle-row"><span>Ghost guidance</span><input type="checkbox" id="ghost-toggle" checked /><i class="switch"></i></label>
+        <label class="toggle-row"><span>Rebound preview</span><input type="checkbox" id="rebound-toggle" checked /><i class="switch"></i></label>
+        <label class="toggle-row"><span>Ball trail</span><input type="checkbox" id="trail-toggle" /><i class="switch"></i></label>
+        <div class="rule"></div>
+        <div class="angle-readout"><span>Cut angle</span><strong id="cut-angle">—</strong></div>
+        <div class="angle-readout"><span>Spin contact</span><strong id="spin-readout">CENTRE</strong></div>
+        <div class="panel-foot">Drag the table to orbit.<br />Scroll to frame the shot.</div>
+      </aside>
+
+      <aside class="panel right-panel">
+        <div class="panel-kicker">Viewpoint</div>
+        <h2>Camera</h2>
+        <div class="camera-list">
+          <button class="camera-btn active" data-camera="player"><b>01</b><span>Player<i>behind the cue</i></span></button>
+          <button class="camera-btn" data-camera="overhead"><b>02</b><span>Overhead<i>plan the run</i></span></button>
+          <button class="camera-btn" data-camera="broadcast"><b>03</b><span>Broadcast<i>felt-level drama</i></span></button>
+        </div>
+        <div class="rule"></div>
+        <div class="log-head"><span>Shot log</span><button id="clear-log">clear</button></div>
+        <div id="shot-log" class="shot-log">
+          <div class="log-empty">The table is set.<br /><span>Strike to begin.</span></div>
+        </div>
+        <div class="stats"><div><strong id="foul-count">0</strong><span>fouls</span></div><div><strong id="shot-count">0</strong><span>shots</span></div><div><strong id="pocket-count">0</strong><span>pocketed</span></div></div>
+      </aside>
+
+      <section class="shot-console">
+        <div class="console-handle"><span></span></div>
+        <div class="console-head">
+          <div>
+            <div class="panel-kicker">Cue control</div>
+            <h2>Set the strike</h2>
+          </div>
+          <button class="shot-btn" id="shot-btn">
+            <span class="shot-icon">↗</span>
+            <span><b>Strike</b><small>SPACE</small></span>
+          </button>
+        </div>
+        <div class="control-grid">
+          <div class="control-block power-block">
+            <div class="control-label"><span>Power</span><output id="power-value">3.0 <small>m/s</small></output></div>
+            <div class="slider-wrap">
+              <input type="range" id="power" min="0.5" max="8" step="0.1" value="3" />
+              <div class="range-labels"><span>SOFT</span><span>BREAK</span></div>
+            </div>
+          </div>
+          <div class="control-block spin-block">
+            <div class="control-label"><span>English</span><output id="english-value">CENTRE</output></div>
+            <div class="spin-pad" id="spin-pad" role="slider" tabindex="0" aria-label="Cue tip offset">
+              <div class="spin-cross"></div>
+              <div class="spin-circle"></div>
+              <div class="spin-dot" id="spin-dot"></div>
+            </div>
+          </div>
+          <div class="control-block elev-block">
+            <div class="control-label"><span>Elevation</span><output id="elev-value">0°</output></div>
+            <div class="slider-wrap">
+              <input type="range" id="elevation" min="0" max="45" step="1" value="0" />
+              <div class="range-labels"><span>FLAT</span><span>MASSE</span></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <div class="hint-bar">
+        <span><kbd>G</kbd> ghost</span><span><kbd>R</kbd> rack</span><span><kbd>↑↓←→</kbd> english</span><span><kbd>1</kbd><kbd>2</kbd><kbd>3</kbd> camera</span>
+      </div>
+      <div id="toast" class="toast"></div>
+      <div id="help-modal" class="modal">
+        <div class="modal-card">
+          <div class="panel-kicker">House notes</div>
+          <h2>Make it a run.</h2>
+          <p>Orbit with a drag, zoom with the wheel. Set the tip position on the white ball, choose your pace, then strike.</p>
+          <div class="help-grid"><span>Side spin</span><b>Tip left / right</b><span>Follow</span><b>Tip above centre</b><span>Draw</span><b>Tip below centre</b><span>Break</span><b>Full power, dead centre</b></div>
+          <button class="primary-btn" id="close-help">Back to the table</button>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>

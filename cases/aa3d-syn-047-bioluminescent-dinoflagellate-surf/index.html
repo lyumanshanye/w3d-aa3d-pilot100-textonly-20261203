@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Noctiluca Bay — Bioluminescent Night Paddle</title>
+  <script type="module" crossorigin src="./assets/index-lxOxs-r7.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-CxLGU8Eu.css">
+</head>
+<body>
+  <div id="app">
+    <canvas id="scene" aria-label="Nighttime coastal bay with glowing bioluminescent water"></canvas>
+    <div class="vignette"></div>
+
+    <header class="masthead">
+      <div class="kicker">Field Study No. 07 <span>·</span> Bioluminescent Bay</div>
+      <h1>Noctiluca</h1>
+      <p class="sub">A slow passage through living light</p>
+    </header>
+
+    <aside class="panel" id="panel">
+      <div class="panel-head">
+        <span>Conditions</span>
+        <span class="live"><i></i>Live</span>
+      </div>
+
+      <label class="control" for="waves">
+        <span class="label-row"><b>Wave height</b><output id="wavesOut">0.32 m</output></span>
+        <input id="waves" type="range" min="0.1" max="0.6" step="0.01" value="0.32" />
+      </label>
+
+      <label class="control" for="plankton">
+        <span class="label-row"><b>Plankton density</b><output id="planktonOut">58%</output></span>
+        <input id="plankton" type="range" min="0" max="1" step="0.01" value="0.58" />
+      </label>
+
+      <label class="control" for="speed">
+        <span class="label-row"><b>Paddle speed</b><output id="speedOut">1.0×</output></span>
+        <input id="speed" type="range" min="0.5" max="2" step="0.05" value="1" />
+      </label>
+
+      <div class="control">
+        <span class="label-row"><b>Moon phase</b></span>
+        <div class="segmented" id="moon" role="group" aria-label="Moon phase">
+          <button data-phase="new">New</button>
+          <button data-phase="gibbous" class="on">Gibbous</button>
+          <button data-phase="full">Full</button>
+        </div>
+      </div>
+
+      <div class="rule"></div>
+
+      <div class="control">
+        <span class="label-row"><b>Vantage</b><span class="hint">1 · 2 · 3</span></span>
+        <div class="views" id="views">
+          <button data-view="shore" class="on">Shore</button>
+          <button data-view="drone">Drone</button>
+          <button data-view="pov">Kayak POV</button>
+        </div>
+      </div>
+
+      <div class="actions">
+        <button id="pause" class="action primary" aria-pressed="false"><span class="ico">❚❚</span><span class="txt">Pause</span></button>
+        <button id="reset" class="action"><span class="ico">↺</span>Reset</button>
+      </div>
+
+      <p class="keys">Space pause · R reset · ← ↑ → ↓ orbit</p>
+    </aside>
+
+    <div class="readout">
+      <div class="stat"><span class="num" id="rGlow">0</span><span class="cap">live glows</span></div>
+      <div class="stat"><span class="num" id="rSpeed">1.0×</span><span class="cap">stroke rate</span></div>
+      <div class="stat"><span class="num" id="rSwell">0.32</span><span class="cap">swell m</span></div>
+    </div>
+
+    <div class="caption">
+      <span class="line"></span>
+      <p>Every paddle stroke disturbs <i>Noctiluca scintillans</i>,<br />leaving a wake of cold blue fire.</p>
+    </div>
+
+    <div class="drag-hint" id="dragHint">Drag to orbit · Scroll to zoom</div>
+    <div class="loading" id="loading"><span></span>Gathering the tide</div>
+    <div class="error" id="error" hidden></div>
+  </div>
+</body>
+</html>

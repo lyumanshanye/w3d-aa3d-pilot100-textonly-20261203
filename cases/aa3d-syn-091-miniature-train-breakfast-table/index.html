@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#2c2b26" />
+  <title>The Breakfast Express</title>
+  <script type="module" crossorigin src="./assets/index-BZCqexWs.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-DjDbKdOE.css">
+</head>
+<body>
+  <main id="app" aria-label="The Breakfast Express 3D scene">
+    <canvas id="scene" aria-label="A brass steam train looping around a breakfast table"></canvas>
+
+    <header class="masthead">
+      <div class="eyebrow"><span class="rule"></span> Tabletop Railway No. 07 <span class="rule"></span></div>
+      <h1>The Breakfast <em>Express</em></h1>
+      <p>A tiny brass locomotive on its morning loop.</p>
+    </header>
+
+    <aside class="hud" aria-label="Train controls">
+      <div class="hud-head">
+        <span class="micro">CONTROL CABIN</span>
+        <span id="statusPill" class="status"><i></i><span>IN MOTION</span></span>
+      </div>
+      <div class="throttle-row">
+        <label for="throttle">Throttle</label>
+        <output id="throttleValue" for="throttle">62%</output>
+      </div>
+      <div class="throttle-track">
+        <input id="throttle" type="range" min="0" max="100" value="62" aria-label="Throttle percentage" />
+        <div class="ticks" aria-hidden="true"><span>0</span><span>50</span><span>100</span></div>
+      </div>
+      <div class="control-grid">
+        <button id="playPause" class="button primary" aria-pressed="true" aria-label="Pause train" title="Pause (Space)">
+          <span class="icon">Ⅱ</span><span class="label">Pause</span>
+        </button>
+        <button id="steamToggle" class="button active" aria-pressed="true" aria-label="Toggle steam" title="Toggle steam">
+          <span class="icon">◌</span><span class="label">Steam on</span>
+        </button>
+      </div>
+      <label class="select-label" for="cameraView">Camera view</label>
+      <select id="cameraView" aria-label="Camera view">
+        <option value="follow">Follow</option>
+        <option value="trackside">Trackside</option>
+        <option value="overhead">Overhead</option>
+        <option value="cab">Cab</option>
+      </select>
+      <div class="gate-row">
+        <span>Butter gate</span>
+        <div class="segmented" role="group" aria-label="Gate mode">
+          <button id="gateAuto" class="seg active" aria-pressed="true">Auto</button>
+          <button id="gateManual" class="seg" aria-pressed="false">Manual</button>
+        </div>
+      </div>
+      <button id="gateAction" class="button wide" aria-label="Lower or raise gate" title="Gate mode / lower-raise (G)">
+        <span class="icon">⌄</span><span class="label">Lower gate</span>
+      </button>
+      <div class="gate-meter" aria-hidden="true"><span id="gateMeterFill"></span></div>
+      <p class="hint"><kbd>Space</kbd> pause <kbd>1</kbd>–<kbd>4</kbd> views <kbd>G</kbd> gate</p>
+    </aside>
+
+    <div class="legend">
+      <span><i class="dot brass"></i> Brassed boiler</span>
+      <span><i class="dot toast"></i> Toast bridge</span>
+      <span><i class="dot cup"></i> Teacup tunnel</span>
+    </div>
+
+    <div id="pauseBadge" class="pause-badge" aria-live="polite">
+      <span>PAUSED</span><small>Press Space to resume</small>
+    </div>
+
+    <div id="loading" class="loading">
+      <div class="loading-mark"></div>
+      <span>Winding the clockwork…</span>
+    </div>
+
+    <div class="vignette" aria-hidden="true"></div>
+    <div class="grain" aria-hidden="true"></div>
+  </main>
+</body>
+</html>

@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#0b1518" />
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Ccircle cx=%2216%22 cy=%2216%22 r=%2214%22 fill=%22%230b1518%22 stroke=%22%23c5f04a%22/%3E%3Ctext x=%2216%22 y=%2222%22 text-anchor=%22middle%22 font-size=%2214%22 fill=%22%23c5f04a%22%3ESL%3C/text%3E%3C/svg%3E" />
+    <title>Spin Lab — Table Tennis Rally</title>
+    <script type="module" crossorigin src="./assets/index-BmjIrugq.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-DJhi9RSP.css">
+  </head>
+  <body>
+    <div id="app">
+      <canvas id="court" aria-label="Interactive 3D table tennis rally"></canvas>
+      <div id="loading" class="loading">
+        <div class="loader-mark">SL<span>•</span></div>
+        <p>Preparing the table…</p>
+        <div class="loader-bar"><i></i></div>
+      </div>
+      <div id="error" class="error-panel" hidden>
+        <strong>Court unavailable</strong>
+        <p id="error-message">WebGL could not start. Try refreshing or use a WebGL-capable browser.</p>
+        <button id="retry">Retry</button>
+      </div>
+      <header class="topbar">
+        <div class="brand">
+          <span class="brand-mark">SL</span>
+          <div><h1>Spin Lab</h1><p>Table tennis / trajectory study</p></div>
+        </div>
+        <div class="match-strip">
+          <div class="stat"><span>RALLY</span><b id="rally-count">00</b></div>
+          <div class="stat wide"><span>LIVE SPIN</span><b id="spin-readout">—</b><i id="spin-tag">AWAITING SERVE</i></div>
+          <div class="stat"><span>SCORE</span><b id="score">0 — 0</b></div>
+        </div>
+        <button id="camera-cycle" class="top-action" aria-label="Cycle camera">
+          <span class="cam-icon">◈</span><span><small>VIEW</small><b id="camera-label">BROADCAST</b></span>
+        </button>
+      </header>
+      <aside class="toast" id="toast" aria-live="polite"></aside>
+      <section class="telemetry">
+        <div class="telemetry-head"><span>BALL TELEMETRY</span><i id="live-dot"></i></div>
+        <div class="telemetry-row"><label>VELOCITY</label><b id="velocity-readout">0.0 m/s</b></div>
+        <div class="telemetry-row"><label>SPIN</label><b id="spin-rpm">0 rpm</b></div>
+        <div class="telemetry-row"><label>CONTACT</label><b id="contact-readout">—</b></div>
+      </section>
+      <section class="control-deck">
+        <div class="deck-title">
+          <span>PADDLE CONTROL</span>
+          <span class="hint">A / D aim · W / S pitch · SPACE swing</span>
+        </div>
+        <div class="control-grid">
+          <div class="slider-control">
+            <div class="slider-label"><label for="pitch">PITCH <em>°</em></label><output id="pitch-value">12°</output></div>
+            <input id="pitch" type="range" min="-45" max="55" value="12" step="1" />
+          </div>
+          <div class="slider-control">
+            <div class="slider-label"><label for="yaw">YAW <em>°</em></label><output id="yaw-value">0°</output></div>
+            <input id="yaw" type="range" min="-40" max="40" value="0" step="1" />
+          </div>
+          <div class="slider-control">
+            <div class="slider-label"><label for="power">SWING POWER</label><output id="power-value">65%</output></div>
+            <input id="power" type="range" min="20" max="100" value="65" step="1" />
+          </div>
+          <div class="presets">
+            <span class="preset-label">SPIN PRESET</span>
+            <div class="preset-buttons">
+              <button data-preset="topspin" class="active">Topspin</button>
+              <button data-preset="backspin">Backspin</button>
+              <button data-preset="sidespin">Sidespin</button>
+              <button data-preset="flat">Flat</button>
+            </div>
+          </div>
+          <div class="deck-actions">
+            <button id="pause" class="round-button" aria-label="Pause"><span>Ⅱ</span></button>
+            <button id="swing" class="swing-button">SWING <kbd>SPACE</kbd></button>
+          </div>
+        </div>
+      </section>
+      <div class="drag-hint" id="drag-hint">Drag to orbit · scroll to zoom</div>
+    </div>
+  </body>
+</html>

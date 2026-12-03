@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#130707" />
+    <title>ATP Synthase — Rotary Motor</title>
+    <script type="module" crossorigin src="./assets/index-372xhxKo.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-SRlxta2H.css">
+  </head>
+  <body>
+    <div id="app">
+      <canvas id="scene" aria-label="Interactive 3D model of ATP synthase"></canvas>
+      <div id="vignette"></div>
+      <div id="labels" aria-live="polite"></div>
+
+      <header class="masthead">
+        <div class="eyebrow"><span class="live-dot"></span> MOLECULAR MACHINE / 03</div>
+        <h1>ATP Synthase<br /><em>Rotary Motor</em></h1>
+        <p>Inner Mitochondrial Membrane</p>
+      </header>
+
+      <div class="readout" aria-label="Live proton motor status">
+        <span class="readout-label">MOTOR STATUS</span>
+        <strong id="status-value">ROTATING</strong>
+        <span id="angle-value">θ 000.0°</span>
+      </div>
+
+      <nav class="preset-bar" aria-label="Camera presets">
+        <span class="preset-label">VIEW</span>
+        <button class="preset active" data-preset="overview">01 Overview</button>
+        <button class="preset" data-preset="f0">02 F₀ Motor</button>
+        <button class="preset" data-preset="f1">03 F₁ Head</button>
+      </nav>
+
+      <aside class="legend">
+        <div class="legend-title">PROTON RESERVOIR</div>
+        <div class="reservoir"><span id="reservoir-bar"></span></div>
+        <div class="legend-row"><span>IMS</span><span class="acid">HIGH H⁺</span></div>
+        <div class="legend-row dim"><span>MATRIX</span><span>LOW H⁺</span></div>
+      </aside>
+
+      <footer class="dock">
+        <button id="play-toggle" class="play-button" aria-label="Pause animation">
+          <span class="play-icon"></span><span id="play-text">Pause</span>
+        </button>
+        <div class="dock-divider"></div>
+        <label class="control gradient-control" for="gradient">
+          <span class="control-top"><span>Proton Gradient</span><output id="gradient-value">68%</output></span>
+          <span class="range-wrap">
+            <span class="range-track"><span id="range-fill"></span></span>
+            <input id="gradient" type="range" min="0" max="100" value="68" aria-label="Proton gradient" />
+          </span>
+          <span class="control-note">DRIVES c-RING</span>
+        </label>
+        <div class="dock-divider"></div>
+        <div class="rate-block">
+          <span class="control-note">CATALYSIS RATE</span>
+          <div><strong id="rate-value">0.0</strong><span> ATP/s</span></div>
+          <span id="rate-detail">ω 0.00 rad/s</span>
+        </div>
+        <div class="dock-divider"></div>
+        <label class="select-control" for="subunit-select">
+          <span class="control-note">HIGHLIGHT SUBUNIT</span>
+          <select id="subunit-select">
+            <option value="none">Whole complex</option>
+            <option value="cRing">c-ring</option>
+            <option value="gamma">γ stalk</option>
+            <option value="beta">β subunits</option>
+            <option value="stator">Stator</option>
+          </select>
+        </label>
+        <div class="dock-divider"></div>
+        <label class="toggle-control">
+          <span class="control-note">SHOW LABELS <kbd>L</kbd></span>
+          <input id="labels-toggle" type="checkbox" checked />
+          <span class="toggle" aria-hidden="true"></span>
+        </label>
+        <span class="key-hint"><kbd>SPACE</kbd> play · <kbd>R</kbd> reset</span>
+      </footer>
+      <div class="loading" id="loading"><span></span>ASSEMBLING ROTOR</div>
+    </div>
+  </body>
+</html>

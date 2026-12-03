@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#0b2633" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <title>Glacier Calving Fjord</title>
+    <script type="module" crossorigin src="./assets/index-DJ8oagsy.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-C0bmoPRj.css">
+  </head>
+  <body>
+    <div id="app">
+      <canvas id="scene" aria-label="Interactive alpine glacier and tidewater fjord"></canvas>
+      <div class="vignette"></div>
+      <header class="hud-title">
+        <div class="eyebrow"><span class="live-dot"></span> TIDEWATER OBSERVATORY · 66°N</div>
+        <h1>Glacier Calving Fjord</h1>
+        <p>Watch the ice respond to a changing climate.</p>
+      </header>
+
+      <aside class="panel climate-panel" aria-label="Climate controls">
+        <div class="panel-heading">
+          <span>Climate controls</span>
+          <span id="sim-status" class="status">LIVE</span>
+        </div>
+        <label class="control-row">
+          <span>Air temperature <output id="temp-output">-2.0 °C</output></span>
+          <input id="temperature" type="range" min="-5" max="8" step="0.1" value="-2" />
+          <span class="scale"><i>-5</i><i>0</i><i>8 °C</i></span>
+        </label>
+        <label class="control-row">
+          <span>Snowfall rate <output id="snow-output">62%</output></span>
+          <input id="snowfall" type="range" min="0" max="100" step="1" value="62" />
+          <span class="scale"><i>dry</i><i>heavy</i></span>
+        </label>
+        <label class="control-row">
+          <span>Calving frequency <output id="calving-output">45%</output></span>
+          <input id="calving-frequency" type="range" min="0" max="100" step="1" value="45" />
+          <span class="scale"><i>rare</i><i>active</i></span>
+        </label>
+        <div class="button-row">
+          <button id="calve-now" class="primary">Calve now <kbd>C</kbd></button>
+          <button id="reset-glacier">Reset glacier</button>
+        </div>
+      </aside>
+
+      <nav class="panel camera-panel" aria-label="Camera and layer controls">
+        <div class="panel-heading">View</div>
+        <div class="segmented" role="group" aria-label="Camera presets">
+          <button data-camera="terminus" class="active">Terminus <kbd>1</kbd></button>
+          <button data-camera="fjord">Fjord <kbd>2</kbd></button>
+          <button data-camera="accumulation">Aerial <kbd>3</kbd></button>
+        </div>
+        <div class="toggles">
+          <label><input id="toggle-crevasses" type="checkbox" checked /><span></span>Crevasses</label>
+          <label><input id="toggle-icebergs" type="checkbox" checked /><span></span>Icebergs</label>
+          <label><input id="toggle-flow" type="checkbox" checked /><span></span>Flow vectors</label>
+        </div>
+      </nav>
+
+      <section class="panel telemetry" aria-label="Glacier telemetry">
+        <div class="reading">
+          <span>TERMINUS ADVANCE</span>
+          <strong><span id="advance-value">0</span><i>m</i></strong>
+        </div>
+        <div class="reading">
+          <span>ICE VELOCITY</span>
+          <strong><span id="velocity-value">0</span><i>m/d</i></strong>
+        </div>
+        <div class="reading">
+          <span>BERGS ADRIFT</span>
+          <strong><span id="berg-count">0</span><i>/ 200</i></strong>
+        </div>
+      </section>
+
+      <section class="panel timeline-panel" aria-label="Calving timeline">
+        <div class="timeline-header">
+          <span>Calving activity <b>last 60 s</b></span>
+          <span id="event-summary">No recent events</span>
+        </div>
+        <div id="timeline" class="timeline">
+          <div class="timeline-grid"></div>
+          <div class="axis"><i>−60s</i><i>−45s</i><i>−30s</i><i>−15s</i><i>now</i></div>
+        </div>
+      </section>
+
+      <div id="toast" class="toast" role="status" aria-live="polite"></div>
+      <div class="hint"><span>SPACE</span> pause &nbsp;·&nbsp; <span>ARROWS</span> orbit &nbsp;·&nbsp; <span>SCROLL</span> zoom</div>
+      <div id="loading" class="loading"><span></span>Reading the ice…</div>
+    </div>
+  </body>
+</html>

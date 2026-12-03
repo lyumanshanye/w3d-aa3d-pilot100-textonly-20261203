@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#1b1511" />
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Crect width=%2232%22 height=%2232%22 fill=%22%23271d18%22/%3E%3Cpath d=%22M4 27h24M8 27V13h16v14M4 13h24L16 4zM12 27V18h8v9%22 fill=%22none%22 stroke=%22%23cda06b%22/%3E%3C/svg%3E" />
+    <meta name="description" content="An interactive journey through the Siq to Al-Khazneh in Petra." />
+    <title>Al-Khazneh · Petra, Jordan</title>
+    <script type="module" crossorigin src="./assets/index-BKeC3IY3.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-DwcZcg6G.css">
+  </head>
+  <body>
+    <div id="app">
+      <canvas id="scene" aria-label="Interactive 3D scene of the Siq gorge and Al-Khazneh Treasury"></canvas>
+      <div id="loading" role="status">
+        <div class="loading-mark">الخزنة</div>
+        <p>Entering the Siq</p>
+        <div class="loading-line"><span></span></div>
+      </div>
+      <aside id="panel">
+        <div class="brand"><span class="brand-rule"></span><span class="eyebrow">THE ROSE CITY</span></div>
+        <h1>Al-Khazneh</h1>
+        <p class="subtitle">Petra, Jordan</p>
+        <div class="panel-intro">A rock-cut monument at the mouth of a hidden gorge, carved by the Nabataeans more than two thousand years ago.</div>
+        <section class="panel-section">
+          <div class="section-heading"><span>Time of day</span><output id="time-value">12:00</output></div>
+          <input id="hour" type="range" min="5.5" max="19" step="0.05" value="12" aria-label="Time of day" />
+          <div class="presets" role="group" aria-label="Time presets">
+            <button data-hour="6" type="button"><span class="dot dawn"></span>Dawn <small>6.0</small></button>
+            <button data-hour="12" type="button"><span class="dot noon"></span>Midday <small>12.0</small></button>
+            <button data-hour="18.5" type="button"><span class="dot dusk"></span>Dusk <small>18.5</small></button>
+          </div>
+        </section>
+        <section class="panel-section">
+          <div class="section-heading"><span>Study layers</span><span class="tiny">SCENE</span></div>
+          <label class="toggle-row"><span><i class="layer-icon lantern"></i>Lantern glow</span><input id="lanterns" type="checkbox" checked /><span class="switch"></span></label>
+          <label class="toggle-row"><span><i class="layer-icon path"></i>Siq path</span><input id="path" type="checkbox" /><span class="switch"></span></label>
+          <div class="wind"><div class="section-heading"><label for="wind">Gorge wind</label><output id="wind-value">22%</output></div><input id="wind" type="range" min="0" max="100" step="1" value="22" /></div>
+        </section>
+        <button id="notes-button" class="notes-button" type="button"><span>Field notes</span><span>↗</span></button>
+        <div id="panel-footer"><span class="live-dot"></span><span id="status">Scene ready</span></div>
+      </aside>
+      <nav id="views" aria-label="Camera presets">
+        <button data-view="siq" type="button"><kbd>1</kbd><span>Siq entrance<small>Inside the gorge</small></span></button>
+        <button data-view="reveal" type="button"><kbd>2</kbd><span>Treasury reveal<small>At the Siq mouth</small></span></button>
+        <button data-view="close" type="button"><kbd>3</kbd><span>Facade close-up<small>Among the columns</small></span></button>
+        <button data-view="plaza" type="button"><kbd>4</kbd><span>Plaza overview<small>From above</small></span></button>
+      </nav>
+      <div id="reticle"><span></span></div>
+      <div id="guidance">
+        <div class="guide-copy"><span class="eyebrow">GUIDED WALK</span><span id="guide-title">The Siq opens ahead</span></div>
+        <button id="walk" type="button"><span class="play-icon">▶</span><span id="walk-label">Begin walk</span><small>Space</small></button>
+      </div>
+      <div id="compass"><span>N</span><i></i></div>
+      <div id="modal" role="dialog" aria-modal="true" aria-labelledby="notes-title" aria-hidden="true">
+        <div class="modal-sheet">
+          <button id="close-notes" class="close" type="button" aria-label="Close field notes">×</button>
+          <span class="eyebrow">ARCHIVE · PETRA I</span>
+          <h2 id="notes-title">Reading the stone</h2>
+          <p class="modal-lede">Al-Khazneh was carved directly into the rose sandstone cliff, not built block by block. Its two-storey order combines Nabataean craft with Hellenistic ideas.</p>
+          <div class="diagram-grid">
+            <figure class="diagram">
+              <div class="diagram-title">ELEVATION <span>39 m</span></div>
+              <svg viewBox="0 0 260 170" aria-label="Schematic facade elevation">
+                <g fill="none" stroke="#bda38b" stroke-width="0.8">
+                  <path d="M10 160h240M30 160l48-23h104l48 23M60 160V90h140v70M22 90h216"/>
+                  <path d="M40 90l90-38 90 38M73 90V38h114v52M81 38l49-22 49 22"/>
+                  <path d="M48 160V99M72 160V99M200 160V99M224 160V99M90 90V52M110 90V52M130 90V52M150 90V52M170 90V52"/>
+                  <circle cx="130" cy="72" r="17"/><path d="M118 61l12-8 12 8v25h-24zM122 52h16M84 160h92"/>
+                </g>
+                <g fill="#d2ad8e" font-family="Georgia" font-size="7"><text x="10" y="15">UPPER ORDER</text><text x="10" y="105">LOWER ORDER</text><text x="210" y="158">PLAZA</text></g>
+              </svg>
+            </figure>
+            <figure class="diagram">
+              <div class="diagram-title">SECTION <span>SIQ → PLAZA</span></div>
+              <svg viewBox="0 0 260 170" aria-label="Schematic site section">
+                <g fill="none" stroke="#bda38b" stroke-width="0.8">
+                  <path d="M8 28c25-2 39 22 47 40 8 20 9 49 16 62 8 15 30 15 38 0 9-16 6-42 18-60 9-14 20-27 33-28 17-1 24 19 27 35 4 21 13 33 36 35 22 2 32-7 38-17"/>
+                  <path d="M12 44c18 0 26 17 35 38 10 23 16 32 32 34 20 2 28-17 34-37 7-22 17-35 40-36 17 0 24 16 33 35 8 18 18 27 38 24"/>
+                  <path d="M155 159v-35h44v35M155 132h44M160 144h34"/>
+                  <path d="M15 160c31-5 61-7 105-4M181 154c22-2 45 1 64 6" stroke-dasharray="3 3"/>
+                </g>
+                <g fill="#d2ad8e" font-family="Georgia" font-size="7"><text x="17" y="20">SIQ</text><text x="165" y="126">TREASURY</text><text x="210" y="158">PLAZA</text></g>
+              </svg>
+            </figure>
+          </div>
+          <div class="note-columns">
+            <div><h3>01 · The hidden approach</h3><p>The Siq is a deep tectonic rift, no more than a few metres wide in places. Its winding course hides Al-Khazneh until the final turn.</p></div>
+            <div><h3>02 · A carved illusion</h3><p>Six Corinthian columns, a broken pediment and a central tholos create depth against a sheer cliff. Much of the detail was cut from a single mass of stone.</p></div>
+          </div>
+          <div class="note-footer"><span>Rose sandstone · Nabataean period</span><span>Coordinates 30.3225° N, 35.4517° E</span></div>
+        </div>
+      </div>
+      <div id="fallback" hidden>WebGL is not available in this browser. The field notes remain accessible.</div>
+    </div>
+  </body>
+</html>

@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#080b12" />
+    <title>Selene // Lunar Descent</title>
+    <script type="module" crossorigin src="./assets/index-BUMlseks.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-BFJTm6pc.css">
+  </head>
+  <body>
+    <main id="app">
+      <div id="viewport" aria-label="Lunar landing simulation"></div>
+      <div class="vignette"></div>
+      <header class="topbar">
+        <div class="brand">
+          <span class="brand-mark">SELENE</span>
+          <span class="brand-sub">LUNAR DESCENT / 07</span>
+        </div>
+        <div class="mission">
+          <span>MARE SERENITATIS</span>
+          <span class="mission-divider">/</span>
+          <span>PAD ALPHA</span>
+        </div>
+        <div class="top-actions">
+          <button id="cameraBtn" class="hud-button small" type="button" title="Toggle camera (C)">CHASE</button>
+          <button id="pauseBtn" class="hud-button small" type="button" title="Pause (P)">PAUSE</button>
+          <button id="restartBtn" class="hud-button small" type="button" title="Restart (R)">RESET</button>
+        </div>
+      </header>
+
+      <aside class="telemetry panel">
+        <div class="panel-kicker">Flight telemetry</div>
+        <div class="big-readout"><span id="altitude">000.0</span><em>m</em></div>
+        <div class="readout-label">RADAR ALTITUDE</div>
+        <div class="readout-grid">
+          <div><span id="vSpeed">00.0</span><em>m/s</em><small>VERTICAL</small></div>
+          <div><span id="drift">00.0</span><em>m/s</em><small>HORIZONTAL</small></div>
+        </div>
+        <div class="meters">
+          <div class="meter-head"><span>PROPELLANT</span><b id="fuelPct">100%</b></div>
+          <div class="fuel-track"><div id="fuelBar" class="fuel-bar"></div><i></i><i></i><i></i></div>
+          <div class="meter-head throttle-head"><span>THROTTLE</span><b id="throttlePct">0%</b></div>
+          <input id="throttle" class="throttle" type="range" min="0" max="100" value="0" aria-label="Throttle" />
+        </div>
+        <div class="attitude-row">
+          <div class="attitude" id="attitude">
+            <div class="attitude-horizon"></div>
+            <div class="attitude-wing"></div>
+            <span class="attitude-label">ATTITUDE</span>
+          </div>
+          <div class="attitude-values">
+            <div><small>PITCH</small><span id="pitch">0.0°</span></div>
+            <div><small>TILT</small><span id="tilt">0.0°</span></div>
+          </div>
+        </div>
+        <div class="gimbal-wrap">
+          <div class="gimbal-label"><span>GIMBAL</span><b id="gimbalValue">0° / 0°</b></div>
+          <div class="gimbal-pad" id="gimbalPad">
+            <div class="gimbal-cross h"></div><div class="gimbal-cross v"></div>
+            <div class="gimbal-dot" id="gimbalDot"></div>
+          </div>
+          <button id="gimbalReset" class="hud-button tiny" type="button">CENTER GIMBAL</button>
+        </div>
+      </aside>
+
+      <aside class="events panel">
+        <div class="panel-kicker">Mission log <span id="clock">T+00:00</span></div>
+        <div id="eventFeed" class="event-feed" aria-live="polite"></div>
+      </aside>
+
+      <nav class="controls panel" aria-label="Flight controls">
+        <div class="control-block">
+          <div class="control-title">Throttle <kbd>W</kbd><kbd>S</kbd></div>
+          <div class="button-row">
+            <button class="hud-button" id="throttleDown" type="button">− 10</button>
+            <button class="hud-button primary" id="throttleUp" type="button">+ 10</button>
+          </div>
+        </div>
+        <div class="control-block">
+          <div class="control-title">RCS <kbd>A</kbd><kbd>D</kbd></div>
+          <div class="button-row">
+            <button class="hud-button" id="rcsLeft" type="button">◀ LEFT</button>
+            <button class="hud-button" id="rcsRight" type="button">RIGHT ▶</button>
+          </div>
+        </div>
+        <div class="control-block arm-block">
+          <button id="armBtn" class="arm-button" type="button"><span></span> ENGINE SAFED <kbd>SPACE</kbd></button>
+        </div>
+      </nav>
+
+      <div class="status-strip">
+        <span id="statusDot" class="status-dot"></span>
+        <span id="statusText">ENGINE SAFED · READY FOR DESCENT</span>
+        <span class="status-right" id="mass">MASS 3,320 KG</span>
+      </div>
+      <div id="touchdown" class="touchdown" hidden>
+        <div class="touchdown-kicker" id="resultKicker">TOUCHDOWN</div>
+        <h1 id="resultTitle">SOFT LANDING</h1>
+        <p id="resultText"></p>
+        <button id="resultRestart" class="hud-button primary" type="button">FLY AGAIN <kbd>R</kbd></button>
+      </div>
+      <div class="help">W/S THROTTLE · A/D RCS · ARROWS GIMBAL · SPACE ARM · C CAMERA · P PAUSE · R RESET</div>
+    </main>
+  </body>
+</html>

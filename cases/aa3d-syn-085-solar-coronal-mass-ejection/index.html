@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Ccircle cx=%2216%22 cy=%2216%22 r=%2210%22 fill=%22%23ff8c2a%22/%3E%3C/svg%3E" />
+  <title>Corona Rift — Flux Rope Observatory</title>
+  <script type="module" crossorigin src="./assets/index-BdujaTIf.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-C30vXs14.css">
+</head>
+<body>
+  <canvas id="stage"></canvas>
+
+  <div id="hud">
+    <header class="topbar">
+      <div class="brand">
+        <div class="mark"><span></span></div>
+        <div>
+          <div class="eyebrow">HELIOPHYSICS OBSERVATORY</div>
+          <h1>Corona Rift <em>/ AR 13664</em></h1>
+        </div>
+      </div>
+      <div class="phase-block">
+        <div class="eyebrow">ERUPTION PHASE</div>
+        <div class="phase"><i id="phase-dot"></i><span id="phase-label">PRE-ERUPTION</span></div>
+      </div>
+      <div class="clock">
+        <div class="eyebrow">MISSION CLOCK</div>
+        <div class="clock-val"><span id="clock">T+00:00</span><small id="clock-sub">/ 02:00</small></div>
+      </div>
+    </header>
+
+    <aside class="panel left">
+      <div class="panel-head"><span class="eyebrow">SEQUENCE</span><span class="chip" id="rate-chip">1×</span></div>
+      <div class="timeline-wrap">
+        <input type="range" id="timeline" min="0" max="120" step="0.05" value="0" aria-label="Timeline" />
+        <div class="ticks" id="ticks"></div>
+      </div>
+      <div class="transport">
+        <button id="play" class="play" aria-label="Play or pause">
+          <svg class="icon-play" viewBox="0 0 24 24"><path d="M7 4.5 19 12 7 19.5Z"/></svg>
+          <svg class="icon-pause" viewBox="0 0 24 24"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg>
+        </button>
+        <div class="speed" id="speed">
+          <button data-speed="0.25">¼×</button>
+          <button data-speed="0.5">½×</button>
+          <button data-speed="1" class="on">1×</button>
+          <button data-speed="2">2×</button>
+          <button data-speed="4">4×</button>
+        </div>
+        <button id="reset" class="ghost" title="Reset (R)">RST</button>
+      </div>
+      <div class="timeline-readout"><span id="tl-val">0.0 s</span><span id="tl-phase">Twist buildup</span></div>
+
+      <div class="sep"></div>
+      <div class="panel-head"><span class="eyebrow">MAGNETIC PARAMETERS</span></div>
+      <label class="slider-row">
+        <div class="srow"><span>Twist rate <b>θ</b></span><output id="twist-out">1.00×</output></div>
+        <input type="range" id="twist" min="0.2" max="2.5" step="0.01" value="1" />
+      </label>
+      <label class="slider-row">
+        <div class="srow"><span>Eruption velocity</span><output id="erupt-out">1200 km/s</output></div>
+        <input type="range" id="erupt" min="400" max="2200" step="10" value="1200" />
+      </label>
+
+      <div class="sep"></div>
+      <div class="panel-head"><span class="eyebrow">VIEW</span></div>
+      <div class="views">
+        <button data-view="surface" class="on"><span class="k">1</span>Solar Surface</button>
+        <button data-view="coronagraph"><span class="k">2</span>Coronagraph</button>
+      </div>
+      <div class="panel-head small"><span class="eyebrow">PRESETS</span></div>
+      <div class="presets">
+        <button data-preset="active">Active Region</button>
+        <button data-preset="disk">Full Disk</button>
+        <button data-preset="track">CME Tracking</button>
+      </div>
+    </aside>
+
+    <aside class="panel right">
+      <div class="panel-head"><span class="eyebrow">TELEMETRY</span><span class="live"><i></i>LIVE</span></div>
+      <div class="telemetry">
+        <div class="titem">
+          <div class="tlabel">CME VELOCITY</div>
+          <div class="tval"><span id="tel-vel">420</span><small>km/s</small></div>
+          <div class="bar"><i id="bar-vel"></i></div>
+        </div>
+        <div class="titem">
+          <div class="tlabel">ANGULAR WIDTH</div>
+          <div class="tval"><span id="tel-width">38</span><small>deg</small></div>
+          <div class="bar"><i id="bar-width"></i></div>
+        </div>
+        <div class="titem">
+          <div class="tlabel">FLARE CLASS</div>
+          <div class="tval"><span id="tel-flare">C2.1</span><small id="tel-flare-sub">quiet</small></div>
+          <div class="bar"><i id="bar-flare"></i></div>
+        </div>
+        <div class="titem">
+          <div class="tlabel">FLUX-ROPE TWIST</div>
+          <div class="tval"><span id="tel-twist">0.0</span><small>rad</small></div>
+          <div class="bar"><i id="bar-twist"></i></div>
+        </div>
+      </div>
+      <div class="sep"></div>
+      <div class="panel-head"><span class="eyebrow">INSTRUMENT</span></div>
+      <div class="meta">
+        <div><span>Camera</span><b id="meta-cam">Surface / AIA 171</b></div>
+        <div><span>SCALE</span><b id="meta-scale">0.8 R☉</b></div>
+        <div><span>Frame rate</span><b id="meta-fps">60 fps</b></div>
+        <div><span>Particles</span><b id="meta-particles">40k live</b></div>
+      </div>
+      <div class="sep"></div>
+      <div class="phase-strip">
+        <div class="ph" data-ph="0"><i></i><span>PRE</span></div>
+        <div class="ph" data-ph="1"><i></i><span>START</span></div>
+        <div class="ph" data-ph="2"><i></i><span>ACCEL</span></div>
+        <div class="ph" data-ph="3"><i></i><span>PROP</span></div>
+        <div class="ph" data-ph="4"><i></i><span>DECAY</span></div>
+      </div>
+      <p class="status" id="status">Flux-rope anchored · reconnection at T+40s</p>
+    </aside>
+
+    <footer class="bottombar">
+      <div class="keys"><kbd>SPACE</kbd> play/pause <kbd>1</kbd><kbd>2</kbd> views <kbd>R</kbd> reset</div>
+      <div class="credit">MHD INSPIRED SIMULATION · 40 000 PLASMA TRACERS</div>
+    </footer>
+  </div>
+
+  <div id="loader"><div class="orb"></div><span>CALIBRATING CORONAGRAPH…</span></div>
+</body>
+</html>

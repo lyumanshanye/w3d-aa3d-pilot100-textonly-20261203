@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Rotor Head Console — Helicopter Main Rotor Explorer</title>
+  <script type="module" crossorigin src="./assets/index-DOBRRRjl.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-BmsZCmr0.css">
+</head>
+<body>
+  <div id="app">
+    <canvas id="viewport" aria-label="Interactive 3D helicopter main rotor head"></canvas>
+    <header id="topbar">
+      <div class="brand"><span class="mark">RH</span><div><strong>ROTOR HEAD</strong><small>ARTICULATED ASSEMBLY / 4-BLADE</small></div></div>
+      <div id="telemetry" class="telemetry">
+        <div><span>RPM</span><b id="tele-rpm">000</b></div>
+        <div><span>AZIMUTH</span><b id="tele-az">0°</b></div>
+        <div><span>STATE</span><b id="tele-state">IDLE</b></div>
+      </div>
+    </header>
+
+    <aside id="left-panel" class="panel">
+      <div class="panel-head"><span class="kicker">FLIGHT CONTROLS</span><h1>Rotor Head Console</h1></div>
+      <div class="control" data-control="collective">
+        <label for="collective">Collective <output id="collective-val">5.0°</output></label>
+        <input id="collective" type="range" min="0" max="12" step="0.1" value="5" />
+        <div class="scale"><span>0°</span><span>6°</span><span>12°</span></div>
+      </div>
+      <div class="control" data-control="cyclicPitch">
+        <label for="cyclicPitch">Cyclic Pitch <output id="cyclicPitch-val">+0.0°</output></label>
+        <input id="cyclicPitch" type="range" min="-8" max="8" step="0.1" value="0" />
+        <div class="scale"><span>−8°</span><span>0°</span><span>+8°</span></div>
+      </div>
+      <div class="control" data-control="cyclicRoll">
+        <label for="cyclicRoll">Cyclic Roll <output id="cyclicRoll-val">+0.0°</output></label>
+        <input id="cyclicRoll" type="range" min="-8" max="8" step="0.1" value="0" />
+        <div class="scale"><span>−8°</span><span>0°</span><span>+8°</span></div>
+      </div>
+      <div class="control" data-control="rpm">
+        <label for="rpm">Rotor RPM <output id="rpm-val">0</output></label>
+        <input id="rpm" type="range" min="0" max="400" step="1" value="0" />
+        <div class="scale"><span>0</span><span>200</span><span>400</span></div>
+      </div>
+      <div class="divider"></div>
+      <div class="row">
+        <button id="explode-toggle" class="toggle" aria-pressed="false"><i></i>Exploded View</button>
+        <span id="explode-val" class="mono">0%</span>
+      </div>
+      <div class="control compact explode-control">
+        <input id="explode" type="range" min="0" max="1" step="0.01" value="0" aria-label="Exploded view amount" />
+      </div>
+      <div class="buttons">
+        <button id="spin-up" class="primary">Spin Up</button>
+        <button id="spin-down">Spin Down</button>
+        <button id="reset">Reset</button>
+      </div>
+      <div class="divider"></div>
+      <div class="hint"><span>SPACE</span> pause rotor &nbsp; <span>E</span> explode &nbsp; <span>R</span> reset</div>
+    </aside>
+
+    <aside id="right-panel" class="panel">
+      <div class="panel-head"><span class="kicker">ASSEMBLY INDEX / <b id="part-count">0</b></span><h2>Parts</h2></div>
+      <input id="part-search" type="search" placeholder="Search parts…" aria-label="Search parts" />
+      <div id="part-list" class="part-list"></div>
+      <div id="detail" class="detail" aria-live="polite">
+        <span class="kicker">SELECT A PART</span>
+        <h3>Inspect the rotor</h3>
+        <p>Hover or click any component to inspect it. Drag to orbit, scroll to zoom.</p>
+      </div>
+      <div class="presets">
+        <span class="kicker">CAMERA</span>
+        <div class="preset-row">
+          <button data-preset="overview" class="active">Overview</button>
+          <button data-preset="swash">Swashplate</button>
+          <button data-preset="grip">Blade Grip</button>
+        </div>
+      </div>
+    </aside>
+
+    <div id="tooltip" class="tooltip" role="status"></div>
+    <div id="loading" class="loading"><span>ASSEMBLING ROTOR HEAD</span><i></i></div>
+  </div>
+</body>
+</html>

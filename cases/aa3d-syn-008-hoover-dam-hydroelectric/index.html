@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Black Canyon · Hoover Dam Study</title>
+    <script type="module" crossorigin src="./assets/index-DVO2Pqds.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-C4RGnl9i.css">
+  </head>
+  <body>
+    <div id="app">
+      <div id="loading"><span class="load-rule"></span><strong>Surveying Black Canyon</strong><span class="load-sub">Hoover Dam · 36.0161° N, 114.7377° W</span></div>
+      <aside class="hud panel-left" aria-label="Simulation controls">
+        <header class="masthead">
+          <div class="kicker"><span>Bureau of Reclamation</span><span>Plate No. 07</span></div>
+          <h1>Black Canyon</h1>
+          <p class="subtitle">The Hoover Dam <em>cutaway study</em></p>
+          <div class="mast-rule"><span></span><span>Colorado River · 1936</span></div>
+        </header>
+        <section class="control-block flow-block">
+          <div class="section-head"><span class="num">01</span><h2>Flow control</h2><output for="flow" id="flow-value">62%</output></div>
+          <input id="flow" type="range" min="0" max="100" value="62" aria-label="Turbine flow, percent" />
+          <div class="range-labels"><span>Shut</span><span>Design flow</span><span>Full</span></div>
+          <div class="readout-row"><span>Hydraulic head</span><b>198 m</b></div>
+        </section>
+        <section class="control-block">
+          <div class="section-head"><span class="num">02</span><h2>Section &amp; release</h2></div>
+          <button id="cutaway" class="toggle-row" aria-pressed="false">
+            <span class="control-title">Cutaway shell <small>penstock + draft tube</small></span>
+            <span class="toggle-track"><span></span></span><span class="toggle-label">Off</span>
+          </button>
+          <button id="spillway" class="release-button" aria-pressed="false">
+            <span class="release-icon">↘</span>
+            <span class="control-title">Open spillway <small>3 crest gates · hinge pivot</small></span>
+            <span class="button-state">Closed</span>
+          </button>
+        </section>
+        <section class="control-block">
+          <div class="section-head"><span class="num">03</span><h2>Generating plant</h2><span class="live-dot">Live</span></div>
+          <div class="turbine-readout">
+            <div><span class="tiny">Runner speed</span><strong id="rpm-value">78</strong><span class="unit">RPM</span></div>
+            <div class="mini-meter"><i id="rpm-meter"></i></div>
+          </div>
+          <div class="unit-grid">
+            <button class="unit-chip" data-unit="0">I</button><button class="unit-chip" data-unit="1">II</button>
+            <button class="unit-chip" data-unit="2">III</button><button class="unit-chip" data-unit="3">IV</button>
+          </div>
+          <div class="readout-row"><span>Selected unit</span><b id="selected-unit">All units</b></div>
+        </section>
+        <footer class="panel-foot"><span>Plan elevation</span><span>36.0161° N</span><span>114.7377° W</span></footer>
+      </aside>
+
+      <aside class="hud panel-right" aria-label="Camera presets">
+        <div class="right-kicker">Visual survey</div>
+        <h2 class="preset-title">Choose a vantage</h2>
+        <div class="preset-list">
+          <button class="preset active" data-preset="overview"><span class="preset-no">01</span><span>Overview</span><i>↗</i></button>
+          <button class="preset" data-preset="intake"><span class="preset-no">02</span><span>Intake towers</span><i>↗</i></button>
+          <button class="preset" data-preset="penstock"><span class="preset-no">03</span><span>Penstock section</span><i>↗</i></button>
+          <button class="preset" data-preset="turbine"><span class="preset-no">04</span><span>Turbine hall</span><i>↗</i></button>
+          <button class="preset" data-preset="spillway"><span class="preset-no">05</span><span>Spillway</span><i>↗</i></button>
+        </div>
+        <div class="legend">
+          <div><span class="swatch water"></span>Colorado River / 164 m pool</div>
+          <div><span class="swatch concrete"></span>Mass concrete / arch gravity</div>
+          <div><span class="swatch steel"></span>Steel penstock / 4.2 m ID</div>
+          <div><span class="swatch brass"></span>Francis runner / 3.5 m Ø</div>
+        </div>
+        <div class="hint"><span>Drag</span> orbit <span>Scroll</span> zoom <span>Click</span> select turbine</div>
+      </aside>
+
+      <div class="top-meta">
+        <div class="site-mark"><span class="mark-dot"></span>Black Canyon · Nevada / Arizona</div>
+        <div class="top-readouts"><span>Flow <b id="flow-readout">62%</b></span><span>Gates <b id="gate-readout">Closed</b></span><span id="fps">— fps</span></div>
+      </div>
+
+      <div class="scalebar"><span class="scale-line"></span><span>0</span><span>100</span><span>200 m</span></div>
+      <div class="coordinate-stamp">36°00'58"N<br />114°44'16"W<br /><i>EL. 164 m</i></div>
+
+      <section class="bottom-bar">
+        <div class="view-label"><span>View</span><b id="preset-label">Overview</b></div>
+        <div class="transport">
+          <button id="pause" class="transport-btn" aria-label="Pause simulation" aria-pressed="false"><span class="glyph">❚❚</span><span class="button-state">Live</span></button>
+          <span class="keyhint"><kbd>Space</kbd> pause</span>
+          <span class="keyhint"><kbd>C</kbd> cutaway</span>
+          <span class="keyhint"><kbd>R</kbd> reset</span>
+        </div>
+        <p id="status" class="status">Simulation running · select a generating unit</p>
+      </section>
+      <div class="grain" aria-hidden="true"></div>
+    </div>
+  </body>
+</html>
