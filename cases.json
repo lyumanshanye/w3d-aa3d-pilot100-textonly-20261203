@@ -180,7 +180,8 @@
     "size_kb": 550,
     "turns": 157,
     "wall_s": 2920,
-    "url": "./cases/aa3d-syn-027-differential-axle-gearing/index.html"
+    "url": "./cases/aa3d-syn-027-differential-axle-gearing/index.html",
+    "thumb": "./thumbs/aa3d-syn-027-differential-axle-gearing.jpg"
   },
   {
     "testcase": "aa3d-syn-028-wind-turbine-nacelle-pitch",
@@ -627,7 +628,8 @@
     "size_kb": 669,
     "turns": 265,
     "wall_s": 4161,
-    "url": "./cases/aa3d-syn-026-mechanical-curta-calculator/index.html"
+    "url": "./cases/aa3d-syn-026-mechanical-curta-calculator/index.html",
+    "thumb": "./thumbs/aa3d-syn-026-mechanical-curta-calculator.jpg"
   },
   {
     "testcase": "aa3d-syn-045-monsoon-orographic-rainshadow",
